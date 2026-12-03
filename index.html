@@ -269,6 +269,9 @@
     .section-sub { color: var(--muted); text-align: center; margin: 0 auto 32px; max-width: 650px; font-size: 14.5px; }
 
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 16px; }
+    .grid-4x2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .grid-4x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .grid-4x2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
 
@@ -287,8 +290,8 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
       box-shadow: var(--card-shadow); display: flex; flex-direction: column;
     }
-    .demo-media { position: relative; background: #070912; }
-    .demo-media img { display: block; width: 100%; height: auto; object-fit: cover; }
+    .demo-media { position: relative; background: #070912; aspect-ratio: 16 / 9; overflow: hidden; }
+    .demo-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .demo-labels {
       position: absolute; top: 10px; left: 10px; right: 10px;
       display: flex; justify-content: space-between; pointer-events: none;
@@ -395,6 +398,11 @@
           </div>
         </label>
 
+        <a class="btn btn-telegram" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="padding:8px 13px;font-size:13px;" title="Contact Phum Digital on Telegram">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0Zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635Z"/></svg>
+          <span data-i18n="navTelegram">Telegram</span>
+        </a>
+
         <a class="btn btn-primary" id="navDownloadBtn" href="./downloads/snap-studio-v1.1.0.zip" download="snap-studio-v1.1.0.zip" style="padding:8px 15px;font-size:13px;" data-i18n="navDownload">
           Download
         </a>
@@ -455,7 +463,7 @@
               <button class="shot-tab" type="button" data-shot="./assets/screen-studio.png" data-i18n="tabStudio">Style &amp; AI Generate</button>
               <button class="shot-tab" type="button" data-shot="./assets/screen-hair.png" data-i18n="tabHair">Hair &amp; Glasses</button>
               <button class="shot-tab" type="button" data-shot="./assets/screen-hub.png" data-i18n="tabHub">Project Hub</button>
-              <button class="shot-tab" type="button" data-shot="./assets/screen-settings.png" data-i18n="tabSettings">Settings &amp; DRM</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-settings.png" data-i18n="tabSettings">Settings &amp; License</button>
             </div>
             <img id="heroShotImg" src="./assets/screen-crop.png" alt="Snap Studio Real Extension UI Screenshot" class="preview-img" />
           </div>
@@ -544,23 +552,68 @@
         Real examples from angled smartphone selfies straight to front-facing official ID portraits with studio uniforms and backdrops.
       </p>
 
-      <div class="grid-3">
-        <!-- Demo 1: Kid Student + Blue Background -->
+      <div class="grid-4x2">
+        <!-- 1: Elder Woman Khmer Silk + Changed Updo + Blue -->
         <article class="demo-card">
           <div class="demo-media">
             <div class="demo-labels">
               <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
               <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
             </div>
-            <img src="./assets/demo-kid-student.jpg" alt="Kid casual selfie to straight student ID photo on blue background" />
+            <img src="./assets/demo-elder-woman.jpg" alt="Cambodian elder woman casual selfie to formal Khmer silk ID photo with neat updo on blue background" />
           </div>
           <div class="demo-body">
-            <h3 data-i18n="d1Title">Student Kid • Uniform + Blue Backdrop</h3>
-            <p data-i18n="d1Desc">Angled outdoor selfie automatically straightened into a crisp white Cambodian student uniform on official Passport Blue background.</p>
+            <h3 data-i18n="d4Title">Elder Woman • Khmer Silk + Updo + Blue</h3>
+            <p data-i18n="d4Desc">Outdoor casual selfie straightened into a formal Cambodian silk blouse with tidy pulled-back hair on solid Passport Blue.</p>
           </div>
         </article>
 
-        <!-- Demo 2: Female Cambodia Police + Blue Background -->
+        <!-- 2: Male Hair + Clear Glasses + Suit + Blue -->
+        <article class="demo-card">
+          <div class="demo-media">
+            <div class="demo-labels">
+              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
+              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
+            </div>
+            <img src="./assets/demo-man-glasses-hair.jpg" alt="Adult male selfie transformed with executive haircut, clear rimless glasses, and suit on blue background" />
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d5Title">Adult • Haircut + Clear Glasses + Blue</h3>
+            <p data-i18n="d5Desc">Messy hair cafe selfie transformed with a crisp side-part haircut, zero-glare rimless glasses, black suit, and Blue backdrop.</p>
+          </div>
+        </article>
+
+        <!-- 3: Kid Student + Uniform + Blue -->
+        <article class="demo-card">
+          <div class="demo-media">
+            <div class="demo-labels">
+              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
+              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
+            </div>
+            <img src="./assets/demo-kid-student.jpg" alt="Student casual selfie to straight white student uniform ID photo on blue background" />
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d1Title">Student • School Uniform + Blue Backdrop</h3>
+            <p data-i18n="d1Desc">Angled outdoor selfie automatically straightened into a crisp white Cambodian student uniform on official Passport Blue.</p>
+          </div>
+        </article>
+
+        <!-- 4: Adult Woman Khmer Style + Glasses Removed + White -->
+        <article class="demo-card">
+          <div class="demo-media">
+            <div class="demo-labels">
+              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
+              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
+            </div>
+            <img src="./assets/demo-woman-khmer.jpg" alt="Cambodian woman with glasses and bangs transformed into formal Khmer silk attire with glasses removed and sleek hair on white" />
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d6Title">Khmer Style • Glasses Off + Tied Hair + White</h3>
+            <p data-i18n="d6Desc">Eyeglasses cleanly removed, bangs pulled into a sleek bun showing ears clearly, in cream-gold Khmer silk on Pure White.</p>
+          </div>
+        </article>
+
+        <!-- 5: Adult Female Cambodia Police + Blue -->
         <article class="demo-card">
           <div class="demo-media">
             <div class="demo-labels">
@@ -570,12 +623,12 @@
             <img src="./assets/demo-female-police.jpg" alt="Female selfie to straight Cambodian Police official ID portrait on blue background" />
           </div>
           <div class="demo-body">
-            <h3 data-i18n="d2Title">Female • Cambodia Police Uniform + Blue</h3>
-            <p data-i18n="d2Desc">Casual selfie converted into a straight, formal Cambodia Police official ID portrait with neat tied hair and solid Blue backdrop.</p>
+            <h3 data-i18n="d2Title">Adult • Cambodia Police Uniform + Blue</h3>
+            <p data-i18n="d2Desc">Casual selfie converted into a straight Cambodia Police official ID portrait with neat tied hair and solid Blue backdrop.</p>
           </div>
         </article>
 
-        <!-- Demo 3: Male Professional Suit + White Background -->
+        <!-- 6: Adult Male Professional Suit + White -->
         <article class="demo-card">
           <div class="demo-media">
             <div class="demo-labels">
@@ -585,8 +638,38 @@
             <img src="./assets/demo-man-pro.jpg" alt="Male t-shirt selfie to straight professional suit passport photo on white background" />
           </div>
           <div class="demo-body">
-            <h3 data-i18n="d3Title">Male • Professional Suit + White Backdrop</h3>
+            <h3 data-i18n="d3Title">Adult • Business Suit + White Backdrop</h3>
             <p data-i18n="d3Desc">Casual t-shirt selfie upgraded to a sharp navy business suit, white dress shirt, tie, and Pure White Studio backdrop.</p>
+          </div>
+        </article>
+
+        <!-- 7: Hairstyle & Eyewear Studio Controls (Live UI) -->
+        <article class="demo-card">
+          <div class="demo-media">
+            <div class="demo-labels">
+              <span class="badge-before" data-i18n="lblUiMode">STUDIO CONTROLS</span>
+              <span class="badge-after" data-i18n="lblHairUi">HAIR &amp; GLASSES</span>
+            </div>
+            <img src="./assets/screen-hair.png" alt="Snap Studio live UI panel showing Hairstyle and Glasses controls" />
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d7Title">All Ages • Hairstyle &amp; Eyewear AI</h3>
+            <p data-i18n="d7Desc">Works on elders, adults, and students — remove glare/glasses, switch hairstyles, and keep ears visible in 1 click.</p>
+          </div>
+        </article>
+
+        <!-- 8: Khmer & Formal Attire Reference Studio (Live UI) -->
+        <article class="demo-card">
+          <div class="demo-media">
+            <div class="demo-labels">
+              <span class="badge-before" data-i18n="lblUiMode">STUDIO CONTROLS</span>
+              <span class="badge-after" data-i18n="lblAttireUi">KHMER &amp; SUITS</span>
+            </div>
+            <img src="./assets/screen-studio.png" alt="Snap Studio live AI Styling panel with formal clothes and backdrop presets" />
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d8Title">Khmer Attire • White &amp; Blue Studio</h3>
+            <p data-i18n="d8Desc">Pick Khmer silk, suits, student/police uniforms, or upload custom clothing photos paired with Blue or White backdrops.</p>
           </div>
         </article>
       </div>
@@ -605,7 +688,7 @@
           </div>
           <h3 style="margin-top:14px;font-size:21px;" data-i18n="planFreeTitle">Free Daily Trial</h3>
           <div class="price-row">
-            <span class="price-new">$0</span>
+            <span class="price-new" data-i18n="freePrice">$0</span>
             <span class="price-unit" data-i18n="freeUnit">/ 2 complete tasks every day</span>
           </div>
           <p data-i18n="planFreeDesc">Test the complete workflow from casual selfie input to saved portrait output without paying first.</p>
@@ -627,15 +710,15 @@
           </div>
           <h3 style="margin-top:14px;font-size:21px;" data-i18n="planProTitle">Pro Workstation License</h3>
           <div class="price-row">
-            <span class="price-old">$10</span>
-            <span class="price-new gradient-text">$7.5</span>
+            <span class="price-old" data-i18n="proPriceOld">$10</span>
+            <span class="price-new gradient-text" data-i18n="proPriceNew">$7.5</span>
             <span class="price-unit" data-i18n="priceUnit">/ Full License (Was $10)</span>
           </div>
           <p data-i18n="planProDesc">Unlimited daily ID &amp; passport portrait generations for photo shops, studios, and professionals.</p>
           <ul class="list">
             <li data-i18n="pp1">Unlimited AI portrait generations every day</li>
             <li data-i18n="pp2">All Suits, Uniforms, Hairstyles, Glasses &amp; Lighting modes</li>
-            <li data-i18n="pp3">No hardware ID lock — offline verification via CPS DRM</li>
+            <li data-i18n="pp3">No hardware ID lock — fast offline license key activation</li>
             <li data-i18n="pp4">Automatic live patches, updates &amp; Phum Digital support</li>
           </ul>
           <a class="btn btn-primary" style="width:100%;" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" data-i18n="btnBuyTelegram">
@@ -659,32 +742,59 @@
         <article class="card">
           <div class="step-badge">2</div>
           <h3 data-i18n="sub2Title">Receive Your License Key</h3>
-          <p data-i18n="sub2Desc">You will immediately receive a verified <strong>CPS DRM Key</strong> (<code class="inline">CPS-XXXX-...</code>) or offline <code class="inline">.cpslicense</code> file for product <code class="inline">SNAP-STUDIO</code>.</p>
+          <p data-i18n="sub2Desc">You will immediately receive a verified <strong>License Key</strong> (<code class="inline">CPS-XXXX-...</code>) or offline <code class="inline">.cpslicense</code> file for product <code class="inline">SNAP-STUDIO</code>.</p>
         </article>
         <article class="card">
           <div class="step-badge">3</div>
           <h3 data-i18n="sub3Title">Paste in Settings &amp; Unlock</h3>
-          <p data-i18n="sub3Desc">Open <strong>Snap Studio → Settings → CPS DRM License</strong>, paste your key, and click <strong>Activate</strong> for unlimited studio generations.</p>
+          <p data-i18n="sub3Desc">Open <strong>Snap Studio → Settings → Application License</strong>, paste your key, and click <strong>Activate</strong> for unlimited studio generations.</p>
         </article>
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About Section (About Snap Studio + User Acceptance) -->
     <section class="section" id="about">
-      <div class="card" style="max-width:960px;margin:0 auto;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+      <div class="card" style="max-width:1040px;margin:0 auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
           <div style="display:flex;align-items:center;gap:14px;">
-            <img src="./assets/snap-studio-logo.svg" alt="Snap Studio" width="48" height="48" style="border-radius:14px;" />
+            <img src="./assets/snap-studio-logo.svg" alt="Snap Studio" width="52" height="52" style="border-radius:14px;" />
             <div>
-              <h2 style="margin:0;font-size:22px;font-weight:800;" data-i18n="aboutTitle">About Snap Studio</h2>
+              <h2 style="margin:0;font-size:23px;font-weight:800;" data-i18n="aboutTitle">About Snap Studio</h2>
               <p style="margin:2px 0 0;font-size:13px;" data-i18n="aboutOwner">Owned &amp; Created by <strong>Chuob Piseth (Phum Digital)</strong></p>
             </div>
           </div>
-          <a class="btn btn-secondary" href="./install.html" style="padding:9px 16px;font-size:13px;" data-i18n="btnReadInstall">Read Install Guide →</a>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="pill-tag" data-i18n="aboutPageTag">About Application &amp; EULA</span>
+            <a class="btn btn-telegram" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="padding:9px 15px;font-size:13px;" data-i18n="btnContactTelegram">Contact Phum Digital on Telegram</a>
+            <a class="btn btn-secondary" href="./install.html" style="padding:9px 16px;font-size:13px;" data-i18n="btnReadInstall">Read Install Guide →</a>
+          </div>
         </div>
-        <p style="font-size:14.5px;line-height:1.7;" data-i18n="aboutBody">
-          <strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and international ID standards. Combining biometric framing, Google Flow &amp; Gemini AI portrait synthesis, 300 DPI print sheet output (10×15 cm &amp; A4 PDF), and privacy-respecting CPS DRM licensing, it helps studios and individuals produce official portraits in seconds without leaking private API secrets or hardware IDs.
+
+        <p style="font-size:14.5px;line-height:1.75;margin-bottom:18px;" data-i18n="aboutBody">
+          <strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and international official portrait standards. By combining a biometric framing HUD, Google Flow &amp; Gemini AI portrait synthesis (wardrobe, hairstyles, eyewear, lighting, backdrops), and 300 DPI print sheets (10×15 cm &amp; A4 PDF), it helps photo shops, offices, and everyday users produce compliant portraits in seconds. Inside the extension, click the <strong>About</strong> button anytime to inspect your active version, patch status, ownership notice, and user agreement.
         </p>
+
+        <div class="grid-2" style="gap:16px;margin-top:8px;">
+          <div style="padding:18px;border-radius:16px;background:var(--surface-soft);border:1px solid var(--border);">
+            <h3 style="margin:0 0 8px;font-size:15.5px;color:var(--cyan);" data-i18n="uaTitle">User Acceptance &amp; Terms of Use</h3>
+            <ul class="list" style="margin:0;font-size:13px;gap:8px;">
+              <li data-i18n="ua1"><strong>Authorized Personal &amp; Studio Use:</strong> By installing or running Snap Studio, you agree to use it for lawful personal or authorized shop ID photo creation.</li>
+              <li data-i18n="ua2"><strong>Fair Trial &amp; Licensing:</strong> Free users receive 2 completed daily outputs; failed runs do not consume quota. Pro unlocks unlimited daily runs without hardware-ID tracking.</li>
+              <li data-i18n="ua3"><strong>Privacy &amp; Local Control:</strong> Source photos stay inside your own Chrome browser and Google Flow session — zero external portrait harvesting.</li>
+              <li data-i18n="ua4"><strong>Ownership &amp; Integrity:</strong> Developed and owned exclusively by Chuob Piseth (Phum Digital). Cloning, reselling, or redistributing source code without permission is prohibited.</li>
+            </ul>
+          </div>
+
+          <div style="padding:18px;border-radius:16px;background:var(--surface-soft);border:1px solid var(--border);">
+            <h3 style="margin:0 0 8px;font-size:15.5px;color:var(--indigo);" data-i18n="aboutPageCardTitle">Built-in About Page &amp; Release Transparency</h3>
+            <ul class="list" style="margin:0;font-size:13px;gap:8px;">
+              <li data-i18n="ab1"><strong>In-App About Application:</strong> View installed build version, applied live patches, ownership details, and full User Acceptance summary from any panel.</li>
+              <li data-i18n="ab2"><strong>Khmer &amp; English Bilingual Experience:</strong> Full Kanit + Kantumruy Pro typography across Side Panel, Standalone Window, Crop HUD, Settings, and About pages.</li>
+              <li data-i18n="ab3"><strong>Clean Auto-Updates:</strong> Check version &amp; live patches directly inside Settings with safe one-click extension reload.</li>
+              <li data-i18n="ab4"><strong>Direct Support:</strong> Fast customer onboarding and license support directly via Phum Digital on Telegram (<code class="inline">@phum_digital</code>).</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -695,7 +805,7 @@
         <strong>Snap Studio</strong> by <strong>Chuob Piseth (Phum Digital)</strong> •
         Telegram: <a href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="color:var(--cyan);font-weight:600;">@phum_digital</a>
       </p>
-      <p style="font-size:12px;opacity:0.75;">Copyright © 2026 Chuob Piseth. Protected by CPS DRM.</p>
+      <p style="font-size:12px;opacity:0.75;" data-i18n="footerCopy">Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.</p>
     </div>
   </footer>
 
@@ -739,13 +849,13 @@
     // Bilingual EN / KM
     const i18n = {
       en: {
-        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navSubscribe: 'How to Subscribe', navInstall: 'How to Install', navAbout: 'About', navDownload: 'Download',
+        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navSubscribe: 'How to Subscribe', navInstall: 'How to Install', navAbout: 'About', navTelegram: 'Telegram', navDownload: 'Download',
         heroBadge: 'Powered by Google Flow &amp; Gemini AI',
         heroTitle: 'Snap Studio — <span class="gradient-text">Studio-Grade ID &amp; Passport Photos</span> from Any Selfie',
         heroSubtitle: 'Turn casual or angled selfies into straight, official ID portraits with formal suits, school &amp; police uniforms, clean hairstyles, glasses, and 300 DPI print sheets — automated directly inside Google Chrome.',
         ctaDownload: 'Download Extension v1.1.0 (.zip)', ctaInstallPage: 'How to Install Guide',
         trialNote: 'Free Version: 2 complete outputs/day • Launch Pro Offer: $7.5 (was $10)',
-        tabCrop: 'Biometric Crop HUD', tabStudio: 'Style &amp; AI Generate', tabHair: 'Hair &amp; Glasses', tabHub: 'Project Hub', tabSettings: 'Settings &amp; DRM',
+        tabCrop: 'Biometric Crop HUD', tabStudio: 'Style &amp; AI Generate', tabHair: 'Hair &amp; Glasses', tabHub: 'Project Hub', tabSettings: 'Settings &amp; License',
         featHeading: 'Complete Studio Feature Toolkit', featSub: 'Every tool needed by photo shops, students, office staff, and everyday creators — powered by crisp SVG presets and Google Flow AI.',
         ftHairTitle: 'Hairstyle Studio', ftHairDesc: 'Classic short cut, neat side part, executive updo, or keep natural hair — keeps ears visible and forehead tidy.',
         ftGlassesTitle: 'Eyewear &amp; Glasses Control', ftGlassesDesc: 'Keep existing glasses, remove glare/frames cleanly for strict passport rules, or try professional clear-lens frames.',
@@ -756,36 +866,53 @@
         ftFlowTitle: 'Google Flow &amp; Gemini Auto-Pilot', ftFlowDesc: 'Runs in Chrome using your Google Flow session with zero paid API keys — keeping the person\'s real face 100% consistent.',
         ftUiTitle: 'Bilingual &amp; Light/Dark UI', ftUiDesc: 'Full Khmer (ខ្មែរ) and English workspace with Kanit typography, Side Panel or App Window mode, and Light/Dark switch.',
         demoHeading: 'Before &amp; After AI Transformations', demoSub: 'Real examples from angled smartphone selfies straight to front-facing official ID portraits with studio uniforms and backdrops.',
-        lblBefore: 'BEFORE (Selfie)', lblAfter: 'AFTER (Studio AI)',
-        d1Title: 'Student Kid • Uniform + Blue Backdrop', d1Desc: 'Angled outdoor selfie automatically straightened into a crisp white Cambodian student uniform on official Passport Blue background.',
-        d2Title: 'Female • Cambodia Police Uniform + Blue', d2Desc: 'Casual selfie converted into a straight, formal Cambodia Police official ID portrait with neat tied hair and solid Blue backdrop.',
-        d3Title: 'Male • Professional Suit + White Backdrop', d3Desc: 'Casual t-shirt selfie upgraded to a sharp navy business suit, white dress shirt, tie, and Pure White Studio backdrop.',
+        lblBefore: 'BEFORE (Selfie)', lblAfter: 'AFTER (Studio AI)', lblUiMode: 'STUDIO CONTROLS', lblHairUi: 'HAIR &amp; GLASSES', lblAttireUi: 'KHMER &amp; SUITS',
+        d1Title: 'Student • School Uniform + Blue Backdrop', d1Desc: 'Angled outdoor selfie automatically straightened into a crisp white Cambodian student uniform on official Passport Blue.',
+        d2Title: 'Adult • Cambodia Police Uniform + Blue', d2Desc: 'Casual selfie converted into a straight Cambodia Police official ID portrait with neat tied hair and solid Blue backdrop.',
+        d3Title: 'Adult • Business Suit + White Backdrop', d3Desc: 'Casual t-shirt selfie upgraded to a sharp navy business suit, white dress shirt, tie, and Pure White Studio backdrop.',
+        d4Title: 'Elder Woman • Khmer Silk + Updo + Blue', d4Desc: 'Outdoor casual selfie straightened into a formal Cambodian silk blouse with tidy pulled-back hair on solid Passport Blue.',
+        d5Title: 'Adult • Haircut + Clear Glasses + Blue', d5Desc: 'Messy hair cafe selfie transformed with a crisp side-part haircut, zero-glare rimless glasses, black suit, and Blue backdrop.',
+        d6Title: 'Khmer Style • Glasses Off + Tied Hair + White', d6Desc: 'Eyeglasses cleanly removed, bangs pulled into a sleek bun showing ears clearly, in cream-gold Khmer silk on Pure White.',
+        d7Title: 'All Ages • Hairstyle &amp; Eyewear AI', d7Desc: 'Works on elders, adults, and students — remove glare/glasses, switch hairstyles, and keep ears visible in 1 click.',
+        d8Title: 'Khmer Attire • White &amp; Blue Studio', d8Desc: 'Pick Khmer silk, suits, student/police uniforms, or upload custom clothing photos paired with Blue or White backdrops.',
         priceHeading: 'Plans &amp; Pricing', priceSub: 'Try the Free version twice per day, or upgrade once for unlimited studio generations.',
-        planFreeTag: 'FREE VERSION', freeQuotaTag: '2 Tasks / Day', planFreeTitle: 'Free Daily Trial', freeUnit: '/ 2 complete tasks every day',
+        planFreeTag: 'FREE VERSION', freeQuotaTag: '2 Tasks / Day', planFreeTitle: 'Free Daily Trial', freePrice: '$0', freeUnit: '/ 2 complete tasks every day',
         planFreeDesc: 'Test the complete workflow from casual selfie input to saved portrait output without paying first.',
         pf1: '2 free completed AI portrait generations every day', pf2: 'Failed or cancelled runs never waste your daily quota',
         pf3: 'Save &amp; print every finished result at 300 DPI', pf4: 'Unlimited local biometric cropping &amp; Light/Dark themes',
         btnTryFree: 'Download Free Version (.zip)',
-        discountTag: '25% OFF LAUNCH', planProTitle: 'Pro Workstation License', priceUnit: '/ Full License (Was $10)',
+        discountTag: '25% OFF LAUNCH', planProTitle: 'Pro Workstation License', proPriceOld: '$10', proPriceNew: '$7.5', priceUnit: '/ Full License (Was $10)',
         planProDesc: 'Unlimited daily ID &amp; passport portrait generations for photo shops, studios, and professionals.',
         pp1: 'Unlimited AI portrait generations every day', pp2: 'All Suits, Uniforms, Hairstyles, Glasses &amp; Lighting modes',
-        pp3: 'No hardware ID lock — offline verification via CPS DRM', pp4: 'Automatic live patches, updates &amp; Phum Digital support',
+        pp3: 'No hardware ID lock — fast offline license key activation', pp4: 'Automatic live patches, updates &amp; Phum Digital support',
         btnBuyTelegram: 'Subscribe ($7.5) on Telegram — Phum Digital',
         subHeading: 'How to Subscribe &amp; Activate Pro', subSub: 'Simple 3-step activation with no hardware ID required. Works immediately after entering your license key.',
         sub1Title: 'Message Phum Digital on Telegram', sub1Desc: 'Contact <code class="inline">@phum_digital</code> on Telegram to subscribe to <strong>Snap Studio Pro ($7.5 launch price)</strong> via ABA / KHQR or local payment.',
-        sub2Title: 'Receive Your License Key', sub2Desc: 'You will immediately receive a verified <strong>CPS DRM Key</strong> (<code class="inline">CPS-XXXX-...</code>) or offline <code class="inline">.cpslicense</code> file for product <code class="inline">SNAP-STUDIO</code>.',
-        sub3Title: 'Paste in Settings &amp; Unlock', sub3Desc: 'Open <strong>Snap Studio → Settings → CPS DRM License</strong>, paste your key, and click <strong>Activate</strong> for unlimited studio generations.',
-        aboutTitle: 'About Snap Studio', aboutOwner: 'Owned &amp; Created by <strong>Chuob Piseth (Phum Digital)</strong>', btnReadInstall: 'Read Install Guide →',
-        aboutBody: '<strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and international ID standards. Combining biometric framing, Google Flow &amp; Gemini AI portrait synthesis, 300 DPI print sheet output (10×15 cm &amp; A4 PDF), and privacy-respecting CPS DRM licensing, it helps studios and individuals produce official portraits in seconds without leaking private API secrets or hardware IDs.'
+        sub2Title: 'Receive Your License Key', sub2Desc: 'You will immediately receive a verified <strong>License Key</strong> (<code class="inline">CPS-XXXX-...</code>) or offline <code class="inline">.cpslicense</code> file for product <code class="inline">SNAP-STUDIO</code>.',
+        sub3Title: 'Paste in Settings &amp; Unlock', sub3Desc: 'Open <strong>Snap Studio → Settings → Application License</strong>, paste your key, and click <strong>Activate</strong> for unlimited studio generations.',
+        aboutTitle: 'About Snap Studio', aboutOwner: 'Owned &amp; Created by <strong>Chuob Piseth (Phum Digital)</strong>', aboutPageTag: 'About Application &amp; EULA',
+        btnContactTelegram: 'Contact Phum Digital on Telegram', btnReadInstall: 'Read Install Guide →',
+        aboutBody: '<strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and international official portrait standards. By combining a biometric framing HUD, Google Flow &amp; Gemini AI portrait synthesis (wardrobe, hairstyles, eyewear, lighting, backdrops), and 300 DPI print sheets (10×15 cm &amp; A4 PDF), it helps photo shops, offices, and everyday users produce compliant portraits in seconds. Inside the extension, click the <strong>About</strong> button anytime to inspect your active version, patch status, ownership notice, and user agreement.',
+        uaTitle: 'User Acceptance &amp; Terms of Use',
+        ua1: '<strong>Authorized Personal &amp; Studio Use:</strong> By installing or running Snap Studio, you agree to use it for lawful personal or authorized shop ID photo creation.',
+        ua2: '<strong>Fair Trial &amp; Licensing:</strong> Free users receive 2 completed daily outputs; failed runs do not consume quota. Pro unlocks unlimited daily runs without hardware-ID tracking.',
+        ua3: '<strong>Privacy &amp; Local Control:</strong> Source photos stay inside your own Chrome browser and Google Flow session — zero external portrait harvesting.',
+        ua4: '<strong>Ownership &amp; Integrity:</strong> Developed and owned exclusively by Chuob Piseth (Phum Digital). Cloning, reselling, or redistributing source code without permission is prohibited.',
+        aboutPageCardTitle: 'Built-in About Page &amp; Release Transparency',
+        ab1: '<strong>In-App About Application:</strong> View installed build version, applied live patches, ownership details, and full User Acceptance summary from any panel.',
+        ab2: '<strong>Khmer &amp; English Bilingual Experience:</strong> Full Kanit + Kantumruy Pro typography across Side Panel, Standalone Window, Crop HUD, Settings, and About pages.',
+        ab3: '<strong>Clean Auto-Updates:</strong> Check version &amp; live patches directly inside Settings with safe one-click extension reload.',
+        ab4: '<strong>Direct Support:</strong> Fast customer onboarding and license support directly via Phum Digital on Telegram (<code class="inline">@phum_digital</code>).',
+        footerCopy: 'Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.'
       },
       km: {
-        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navSubscribe: 'របៀបទិញ', navInstall: 'របៀបដំឡើង', navAbout: 'អំពីកម្មវិធី', navDownload: 'ទាញយក',
+        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navSubscribe: 'របៀបទិញ', navInstall: 'របៀបដំឡើង', navAbout: 'អំពីកម្មវិធី', navTelegram: 'Telegram', navDownload: 'ទាញយក',
         heroBadge: 'ដំណើរការជាមួយ Google Flow &amp; Gemini AI',
         heroTitle: 'Snap Studio — <span class="gradient-text">បង្កើតរូបថតអត្តសញ្ញាណស្ទូឌីយោ</span> ពីរូប Selfie ធម្មតា',
         heroSubtitle: 'កែប្រែរូប Selfie ផ្អៀងៗឱ្យទៅជារូបថតអត្តសញ្ញាណត្រង់ស្មើស្អាត ជាមួយអាវធំ ឈុតសិស្ស ឯកសណ្ឋាននគរបាល ម៉ូតសក់ វ៉ែនតា និងប្លង់បោះពុម្ព 300 DPI ផ្ទាល់ក្នុង Chrome។',
         ctaDownload: 'ទាញយក Extension v1.1.0 (.zip)', ctaInstallPage: 'មើលរបៀបដំឡើង',
-        trialNote: 'ឥតគិតថ្លៃ៖ ២ ដង/ថ្ងៃ • តម្លៃបញ្ចុះពិសេស៖ $7.5 (តម្លៃដើម $10)',
-        tabCrop: 'កាត់តម្រឹមមុខ', tabStudio: 'ម៉ូត &amp; AI', tabHair: 'សក់ &amp; វ៉ែនតា', tabHub: 'ទំព័រដើម App', tabSettings: 'ការកំណត់ &amp; DRM',
+        trialNote: 'ឥតគិតថ្លៃ៖ ២ ដង/ថ្ងៃ • តម្លៃបញ្ចុះពិសេស៖ 30,000 ៛ (តម្លៃដើម 40,000 ៛)',
+        tabCrop: 'កាត់តម្រឹមមុខ', tabStudio: 'ម៉ូត &amp; AI', tabHair: 'សក់ &amp; វ៉ែនតា', tabHub: 'ទំព័រដើម App', tabSettings: 'ការកំណត់ &amp; អាជ្ញាប័ណ្ណ',
         featHeading: 'មុខងារស្ទូឌីយោពេញលេញទាំងអស់', featSub: 'ឧបករណ៍គ្រប់ជ្រុងជ្រោយសម្រាប់ហាងថតរូប សិស្ស មន្ត្រី និងអ្នកប្រើប្រាស់ទូទៅ ជាមួយបច្ចេកវិទ្យា Google Flow AI។',
         ftHairTitle: 'កែម៉ូតសក់ស្អាតៗ', ftHairDesc: 'ជ្រើសម៉ូតសក់ខ្លីផ្លូវការ បួងសក់ ឬរក្សាសក់ដើម ដោយបើកត្រចៀក និងថ្ងាសច្បាស់តាមស្តង់ដារ។',
         ftGlassesTitle: 'គ្រប់គ្រងវ៉ែនតា', ftGlassesDesc: 'រក្សាវ៉ែនតាដើម ដោះវ៉ែនតាចេញស្អាតសម្រាប់លិខិតឆ្លងដែន ឬបន្ថែមវ៉ែនតាកញ្ចក់ថ្លាផ្លូវការ។',
@@ -796,27 +923,44 @@
         ftFlowTitle: 'Google Flow &amp; Gemini Auto-Pilot', ftFlowDesc: 'ដំណើរការក្នុង Chrome ដោយមិនបាច់ទិញ API Key ខាងក្រៅ ហើយរក្សាមុខមាត់ដើម 100%។',
         ftUiTitle: 'ភាសាខ្មែរ/អង់គ្លេស &amp; Light/Dark', ftUiDesc: 'ប្រើអក្សរ Kanit និង Kantumruy Pro ច្បាស់ស្អាត មានផ្ទាំងចំហៀង ឬផ្ទាំង App ដាច់ដោយឡែក។',
         demoHeading: 'ឧទាហរណ៍លទ្ធផល មុន និង ក្រោយ', demoSub: 'ពីរូបថត Selfie ធម្មតា ទៅជារូបថតអត្តសញ្ញាណផ្លូវការត្រង់ស្មើ ជាមួយឯកសណ្ឋាន និងផ្ទៃខាងក្រោយស្អាត។',
-        lblBefore: 'មុន (Selfie)', lblAfter: 'ក្រោយ (Studio AI)',
-        d1Title: 'សិស្ស • ឯកសណ្ឋានសិស្ស + ផ្ទៃពណ៌ខៀវ', d1Desc: 'ពីរូប Selfie ក្រៅផ្ទះ ទៅជារូបត្រង់ស្មើស្លៀកឯកសណ្ឋានសិស្សសាលាខ្មែរ និងផ្ទៃពណ៌ខៀវ។',
-        d2Title: 'នារី • ឯកសណ្ឋាននគរបាលកម្ពុជា + ផ្ទៃខៀវ', d2Desc: 'ពីរូប Selfie ធម្មតា ទៅជារូបថតផ្លូវការក្នុងឯកសណ្ឋាននគរបាលកម្ពុជា សក់រៀបរយ និងផ្ទៃខៀវ។',
-        d3Title: 'បុរស • ឈុតអាវធំផ្លូវការ + ផ្ទៃពណ៌ស', d3Desc: 'ពីរូប Selfie អាវយឺត ទៅជាឈុតអាវធំពណ៌ខៀវចាស់ ក្រវ៉ាត់កផ្លូវការ និងផ្ទៃពណ៌សស្អាត។',
-        priceHeading: 'កញ្ចប់តម្លៃ និងការសាកល្បង', priceSub: 'សាកល្បងឥតគិតថ្លៃបាន ២ ដងក្នុង ១ ថ្ងៃ ឬទិញកញ្ចប់ Pro គ្មានដែនកំណត់ត្រឹម $7.5។',
-        planFreeTag: 'កញ្ចប់ឥតគិតថ្លៃ', freeQuotaTag: '២ ដង / ថ្ងៃ', planFreeTitle: 'សាកល្បងឥតគិតថ្លៃប្រចាំថ្ងៃ', freeUnit: '/ ២ រូបជោគជ័យរៀងរាល់ថ្ងៃ',
+        lblBefore: 'មុន (Selfie)', lblAfter: 'ក្រោយ (Studio AI)', lblUiMode: 'ផ្ទាំងបញ្ជា', lblHairUi: 'សក់ &amp; វ៉ែនតា', lblAttireUi: 'ឈុតខ្មែរ &amp; អាវធំ',
+        d1Title: 'សិស្ស • ឯកសណ្ឋានសិស្ស + ផ្ទៃខៀវ', d1Desc: 'ពីរូប Selfie ក្រៅផ្ទះ ទៅជារូបត្រង់ស្មើស្លៀកឯកសណ្ឋានសិស្សសាលាខ្មែរ និងផ្ទៃពណ៌ខៀវ។',
+        d2Title: 'មនុស្សពេញវ័យ • នគរបាលកម្ពុជា + ខៀវ', d2Desc: 'ពីរូប Selfie ធម្មតា ទៅជារូបថតផ្លូវការក្នុងឯកសណ្ឋាននគរបាលកម្ពុជា សក់រៀបរយ និងផ្ទៃខៀវ។',
+        d3Title: 'មនុស្សពេញវ័យ • ឈុតអាវធំ + ផ្ទៃស', d3Desc: 'ពីរូប Selfie អាវយឺត ទៅជាឈុតអាវធំពណ៌ខៀវចាស់ ក្រវ៉ាត់កផ្លូវការ និងផ្ទៃពណ៌សស្អាត។',
+        d4Title: 'លោកយាយ • អាវប៉ាក់ខ្មែរ + បួងសក់ + ខៀវ', d4Desc: 'ពីរូប Selfie ធម្មតា ទៅជារូបស្លៀកអាវសូត្របែបខ្មែរ បួងសក់រៀបរយ និងផ្ទៃពណ៌ខៀវផ្លូវការ។',
+        d5Title: 'មនុស្សពេញវ័យ • កាត់សក់ + វ៉ែនតា + ខៀវ', d5Desc: 'ពីរូប Selfie សក់រញ៉េរញ៉ៃ ទៅជាម៉ូតសក់ផ្លូវការ វ៉ែនតាគ្មានចំណាំងផ្លាត អាវធំខ្មៅ និងផ្ទៃខៀវ។',
+        d6Title: 'នារីឈុតខ្មែរ • ដោះវ៉ែនតា + បួងសក់ + ស', d6Desc: 'ដោះវ៉ែនតាចេញស្អាត បួងសក់បើកត្រចៀក ជាមួយអាវសូត្រខ្មែរ និងផ្ទៃពណ៌សស្អាត។',
+        d7Title: 'គ្រប់វ័យ • ម៉ូតសក់ និងវ៉ែនតា AI', d7Desc: 'ប្រើបានទាំងចាស់ ក្មេង និងសិស្ស — ដោះវ៉ែនតា ប្តូរម៉ូតសក់ និងបើកត្រចៀកដោយចុច ១ ដង។',
+        d8Title: 'ឈុតប្រពៃណីខ្មែរ • ផ្ទៃស និងខៀវ', d8Desc: 'ជ្រើសអាវសូត្រខ្មែរ អាវធំ ឈុតសិស្ស នគរបាល ឬរូបអាវផ្ទាល់ខ្លួន ជាមួយផ្ទៃខៀវ ឬស។',
+        priceHeading: 'កញ្ចប់តម្លៃ និងការសាកល្បង', priceSub: 'សាកល្បងឥតគិតថ្លៃបាន ២ ដងក្នុង ១ ថ្ងៃ ឬទិញកញ្ចប់ Pro គ្មានដែនកំណត់ត្រឹម 30,000 ៛។',
+        planFreeTag: 'កញ្ចប់ឥតគិតថ្លៃ', freeQuotaTag: '២ ដង / ថ្ងៃ', planFreeTitle: 'សាកល្បងឥតគិតថ្លៃប្រចាំថ្ងៃ', freePrice: '0 ៛', freeUnit: '/ ២ រូបជោគជ័យរៀងរាល់ថ្ងៃ',
         planFreeDesc: 'សាកល្បងពីរូប Selfie ដល់រូបសម្រេច និងរក្សាទុកបានដោយឥតគិតថ្លៃ។',
         pf1: 'បង្កើតរូប AI ជោគជ័យបាន ២ ដងរៀងរាល់ថ្ងៃ', pf2: 'បើបរាជ័យ ឬបោះបង់ មិនកាត់ចំនួនប្រចាំថ្ងៃទេ',
         pf3: 'រក្សាទុក និងបោះពុម្ព 300 DPI រាល់រូបដែលជោគជ័យ', pf4: 'ប្រើឧបករណ៍កាត់រូបគ្មានដែនកំណត់ + Light/Dark',
         btnTryFree: 'ទាញយកកញ្ចប់ឥតគិតថ្លៃ (.zip)',
-        discountTag: 'បញ្ចុះតម្លៃ 25%', planProTitle: 'អាជ្ញាប័ណ្ណ Pro ពេញលេញ', priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (តម្លៃដើម $10)',
+        discountTag: 'បញ្ចុះតម្លៃ 25%', planProTitle: 'អាជ្ញាប័ណ្ណ Pro ពេញលេញ', proPriceOld: '40,000 ៛', proPriceNew: '30,000 ៛', priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (តម្លៃដើម 40,000 ៛)',
         planProDesc: 'បង្កើតរូបថត AI គ្មានដែនកំណត់ប្រចាំថ្ងៃ សម្រាប់ហាងថតរូប និងអ្នកជំនាញ។',
         pp1: 'បង្កើតរូបថត AI គ្មានដែនកំណត់រៀងរាល់ថ្ងៃ', pp2: 'ប្រើគ្រប់ម៉ូតអាវ សក់ វ៉ែនតា និងពន្លឺស្ទូឌីយោ',
-        pp3: 'មិនជាប់ Hardware ID — ផ្ទៀងផ្ទាត់ដោយ CPS DRM', pp4: 'ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ + គាំទ្រពី Phum Digital',
-        btnBuyTelegram: 'ទិញអាជ្ញាប័ណ្ណ ($7.5) តាម Telegram — Phum Digital',
+        pp3: 'មិនជាប់ Hardware ID — បើកប្រើកូដអាជ្ញាប័ណ្ណបានលឿន', pp4: 'ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ + គាំទ្រពី Phum Digital',
+        btnBuyTelegram: 'ទិញអាជ្ញាប័ណ្ណ (30,000 ៛) តាម Telegram — Phum Digital',
         subHeading: 'របៀបជាវ និងដាក់អាជ្ញាប័ណ្ណ Pro', subSub: '៣ ជំហានងាយស្រួល ដោយមិនបាច់ប្រើ Hardware ID ឡើយ។',
-        sub1Title: 'ទាក់ទង Phum Digital តាម Telegram', sub1Desc: 'ផ្ញើសារទៅ <code class="inline">@phum_digital</code> លើ Telegram ដើម្បីទិញ <strong>Snap Studio Pro ($7.5)</strong> តាម ABA / KHQR។',
-        sub2Title: 'ទទួលកូដអាជ្ញាប័ណ្ណ', sub2Desc: 'អ្នកនឹងទទួលបានកូដ <strong>CPS DRM</strong> (<code class="inline">CPS-XXXX-...</code>) ឬឯកសារ <code class="inline">.cpslicense</code> សម្រាប់ <code class="inline">SNAP-STUDIO</code>។',
-        sub3Title: 'ដាក់កូដក្នុង Settings រួចចុច Activate', sub3Desc: 'បើក <strong>Snap Studio → Settings → CPS DRM License</strong> បញ្ចូលកូដ រួចចុច <strong>Activate</strong> ជាការស្រេច។',
-        aboutTitle: 'អំពីកម្មវិធី Snap Studio', aboutOwner: 'បង្កើត និងគ្រប់គ្រងដោយ <strong>Chuob Piseth (Phum Digital)</strong>', btnReadInstall: 'មើលរបៀបដំឡើង →',
-        aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណ AI ដែលរួមបញ្ចូលការកាត់រូបជាក់លាក់ Google Flow &amp; Gemini AI ប្លង់បោះពុម្ព 300 DPI (10×15 cm / A4 PDF) និងប្រព័ន្ធការពារ CPS DRM (គ្មាន Hardware ID និងគ្មានការបែកធ្លាយទិន្នន័យ)។'
+        sub1Title: 'ទាក់ទង Phum Digital តាម Telegram', sub1Desc: 'ផ្ញើសារទៅ <code class="inline">@phum_digital</code> លើ Telegram ដើម្បីទិញ <strong>Snap Studio Pro (30,000 ៛ — តម្លៃដើម 40,000 ៛)</strong> តាម ABA / KHQR។',
+        sub2Title: 'ទទួលកូដអាជ្ញាប័ណ្ណ', sub2Desc: 'អ្នកនឹងទទួលបានកូដអាជ្ញាប័ណ្ណផ្លូវការ (<code class="inline">CPS-XXXX-...</code>) ឬឯកសារ <code class="inline">.cpslicense</code> សម្រាប់ <code class="inline">SNAP-STUDIO</code>។',
+        sub3Title: 'ដាក់កូដក្នុង Settings រួចចុច Activate', sub3Desc: 'បើក <strong>Snap Studio → Settings → Application License</strong> បញ្ចូលកូដ រួចចុច <strong>Activate</strong> ជាការស្រេច។',
+        aboutTitle: 'អំពីកម្មវិធី Snap Studio', aboutOwner: 'បង្កើត និងគ្រប់គ្រងដោយ <strong>Chuob Piseth (Phum Digital)</strong>', aboutPageTag: 'អំពីកម្មវិធី &amp; លក្ខខណ្ឌ',
+        btnContactTelegram: 'ទាក់ទង Phum Digital តាម Telegram', btnReadInstall: 'មើលរបៀបដំឡើង →',
+        aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណ AI ដែលរួមបញ្ចូលការកាត់រូបជាក់លាក់ Google Flow &amp; Gemini AI និងប្លង់បោះពុម្ព 300 DPI (10×15 cm / A4 PDF) សម្រាប់ហាងថតរូប ការិយាល័យ និងអ្នកប្រើប្រាស់ទូទៅ។ ក្នុងកម្មវិធី លោកអ្នកអាចចុចប៊ូតុង <strong>About</strong> ដើម្បីមើលកំណែប្រើប្រាស់ ព័ត៌មានម្ចាស់កម្មសិទ្ធិ និងលក្ខខណ្ឌអ្នកប្រើប្រាស់គ្រប់ពេល។',
+        uaTitle: 'ការយល់ព្រម និងលក្ខខណ្ឌអ្នកប្រើប្រាស់ (User Acceptance)',
+        ua1: '<strong>ការប្រើប្រាស់ស្របច្បាប់៖</strong> ការដំឡើង និងប្រើប្រាស់ Snap Studio គឺសម្រាប់បង្កើតរូបថតអត្តសញ្ញាណផ្ទាល់ខ្លួន ឬអាជីវកម្មហាងថតរូបស្របច្បាប់។',
+        ua2: '<strong>កញ្ចប់សាកល្បង និងអាជ្ញាប័ណ្ណ៖</strong> កញ្ចប់ឥតគិតថ្លៃបាន ២ រូបជោគជ័យ/ថ្ងៃ (ការបរាជ័យមិនកាត់ចំនួនទេ)។ Pro ដោះសោគ្មានដែនកំណត់ដោយគ្មានការតាមដាន Hardware ID។',
+        ua3: '<strong>ឯកជនភាពទិន្នន័យ៖</strong> រូបថតដំណើរការផ្ទាល់ក្នុង Chrome និងគណនី Google Flow របស់អ្នកដោយគ្មានការរក្សាទុកលើម៉ាស៊ីនមេខាងក្រៅ។',
+        ua4: '<strong>កម្មសិទ្ធិផ្តាច់មុខ៖</strong> បង្កើតដោយលោក Chuob Piseth (Phum Digital)។ ហាមឃាត់ការចម្លង ក្លូន ឬចែកចាយឡើងវិញដោយគ្មានការអនុញ្ញាត។',
+        aboutPageCardTitle: 'ទំព័រ About ក្នុងកម្មវិធី និងតម្លាភាពកំណែថ្មី',
+        ab1: '<strong>ទំព័រ About ក្នុង Extension៖</strong> មើលលេខកំណែ កំណែ Patch ម្ចាស់កម្មសិទ្ធិ និងលក្ខខណ្ឌ User Acceptance ផ្ទាល់។',
+        ab2: '<strong>គាំទ្រភាសាខ្មែរ និងអង់គ្លេសពេញលេញ៖</strong> ប្រើពុម្ពអក្សរ Kanit &amp; Kantumruy Pro ច្បាស់ស្អាតគ្រប់ផ្ទាំង រួមទាំងផ្ទាំង About។',
+        ab3: '<strong>ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ៖</strong> ពិនិត្យកំណែថ្មី និង Reload Extension បានយ៉ាងងាយក្នុង Settings។',
+        ab4: '<strong>ជំនួយផ្ទាល់ពី Phum Digital៖</strong> ទាក់ទងជំនួយ និងទិញអាជ្ញាប័ណ្ណផ្ទាល់តាម Telegram (<code class="inline">@phum_digital</code>)។',
+        footerCopy: 'រក្សាសិទ្ធិ © 2026 Chuob Piseth (Phum Digital)។'
       }
     };
 
