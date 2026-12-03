@@ -1,0 +1,9 @@
+{
+  "patchVersion": "1.1.0-p1",
+  "minAppVersion": "1.1.0",
+  "publishedAt": "2026-12-03",
+  "notes": "Snap Studio v1.1.0 initial patch configuration — Google Flow asset picker reliability & Light Mode UI contrast.",
+  "flowSelectorOverrides": {
+    "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
+  }
+}

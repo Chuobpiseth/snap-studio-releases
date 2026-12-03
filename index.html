@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snap Studio — AI ID Photo Workstation | Phum Digital</title>
+  <link rel="canonical" href="https://snap-studio.phumdigital.org/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/snap-studio-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@300;400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /*
+     * From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
+     * MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad)
+     */
+    .pf-theme-switch {
+      --pf-toggle-size: 8.5px;
+      --pf-container-width: 5.625em;
+      --pf-container-height: 2.5em;
+      --pf-container-radius: 6.25em;
+      --pf-container-light-bg: #3D7EAE;
+      --pf-container-night-bg: #1D1F2C;
+      --pf-circle-container-diameter: 3.375em;
+      --pf-sun-moon-diameter: 2.125em;
+      --pf-sun-bg: #ECCA2F;
+      --pf-moon-bg: #C4C9D1;
+      --pf-spot-color: #959DB1;
+      --pf-circle-container-offset: calc((var(--pf-circle-container-diameter) - var(--pf-container-height)) / 2 * -1);
+      --pf-stars-color: #fff;
+      --pf-clouds-color: #F3FDFF;
+      --pf-back-clouds-color: #AACADF;
+      --pf-transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
+      --pf-circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .pf-theme-switch, .pf-theme-switch *, .pf-theme-switch *::before, .pf-theme-switch *::after {
+      box-sizing: border-box; margin: 0; padding: 0; font-size: var(--pf-toggle-size);
+    }
+    .pf-theme-switch__container {
+      width: var(--pf-container-width); height: var(--pf-container-height);
+      background-color: var(--pf-container-light-bg); border-radius: var(--pf-container-radius);
+      overflow: hidden; cursor: pointer;
+      box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.65);
+      transition: var(--pf-transition); position: relative;
+    }
+    .pf-theme-switch__container::before {
+      content: ""; position: absolute; z-index: 1; inset: 0;
+      box-shadow: 0em 0.05em 0.187em rgba(0,0,0,0.25) inset, 0em 0.05em 0.187em rgba(0,0,0,0.25) inset;
+      border-radius: var(--pf-container-radius);
+    }
+    .pf-theme-switch__checkbox { display: none; }
+    .pf-theme-switch__circle-container {
+      width: var(--pf-circle-container-diameter); height: var(--pf-circle-container-diameter);
+      background-color: rgba(255,255,255,0.1); position: absolute;
+      left: var(--pf-circle-container-offset); top: var(--pf-circle-container-offset);
+      border-radius: var(--pf-container-radius);
+      box-shadow: inset 0 0 0 3.375em rgba(255,255,255,0.1), 0 0 0 0.625em rgba(255,255,255,0.1), 0 0 0 1.25em rgba(255,255,255,0.1);
+      display: flex; transition: var(--pf-circle-transition); pointer-events: none;
+    }
+    .pf-theme-switch__sun-moon-container {
+      pointer-events: auto; position: relative; z-index: 2;
+      width: var(--pf-sun-moon-diameter); height: var(--pf-sun-moon-diameter);
+      margin: auto; border-radius: var(--pf-container-radius); background-color: var(--pf-sun-bg);
+      box-shadow: 0.062em 0.062em 0.062em 0em rgba(254,255,239,0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+      filter: drop-shadow(0.062em 0.125em 0.125em rgba(0,0,0,0.25)); overflow: hidden; transition: var(--pf-transition);
+    }
+    .pf-theme-switch__moon {
+      transform: translateX(100%); width: 100%; height: 100%; background-color: var(--pf-moon-bg);
+      border-radius: inherit; box-shadow: 0.062em 0.062em 0.062em 0em rgba(254,255,239,0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+      transition: var(--pf-transition); position: relative;
+    }
+    .pf-theme-switch__spot {
+      position: absolute; top: 0.75em; left: 0.312em; width: 0.75em; height: 0.75em;
+      border-radius: var(--pf-container-radius); background-color: var(--pf-spot-color);
+      box-shadow: 0em 0.0312em 0.062em rgba(0,0,0,0.25) inset;
+    }
+    .pf-theme-switch__spot:nth-of-type(2) { width: 0.375em; height: 0.375em; top: 0.937em; left: 1.375em; }
+    .pf-theme-switch__spot:nth-last-of-type(3) { width: 0.25em; height: 0.25em; top: 0.312em; left: 0.812em; }
+    .pf-theme-switch__clouds {
+      width: 1.25em; height: 1.25em; background-color: var(--pf-clouds-color);
+      border-radius: var(--pf-container-radius); position: absolute; bottom: -0.625em; left: 0.312em;
+      box-shadow: 0.937em 0.312em var(--pf-clouds-color), -0.312em -0.312em var(--pf-back-clouds-color), 1.437em 0.375em var(--pf-clouds-color), 0.5em -0.125em var(--pf-back-clouds-color), 2.187em 0 var(--pf-clouds-color), 1.25em -0.062em var(--pf-back-clouds-color), 2.937em 0.312em var(--pf-clouds-color), 2em -0.312em var(--pf-back-clouds-color), 3.625em -0.062em var(--pf-clouds-color), 2.625em 0em var(--pf-back-clouds-color), 4.5em -0.312em var(--pf-clouds-color), 3.375em -0.437em var(--pf-back-clouds-color), 4.625em -1.75em 0 0.437em var(--pf-clouds-color), 4em -0.625em var(--pf-back-clouds-color), 4.125em -2.125em 0 0.437em var(--pf-back-clouds-color);
+      transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+    }
+    .pf-theme-switch__stars-container {
+      position: absolute; color: var(--pf-stars-color); top: -100%; left: 0.312em; width: 2.75em; height: auto; transition: var(--pf-transition);
+    }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container { background-color: var(--pf-container-night-bg); }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__circle-container {
+      left: calc(100% - var(--pf-circle-container-offset) - var(--pf-circle-container-diameter));
+    }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__moon { transform: translate(0); }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__clouds { bottom: -4.062em; }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__stars-container { top: 50%; transform: translateY(-50%); }
+
+    :root {
+      --bg: #03040A;
+      --nav-bg: rgba(6, 8, 18, 0.78);
+      --surface: rgba(14, 17, 34, 0.76);
+      --surface-soft: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #22D3EE;
+      --indigo: #818CF8;
+      --emerald: #34D399;
+      --card-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+      --pill-bg: rgba(34, 211, 238, 0.12);
+      --pill-text: #22D3EE;
+      --pill-border: rgba(34, 211, 238, 0.32);
+      --pro-grad: linear-gradient(145deg, rgba(67, 56, 202, 0.42), rgba(14, 17, 36, 0.92), rgba(6, 182, 212, 0.25));
+      --hero-glow-1: rgba(99, 102, 241, 0.28);
+      --hero-glow-2: rgba(6, 182, 212, 0.24);
+      --hero-glow-3: rgba(168, 85, 247, 0.18);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F1F5F9;
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-soft: rgba(15, 23, 42, 0.045);
+      --border: rgba(15, 23, 42, 0.11);
+      --text: #0F172A;
+      --muted: #475569;
+      --cyan: #0284C7;
+      --indigo: #4F46E5;
+      --emerald: #059669;
+      --card-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --pill-bg: rgba(2, 132, 199, 0.1);
+      --pill-text: #0369A1;
+      --pill-border: rgba(2, 132, 199, 0.28);
+      --pro-grad: linear-gradient(145deg, #EEF2FF, #FFFFFF 55%, #ECFEFF);
+      --hero-glow-1: rgba(99, 102, 241, 0.14);
+      --hero-glow-2: rgba(6, 182, 212, 0.14);
+      --hero-glow-3: rgba(139, 92, 246, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Kanit', 'Kantumruy Pro', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .ambient-bg {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 14%, var(--hero-glow-1) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, var(--hero-glow-2) 0%, transparent 42%),
+        radial-gradient(circle at 52% 88%, var(--hero-glow-3) 0%, transparent 48%);
+    }
+    .orb {
+      position: absolute; border-radius: 9999px; filter: blur(80px); opacity: 0.55;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; top: -60px; left: -60px; background: radial-gradient(circle, #4F46E5, transparent 70%); }
+    .orb-2 { width: 380px; height: 380px; top: 140px; right: -80px; background: radial-gradient(circle, #06B6D4, transparent 70%); animation-delay: -5s; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, 24px) scale(1.1); }
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; text-decoration: none; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(20px); background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 18px; }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 6px 18px rgba(6, 182, 212, 0.3); }
+    .pill-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--pill-border);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-group {
+      display: inline-flex; padding: 3px; border-radius: 12px;
+      background: var(--surface-soft); border: 1px solid var(--border); gap: 3px;
+    }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px;
+      border: none; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 14px; font-weight: 700; font-size: 14px;
+      border: 1px solid transparent; cursor: pointer; font-family: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 55%, #06B6D4 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 30px rgba(6, 182, 212, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+    }
+    .btn-primary:hover { box-shadow: 0 16px 38px rgba(6, 182, 212, 0.48); }
+    .btn-telegram {
+      background: rgba(34, 158, 217, 0.14); border-color: rgba(34, 158, 217, 0.4);
+      color: #0EA5E9;
+    }
+    html[data-theme="dark"] .btn-telegram { color: #7DD3FC; }
+
+    .hero { padding: 68px 0 44px; text-align: center; }
+    .hero h1 {
+      font-size: clamp(32px, 5.2vw, 56px); line-height: 1.1; margin: 18px auto 16px;
+      max-width: 820px; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .gradient-text {
+      background: linear-gradient(95deg, #22D3EE 0%, #6366F1 52%, #06B6D4 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto 28px; font-size: 16px; }
+    .hero-cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+
+    .trial-banner {
+      display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 14px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald); font-size: 13.5px; font-weight: 600;
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.12);
+    }
+
+    .studio-showcase {
+      margin-top: 42px; padding: 26px; border-radius: 28px;
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: var(--card-shadow); backdrop-filter: blur(22px);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: left;
+    }
+    .showcase-step {
+      padding: 18px; border-radius: 20px; background: var(--surface-soft); border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .showcase-step:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, 0.45); }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+      border-radius: 11px; background: linear-gradient(135deg, #4F46E5, #06B6D4);
+      color: #FFF; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(6, 182, 212, 0.28);
+    }
+    .showcase-step h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+    .showcase-step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .section { padding: 48px 0; }
+    .section-title { font-size: 28px; font-weight: 800; margin: 0 0 8px; text-align: center; }
+    .section-sub { color: var(--muted); text-align: center; margin: 0 auto 30px; max-width: 600px; font-size: 14.5px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px;
+      box-shadow: var(--card-shadow); backdrop-filter: blur(18px);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Single Discounted Offer Card */
+    .offer-wrap { max-width: 560px; margin: 0 auto; }
+    .price-card-single {
+      position: relative; border-radius: 28px; padding: 34px 30px;
+      background: var(--pro-grad);
+      border: 1.5px solid rgba(34, 211, 238, 0.5);
+      box-shadow: 0 22px 60px rgba(6, 182, 212, 0.22), var(--card-shadow);
+      overflow: hidden;
+    }
+    .discount-ribbon {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      background: linear-gradient(90deg, #F59E0B, #EF4444); color: #FFF; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 14px; margin: 14px 0 8px; flex-wrap: wrap; }
+    .price-old { font-size: 24px; font-weight: 600; color: var(--muted); text-decoration: line-through; opacity: 0.8; }
+    .price-new { font-size: 46px; font-weight: 800; line-height: 1; }
+    .price-unit { font-size: 14px; font-weight: 500; color: var(--muted); }
+
+    .list { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 10px; font-size: 14px; }
+    .list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+
+    code.inline {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 2px 7px;
+      border-radius: 6px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--cyan);
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 30px 0; margin-top: 32px;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <img src="./assets/snap-studio-logo.svg" alt="Snap Studio Logo" />
+        <span>Snap Studio</span>
+        <span class="pill-tag" id="versionPill">v1.1.0</span>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Bilingual Flag Switch (EN / KM) -->
+        <div class="lang-group" role="group" aria-label="Language">
+          <button class="lang-btn active" id="btnLangEn" type="button">
+            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px"><rect width="36" height="24" fill="#fff"/><g fill="#B22234"><rect y="0" width="36" height="2"/><rect y="4" width="36" height="2"/><rect y="8" width="36" height="2"/><rect y="12" width="36" height="2"/><rect y="16" width="36" height="2"/><rect y="20" width="36" height="2"/></g><rect width="16" height="13" fill="#3C3B6E"/></svg>
+            <span>EN</span>
+          </button>
+          <button class="lang-btn" id="btnLangKm" type="button">
+            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px"><rect width="36" height="24" fill="#032EA1"/><rect y="6" width="36" height="12" fill="#E00025"/><path d="M11 16h14v1.5H11zm1.5-4.5h11V16h-11zm4.5-3.5 1-2 1 2v3.5h-2z" fill="#fff"/></svg>
+            <span>ខ្មែរ</span>
+          </button>
+        </div>
+
+        <!-- From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 -->
+        <label class="pf-theme-switch" title="Toggle Dark / Light Mode">
+          <input type="checkbox" class="pf-theme-switch__checkbox" id="themeToggle" checked />
+          <div class="pf-theme-switch__container">
+            <div class="pf-theme-switch__clouds"></div>
+            <div class="pf-theme-switch__stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <div class="pf-theme-switch__circle-container">
+              <div class="pf-theme-switch__sun-moon-container">
+                <div class="pf-theme-switch__moon">
+                  <div class="pf-theme-switch__spot"></div>
+                  <div class="pf-theme-switch__spot"></div>
+                  <div class="pf-theme-switch__spot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+
+        <a class="btn btn-primary" id="navDownloadBtn" href="./downloads/snap-studio-v1.1.0.zip" download="snap-studio-v1.1.0.zip" style="padding:9px 16px;font-size:13px;" data-i18n="navDownload">
+          Download
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill-tag" data-i18n="heroBadge">Chrome Extension • Biometric ID + AI Portrait Studio</span>
+      <h1 data-i18n="heroTitle">Studio-Grade <span class="gradient-text">ID &amp; Passport Photos</span> in Seconds</h1>
+      <p data-i18n="heroSubtitle">
+        Precision biometric face framing, AI wardrobe, hair, eyewear, and backdrop styling,
+        plus 300 DPI print sheet export (10×15 cm &amp; A4 PDF) right inside Google Chrome.
+      </p>
+
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="heroDownloadBtn" type="button" data-i18n="ctaDownload">
+          Download Snap Studio v1.1.0 (.zip)
+        </button>
+        <a class="btn btn-telegram" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" data-i18n="ctaTelegram">
+          Order License on Phum Digital ($7.5)
+        </a>
+      </div>
+
+      <div class="trial-banner" data-i18n="trialNote">
+        Free Daily Trial: 2 complete successful AI generations + exports every day (failed runs never count).
+      </div>
+
+      <div class="studio-showcase">
+        <div class="showcase-step">
+          <div class="step-badge">01</div>
+          <h3 data-i18n="f1Title">Biometric Crop HUD</h3>
+          <p data-i18n="f1Desc">Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm, or custom sizes with Auto-Fit centering.</p>
+        </div>
+        <div class="showcase-step">
+          <div class="step-badge">02</div>
+          <h3 data-i18n="f2Title">AI Wardrobe, Hair &amp; Backdrop</h3>
+          <p data-i18n="f2Desc">Keep real facial identity 100% intact while updating formal clothes, hair, glasses &amp; studio walls.</p>
+        </div>
+        <div class="showcase-step">
+          <div class="step-badge">03</div>
+          <h3 data-i18n="f3Title">300 DPI Print &amp; Export</h3>
+          <p data-i18n="f3Desc">Instant 10×15 cm or A4 sheet with cut guides, PDF export &amp; high-res PNG downloads.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="installHeading">How to Install Snap Studio</h2>
+      <p class="section-sub" data-i18n="installSub">Quick 1-minute setup in Chrome. Version updates &amp; patches sync directly from Settings.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="step-badge">1</div>
+          <h3 data-i18n="s1Title">Download &amp; Extract</h3>
+          <p data-i18n="s1Desc">Click <strong>Download</strong> above to save <code class="inline">snap-studio-v1.1.0.zip</code> directly and unzip the folder.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge">2</div>
+          <h3 data-i18n="s2Title">Open Chrome Extensions</h3>
+          <p data-i18n="s2Desc">Open <code class="inline">chrome://extensions</code> in Chrome and turn ON <strong>Developer mode</strong> (top-right).</p>
+        </article>
+        <article class="card">
+          <div class="step-badge">3</div>
+          <h3 data-i18n="s3Title">Load Unpacked</h3>
+          <p data-i18n="s3Desc">Click <strong>Load unpacked</strong>, pick the unzipped folder, and pin Snap Studio to Chrome!</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2 class="section-title" data-i18n="priceHeading">Special Launch Offer</h2>
+      <p class="section-sub" data-i18n="priceSub">Start with 2 free completed generations per day, or upgrade once for unlimited studio power.</p>
+
+      <div class="offer-wrap">
+        <article class="price-card-single">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span class="pill-tag">SNAP STUDIO PRO</span>
+            <span class="discount-ribbon" data-i18n="discountTag">25% OFF LAUNCH</span>
+          </div>
+
+          <div class="price-row">
+            <span class="price-old">$10</span>
+            <span class="price-new gradient-text" id="proPrice">$7.5</span>
+            <span class="price-unit" data-i18n="priceUnit">/ Full License (Was $10)</span>
+          </div>
+
+          <p style="margin:0;color:var(--muted);font-size:14px;" data-i18n="planProDesc">
+            Unlimited daily AI ID &amp; passport portrait generations, offline license security &amp; direct Phum Digital support.
+          </p>
+
+          <ul class="list">
+            <li data-i18n="pp1">Includes 2 free successful trial outputs/day even before activating</li>
+            <li data-i18n="pp2">Unlimited AI wardrobe, hair, eyewear &amp; backdrop generations with Pro key</li>
+            <li data-i18n="pp3">No hardware lock — works smoothly with Chrome install ID</li>
+            <li data-i18n="pp4">Automatic live patch &amp; version updates inside Settings</li>
+          </ul>
+
+          <a class="btn btn-primary" style="width:100%;" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" data-i18n="btnBuyTelegram">
+            Get License Key ($7.5) on Telegram — Phum Digital
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Snap Studio</strong> by <strong>Chuob Piseth (Phum Digital)</strong> •
+        Telegram: <a href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="color:var(--cyan);font-weight:600;">@phum_digital</a>
+      </p>
+      <p style="font-size:12px;opacity:0.75;">Copyright © 2026 Chuob Piseth. Protected by CPS DRM.</p>
+    </div>
+  </footer>
+
+  <script>
+    const DOWNLOAD_PATH = './downloads/snap-studio-v1.1.0.zip';
+    const DOWNLOAD_NAME = 'snap-studio-v1.1.0.zip';
+    let currentDownloadUrl = DOWNLOAD_PATH;
+
+    function triggerCleanDownload() {
+      const a = document.createElement('a');
+      a.href = currentDownloadUrl;
+      a.setAttribute('download', DOWNLOAD_NAME);
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    document.getElementById('heroDownloadBtn').addEventListener('click', triggerCleanDownload);
+
+    // Theme Switch (Light / Dark Mode)
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(dark) {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeToggle.checked = dark;
+      try { localStorage.setItem('snap_landing_theme', dark ? 'dark' : 'light'); } catch {}
+    }
+    try {
+      const savedTheme = localStorage.getItem('snap_landing_theme');
+      if (savedTheme === 'light') applyTheme(false);
+    } catch {}
+    themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked));
+
+    // Bilingual EN / KM
+    const i18n = {
+      en: {
+        navDownload: 'Download',
+        heroBadge: 'Chrome Extension • Biometric ID + AI Portrait Studio',
+        heroTitle: 'Studio-Grade <span class="gradient-text">ID &amp; Passport Photos</span> in Seconds',
+        heroSubtitle: 'Precision biometric face framing, AI wardrobe, hair, eyewear, and backdrop styling, plus 300 DPI print sheet export (10×15 cm &amp; A4 PDF) right inside Google Chrome.',
+        ctaDownload: 'Download Snap Studio v1.1.0 (.zip)',
+        ctaTelegram: 'Order License on Phum Digital ($7.5)',
+        trialNote: 'Free Daily Trial: 2 complete successful AI generations + exports every day (failed runs never count).',
+        f1Title: 'Biometric Crop HUD',
+        f1Desc: 'Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm, or custom sizes with Auto-Fit centering.',
+        f2Title: 'AI Wardrobe, Hair &amp; Backdrop',
+        f2Desc: 'Keep real facial identity 100% intact while updating formal clothes, hair, glasses &amp; studio walls.',
+        f3Title: '300 DPI Print &amp; Export',
+        f3Desc: 'Instant 10×15 cm or A4 sheet with cut guides, PDF export &amp; high-res PNG downloads.',
+        installHeading: 'How to Install Snap Studio',
+        installSub: 'Quick 1-minute setup in Chrome. Version updates &amp; patches sync directly from Settings.',
+        s1Title: 'Download &amp; Extract',
+        s1Desc: 'Click <strong>Download</strong> above to save <code class="inline">snap-studio-v1.1.0.zip</code> directly and unzip the folder.',
+        s2Title: 'Open Chrome Extensions',
+        s2Desc: 'Open <code class="inline">chrome://extensions</code> in Chrome and turn ON <strong>Developer mode</strong> (top-right).',
+        s3Title: 'Load Unpacked',
+        s3Desc: 'Click <strong>Load unpacked</strong>, pick the unzipped folder, and pin Snap Studio to Chrome!',
+        priceHeading: 'Special Launch Offer',
+        priceSub: 'Start with 2 free completed generations per day, or upgrade once for unlimited studio power.',
+        discountTag: '25% OFF LAUNCH',
+        priceUnit: '/ Full License (Was $10)',
+        planProDesc: 'Unlimited daily AI ID &amp; passport portrait generations, offline license security &amp; direct Phum Digital support.',
+        pp1: 'Includes 2 free successful trial outputs/day even before activating',
+        pp2: 'Unlimited AI wardrobe, hair, eyewear &amp; backdrop generations with Pro key',
+        pp3: 'No hardware lock — works smoothly with Chrome install ID',
+        pp4: 'Automatic live patch &amp; version updates inside Settings',
+        btnBuyTelegram: 'Get License Key ($7.5) on Telegram — Phum Digital'
+      },
+      km: {
+        navDownload: 'ទាញយក',
+        heroBadge: 'កម្មវិធី Chrome • កាត់រូបអត្តសញ្ញាណ និង AI ស្ទូឌីយោ',
+        heroTitle: 'បង្កើត<span class="gradient-text">រូបថតអត្តសញ្ញាណ និងលិខិតឆ្លងដែន</span>ក្នុងប៉ុន្មានវិនាទី',
+        heroSubtitle: 'កាត់រូបមុខតាមស្តង់ដារ ប្តូរសំលៀកបំពាក់ ម៉ូតសក់ វ៉ែនតា ពណ៌ផ្ទៃខាងក្រោយដោយ AI និងរៀបចំប្លង់បោះពុម្ព 300 DPI (10×15 cm / A4 PDF) ផ្ទាល់ក្នុង Chrome។',
+        ctaDownload: 'ទាញយក Snap Studio v1.1.0 (.zip)',
+        ctaTelegram: 'ទិញអាជ្ញាប័ណ្ណ Phum Digital ($7.5)',
+        trialNote: 'សាកល្បងឥតគិតថ្លៃ៖ បង្កើតរូប AI ជោគជ័យ និងរក្សាទុកបាន ២ ដងក្នុង ១ ថ្ងៃ (បើបរាជ័យ មិនកាត់ចំនួនឡើយ)។',
+        f1Title: 'កាត់រូបជាក់លាក់ (Biometric HUD)',
+        f1Desc: 'គាំទ្រខ្នាត 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm ឬកំណត់ទំហំខ្លួនឯងជាមួយ Auto-Fit។',
+        f2Title: 'AI ប្តូរឈុត សក់ និងផ្ទៃ',
+        f2Desc: 'រក្សាមុខមាត់មនុស្សដើម 100% ខណៈប្តូរអាវធំ សក់ វ៉ែនតា និងផ្ទៃស ឬខៀវ។',
+        f3Title: 'បោះពុម្ព 300 DPI ច្បាស់ខ្លាំង',
+        f3Desc: 'រៀបចំប្លង់ 10×15 cm ឬ A4 PDF ភ្លាមៗ ជាមួយបន្ទាត់កាត់ និងរូបភាព PNG ច្បាស់។',
+        installHeading: 'របៀបដំឡើង Snap Studio',
+        installSub: 'ដំឡើងងាយស្រួលក្នុង ១ នាទី។ កំណែថ្មី និង Patch អាចពិនិត្យផ្ទាល់ក្នុង Settings។',
+        s1Title: 'ទាញយក និងពន្លា ZIP',
+        s1Desc: 'ចុច <strong>ទាញយក</strong> ខាងលើ ដើម្បីរក្សាទុក <code class="inline">snap-studio-v1.1.0.zip</code> រួចពន្លា (Extract)។',
+        s2Title: 'បើក Chrome Extensions',
+        s2Desc: 'ចូល <code class="inline">chrome://extensions</code> ក្នុង Chrome រួចបើក <strong>Developer mode</strong>។',
+        s3Title: 'Load Unpacked',
+        s3Desc: 'ចុច <strong>Load unpacked</strong> រួចជ្រើសថតដែលបានពន្លា ជាការស្រេច!',
+        priceHeading: 'តម្លៃពិសេសសម្រាប់អាជ្ញាប័ណ្ណផ្លូវការ',
+        priceSub: 'សាកល្បងឥតគិតថ្លៃបាន ២ ដង/ថ្ងៃ ឬបញ្ចុះតម្លៃពិសេសពី $10 មកត្រឹម $7.5។',
+        discountTag: 'បញ្ចុះតម្លៃ 25%',
+        priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (តម្លៃដើម $10)',
+        planProDesc: 'បង្កើតរូប AI គ្មានដែនកំណត់ប្រចាំថ្ងៃ សុវត្ថិភាពខ្ពស់ និងគាំទ្រផ្ទាល់ពី Phum Digital។',
+        pp1: 'សាកល្បងឥតគិតថ្លៃបាន ២ រូបជោគជ័យ/ថ្ងៃ មុនពេលទិញ',
+        pp2: 'បង្កើតរូប AI ឈុត សក់ វ៉ែនតា និងផ្ទៃ គ្មានដែនកំណត់ជាមួយ Pro',
+        pp3: 'មិនជាប់ Hardware ID — ដំណើរការរលូនលើ Chrome របស់អ្នក',
+        pp4: 'ធ្វើបច្ចុប្បន្នភាព Patch និង Version ដោយស្វ័យប្រវត្តិក្នុង Settings',
+        btnBuyTelegram: 'ទិញកូដអាជ្ញាប័ណ្ណ ($7.5) តាម Telegram — Phum Digital'
+      }
+    };
+
+    const btnEn = document.getElementById('btnLangEn');
+    const btnKm = document.getElementById('btnLangKm');
+    function applyLang(lang) {
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      btnEn.classList.toggle('active', lang === 'en');
+      btnKm.classList.toggle('active', lang === 'km');
+      try { localStorage.setItem('snap_landing_lang', lang); } catch {}
+    }
+    btnEn.addEventListener('click', () => applyLang('en'));
+    btnKm.addEventListener('click', () => applyLang('km'));
+    try {
+      const savedLang = localStorage.getItem('snap_landing_lang');
+      if (savedLang === 'km') applyLang('km');
+    } catch {}
+
+    // Hydrate version pill cleanly from own domain version.json (no GitHub URLs)
+    fetch('./version.json').then(r => r.ok ? r.json() : null).then(v => {
+      if (v && v.version) {
+        document.getElementById('versionPill').textContent = 'v' + v.version;
+        if (v.downloadUrl && String(v.downloadUrl).startsWith('https://snap-studio.phumdigital.org/')) {
+          currentDownloadUrl = v.downloadUrl;
+          document.getElementById('navDownloadBtn').setAttribute('href', currentDownloadUrl);
+        }
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>
