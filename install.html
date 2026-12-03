@@ -133,25 +133,33 @@
         radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.20) 0%, transparent 42%);
     }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .nav .container { max-width: 1280px; }
     a { color: inherit; text-decoration: none; }
     .nav {
       position: sticky; top: 0; z-index: 40;
       backdrop-filter: blur(20px); background: var(--nav-bg); border-bottom: 1px solid var(--border);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 14px; flex-wrap: wrap; padding: 8px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; }
-    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .nav-links a { padding: 6px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 10px; flex-wrap: nowrap; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; flex-shrink: 0; white-space: nowrap; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { padding: 5px 10px; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
     .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface-soft); }
     .nav-links a.active { color: var(--cyan); font-weight: 700; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+    @media (max-width: 1040px) {
+      .nav-inner { flex-wrap: wrap; }
+      .nav-links { order: 3; width: 100%; padding-top: 4px; }
+    }
     .lang-group { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); gap: 3px; }
     .lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
     .lang-btn.active { background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFF; }
-    .pill-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--pill-border); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 14px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; font-family: inherit; }
+    .pill-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--pill-border); white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 14px; font-weight: 700; font-size: 14px; border: 1px solid transparent; cursor: pointer; font-family: inherit; white-space: nowrap; }
     .btn-primary { background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFF; box-shadow: 0 10px 26px rgba(6, 182, 212, 0.35); }
+    .btn-telegram { background: rgba(34, 158, 217, 0.14); border-color: rgba(34, 158, 217, 0.4); color: #0284C7; }
+    html[data-theme="dark"] .btn-telegram { color: #7DD3FC; }
     .hero-mini { padding: 48px 0 28px; text-align: center; }
     .hero-mini h1 { font-size: clamp(28px, 4.5vw, 46px); margin: 14px auto 12px; font-weight: 800; line-height: 1.12; }
     .gradient-text { background: linear-gradient(95deg, #22D3EE, #6366F1, #06B6D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -206,8 +214,14 @@
 
       <div class="nav-actions">
         <div class="lang-group" role="group">
-          <button class="lang-btn active" id="btnLangEn" type="button"><span>EN</span></button>
-          <button class="lang-btn" id="btnLangKm" type="button"><span>ខ្មែរ</span></button>
+          <button class="lang-btn active" id="btnLangEn" type="button">
+            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px"><rect width="36" height="24" fill="#fff"/><g fill="#B22234"><rect y="0" width="36" height="2"/><rect y="4" width="36" height="2"/><rect y="8" width="36" height="2"/><rect y="12" width="36" height="2"/><rect y="16" width="36" height="2"/><rect y="20" width="36" height="2"/></g><rect width="16" height="13" fill="#3C3B6E"/></svg>
+            <span>EN</span>
+          </button>
+          <button class="lang-btn" id="btnLangKm" type="button">
+            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px"><rect width="36" height="24" fill="#032EA1"/><rect y="6" width="36" height="12" fill="#E00025"/><path d="M11 16h14v1.5H11zm1.5-4.5h11V16h-11zm4.5-3.5 1-2 1 2v3.5h-2z" fill="#fff"/></svg>
+            <span>ខ្មែរ</span>
+          </button>
         </div>
 
         <!-- From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 -->
