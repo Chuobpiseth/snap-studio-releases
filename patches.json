@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.1.1-p1",
+  "patchVersion": "1.1.2-p1",
   "minAppVersion": "1.1.0",
-  "publishedAt": "2026-12-03",
-  "notes": "Snap Studio v1.1.1 — Null-safe Google Flow onboarding, sign-in wait & green status detection, privacy/consent auto-accept, default Snap Studio project persistence, Gemini Agent auto-disable, and Light Mode contrast fixes.",
+  "publishedAt": "2026-12-04",
+  "notes": "Snap Studio v1.1.2 — Resilient Google Flow + attachment button discovery with @ picker fallback, lifetime offline DRM grace, Chrome Sync key recovery, and silent prelaunch auto-update.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
