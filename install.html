@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Install &amp; Use — Snap Studio</title>
+  <link rel="canonical" href="https://snap-studio.phumdigital.org/install.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/snap-studio-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@300;400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /*
+     * From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
+     * MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad)
+     */
+    .pf-theme-switch {
+      --pf-toggle-size: 8.5px;
+      --pf-container-width: 5.625em;
+      --pf-container-height: 2.5em;
+      --pf-container-radius: 6.25em;
+      --pf-container-light-bg: #3D7EAE;
+      --pf-container-night-bg: #1D1F2C;
+      --pf-circle-container-diameter: 3.375em;
+      --pf-sun-moon-diameter: 2.125em;
+      --pf-sun-bg: #ECCA2F;
+      --pf-moon-bg: #C4C9D1;
+      --pf-spot-color: #959DB1;
+      --pf-circle-container-offset: calc((var(--pf-circle-container-diameter) - var(--pf-container-height)) / 2 * -1);
+      --pf-stars-color: #fff;
+      --pf-clouds-color: #F3FDFF;
+      --pf-back-clouds-color: #AACADF;
+      --pf-transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
+      --pf-circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
+      display: inline-flex; align-items: center; flex-shrink: 0;
+    }
+    .pf-theme-switch, .pf-theme-switch *, .pf-theme-switch *::before, .pf-theme-switch *::after {
+      box-sizing: border-box; margin: 0; padding: 0; font-size: var(--pf-toggle-size);
+    }
+    .pf-theme-switch__container {
+      width: var(--pf-container-width); height: var(--pf-container-height);
+      background-color: var(--pf-container-light-bg); border-radius: var(--pf-container-radius);
+      overflow: hidden; cursor: pointer;
+      box-shadow: 0em -0.062em 0.062em rgba(0,0,0,0.25), 0em 0.062em 0.125em rgba(255,255,255,0.65);
+      transition: var(--pf-transition); position: relative;
+    }
+    .pf-theme-switch__container::before {
+      content: ""; position: absolute; z-index: 1; inset: 0;
+      box-shadow: 0em 0.05em 0.187em rgba(0,0,0,0.25) inset; border-radius: var(--pf-container-radius);
+    }
+    .pf-theme-switch__checkbox { display: none; }
+    .pf-theme-switch__circle-container {
+      width: var(--pf-circle-container-diameter); height: var(--pf-circle-container-diameter);
+      background-color: rgba(255,255,255,0.1); position: absolute;
+      left: var(--pf-circle-container-offset); top: var(--pf-circle-container-offset);
+      border-radius: var(--pf-container-radius);
+      box-shadow: inset 0 0 0 3.375em rgba(255,255,255,0.1), 0 0 0 0.625em rgba(255,255,255,0.1), 0 0 0 1.25em rgba(255,255,255,0.1);
+      display: flex; transition: var(--pf-circle-transition); pointer-events: none;
+    }
+    .pf-theme-switch__sun-moon-container {
+      pointer-events: auto; position: relative; z-index: 2;
+      width: var(--pf-sun-moon-diameter); height: var(--pf-sun-moon-diameter);
+      margin: auto; border-radius: var(--pf-container-radius); background-color: var(--pf-sun-bg);
+      box-shadow: 0.062em 0.062em 0.062em 0em rgba(254,255,239,0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+      filter: drop-shadow(0.062em 0.125em 0.125em rgba(0,0,0,0.25)); overflow: hidden; transition: var(--pf-transition);
+    }
+    .pf-theme-switch__moon {
+      transform: translateX(100%); width: 100%; height: 100%; background-color: var(--pf-moon-bg);
+      border-radius: inherit; box-shadow: 0.062em 0.062em 0.062em 0em rgba(254,255,239,0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+      transition: var(--pf-transition); position: relative;
+    }
+    .pf-theme-switch__spot {
+      position: absolute; top: 0.75em; left: 0.312em; width: 0.75em; height: 0.75em;
+      border-radius: var(--pf-container-radius); background-color: var(--pf-spot-color);
+    }
+    .pf-theme-switch__spot:nth-of-type(2) { width: 0.375em; height: 0.375em; top: 0.937em; left: 1.375em; }
+    .pf-theme-switch__spot:nth-last-of-type(3) { width: 0.25em; height: 0.25em; top: 0.312em; left: 0.812em; }
+    .pf-theme-switch__clouds {
+      width: 1.25em; height: 1.25em; background-color: var(--pf-clouds-color);
+      border-radius: var(--pf-container-radius); position: absolute; bottom: -0.625em; left: 0.312em;
+      box-shadow: 0.937em 0.312em var(--pf-clouds-color), -0.312em -0.312em var(--pf-back-clouds-color), 1.437em 0.375em var(--pf-clouds-color), 0.5em -0.125em var(--pf-back-clouds-color), 2.187em 0 var(--pf-clouds-color), 1.25em -0.062em var(--pf-back-clouds-color), 2.937em 0.312em var(--pf-clouds-color), 2em -0.312em var(--pf-back-clouds-color), 3.625em -0.062em var(--pf-clouds-color), 2.625em 0em var(--pf-back-clouds-color), 4.5em -0.312em var(--pf-clouds-color), 3.375em -0.437em var(--pf-back-clouds-color), 4.625em -1.75em 0 0.437em var(--pf-clouds-color), 4em -0.625em var(--pf-back-clouds-color), 4.125em -2.125em 0 0.437em var(--pf-back-clouds-color);
+      transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+    }
+    .pf-theme-switch__stars-container {
+      position: absolute; color: var(--pf-stars-color); top: -100%; left: 0.312em; width: 2.75em; height: auto; transition: var(--pf-transition);
+    }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container { background-color: var(--pf-container-night-bg); }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__circle-container {
+      left: calc(100% - var(--pf-circle-container-offset) - var(--pf-circle-container-diameter));
+    }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__moon { transform: translate(0); }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__clouds { bottom: -4.062em; }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__stars-container { top: 50%; transform: translateY(-50%); }
+
+    :root {
+      --bg: #03040A;
+      --nav-bg: rgba(6, 8, 18, 0.82);
+      --surface: rgba(14, 17, 34, 0.82);
+      --surface-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #22D3EE;
+      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
+      --pill-bg: rgba(34, 211, 238, 0.12);
+      --pill-text: #22D3EE;
+      --pill-border: rgba(34, 211, 238, 0.34);
+    }
+    html[data-theme="light"] {
+      --bg: #F1F5F9;
+      --nav-bg: rgba(255, 255, 255, 0.90);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-soft: rgba(15, 23, 42, 0.045);
+      --border: rgba(15, 23, 42, 0.11);
+      --text: #0F172A;
+      --muted: #475569;
+      --cyan: #0284C7;
+      --card-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --pill-bg: rgba(2, 132, 199, 0.1);
+      --pill-text: #0369A1;
+      --pill-border: rgba(2, 132, 199, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Kanit', 'Kantumruy Pro', system-ui, sans-serif;
+      background-color: var(--bg); color: var(--text); line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .ambient-bg {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.20) 0%, transparent 42%);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; text-decoration: none; }
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(20px); background: var(--nav-bg); border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 14px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface-soft); }
+    .nav-links a.active { color: var(--cyan); font-weight: 700; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-group { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); gap: 3px; }
+    .lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFF; }
+    .pill-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--pill-border); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 14px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFF; box-shadow: 0 10px 26px rgba(6, 182, 212, 0.35); }
+    .hero-mini { padding: 48px 0 28px; text-align: center; }
+    .hero-mini h1 { font-size: clamp(28px, 4.5vw, 46px); margin: 14px auto 12px; font-weight: 800; line-height: 1.12; }
+    .gradient-text { background: linear-gradient(95deg, #22D3EE, #6366F1, #06B6D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px;
+      margin-bottom: 24px; box-shadow: var(--card-shadow); display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; align-items: center;
+    }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+      border-radius: 12px; background: linear-gradient(135deg, #4F46E5, #06B6D4);
+      color: #FFF; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; margin-bottom: 12px;
+    }
+    .shot-box {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); background: #070912;
+    }
+    .shot-box img { display: block; width: 100%; height: auto; }
+    code.inline {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 2px 7px;
+      border-radius: 6px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--cyan);
+    }
+    .chrome-bar-mock {
+      background: #111827; color: #F8FAFC; border-radius: 16px; padding: 18px; border: 1px solid rgba(255,255,255,0.12);
+      font-size: 13px;
+    }
+    .chrome-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .chrome-btns { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .chrome-pill { padding: 6px 14px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #7DD3FC; font-weight: 600; font-size: 12px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/snap-studio-logo.svg" alt="Snap Studio" />
+        <span>Snap Studio</span>
+        <span class="pill-tag">v1.1.0</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="./index.html#home" data-i18n="navHome">Home</a>
+        <a href="./index.html#features" data-i18n="navFeatures">Features</a>
+        <a href="./index.html#demos" data-i18n="navDemos">Before &amp; After</a>
+        <a href="./index.html#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="./install.html" class="active" data-i18n="navInstall">How to Install</a>
+        <a href="./index.html#subscribe" data-i18n="navSubscribe">Subscribe</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-group" role="group">
+          <button class="lang-btn active" id="btnLangEn" type="button"><span>EN</span></button>
+          <button class="lang-btn" id="btnLangKm" type="button"><span>ខ្មែរ</span></button>
+        </div>
+
+        <!-- From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 -->
+        <label class="pf-theme-switch" title="Toggle Dark / Light Mode">
+          <input type="checkbox" class="pf-theme-switch__checkbox" id="themeToggle" checked />
+          <div class="pf-theme-switch__container">
+            <div class="pf-theme-switch__clouds"></div>
+            <div class="pf-theme-switch__stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <div class="pf-theme-switch__circle-container">
+              <div class="pf-theme-switch__sun-moon-container">
+                <div class="pf-theme-switch__moon">
+                  <div class="pf-theme-switch__spot"></div>
+                  <div class="pf-theme-switch__spot"></div>
+                  <div class="pf-theme-switch__spot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+
+        <a class="btn btn-primary" href="./downloads/snap-studio-v1.1.0.zip" download="snap-studio-v1.1.0.zip" style="padding:8px 15px;font-size:13px;" data-i18n="navDownload">
+          Download
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero-mini">
+      <span class="pill-tag" data-i18n="badge">CHROME EXTENSION SETUP &amp; USER GUIDE</span>
+      <h1 data-i18n="title">How to <span class="gradient-text">Install &amp; Use</span> Snap Studio</h1>
+      <p style="color:var(--muted);max-width:650px;margin:0 auto 24px;" data-i18n="subtitle">
+        Download the package from our homepage, load it into Google Chrome in under 1 minute, and start generating ID portraits right away.
+      </p>
+      <a class="btn btn-primary" href="./downloads/snap-studio-v1.1.0.zip" download="snap-studio-v1.1.0.zip" data-i18n="btnDownload">
+        Download Snap Studio v1.1.0 (.zip)
+      </a>
+    </section>
+
+    <!-- Step 1 -->
+    <section class="step-card">
+      <div>
+        <div class="step-badge">01</div>
+        <h2 style="margin:0 0 8px;" data-i18n="s1Title">Download from Homepage &amp; Unzip</h2>
+        <p style="color:var(--muted);font-size:14.5px;" data-i18n="s1Desc">
+          Click the <strong>Download</strong> button to save <code class="inline">snap-studio-v1.1.0.zip</code> to your computer. Right-click the ZIP file and choose <strong>Extract All</strong> into a permanent folder (e.g., <code class="inline">Documents\SnapStudio</code>).
+        </p>
+      </div>
+      <div class="chrome-bar-mock">
+        <div style="font-weight:700;color:#22D3EE;margin-bottom:6px;">snap-studio-v1.1.0.zip → Extract</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#94A3B8;line-height:1.8;">
+          📁 SnapStudio/<br/>
+          &nbsp;&nbsp;├── manifest.json<br/>
+          &nbsp;&nbsp;├── sidepanel.html<br/>
+          &nbsp;&nbsp;├── background.js<br/>
+          &nbsp;&nbsp;└── assets/ ...
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step-card">
+      <div>
+        <div class="step-badge">02</div>
+        <h2 style="margin:0 0 8px;" data-i18n="s2Title">Enable Developer Mode &amp; Load Unpacked</h2>
+        <p style="color:var(--muted);font-size:14.5px;" data-i18n="s2Desc">
+          Open a new tab and type <code class="inline">chrome://extensions</code>. Toggle <strong>Developer mode</strong> ON (top-right corner), click <strong>Load unpacked</strong> (top-left), and choose the extracted <code class="inline">SnapStudio</code> folder.
+        </p>
+      </div>
+      <div class="chrome-bar-mock">
+        <div class="chrome-top">
+          <span style="font-family:'JetBrains Mono',monospace;">chrome://extensions</span>
+          <span style="color:#34D399;font-weight:700;">● Developer mode: ON</span>
+        </div>
+        <div class="chrome-btns">
+          <span class="chrome-pill">Load unpacked</span>
+          <span style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.06);color:#94A3B8;font-size:12px;">Pack extension</span>
+          <span style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.06);color:#94A3B8;font-size:12px;">Update</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step-card">
+      <div>
+        <div class="step-badge">03</div>
+        <h2 style="margin:0 0 8px;" data-i18n="s3Title">Pin &amp; Start Your First Project</h2>
+        <p style="color:var(--muted);font-size:14.5px;" data-i18n="s3Desc">
+          Pin Snap Studio to your Chrome toolbar and click its icon to open the Project Hub. Pick <strong>New ID Photo Project</strong> (or click <strong>Try Sample Photo</strong> to preview immediately).
+        </p>
+      </div>
+      <div class="shot-box">
+        <img src="./assets/screen-hub.png" alt="Snap Studio Project Hub Real Screenshot" />
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="step-card">
+      <div>
+        <div class="step-badge">04</div>
+        <h2 style="margin:0 0 8px;" data-i18n="s4Title">Biometric Framing &amp; Auto-Fit Crop</h2>
+        <p style="color:var(--muted);font-size:14.5px;" data-i18n="s4Desc">
+          Upload any candid photo or selfie. Select Passport (<code class="inline">3.5×4.5 cm</code>), <code class="inline">4×6 cm</code>, <code class="inline">3×4 cm</code>, or custom size, click <strong>Auto Fit</strong>, and adjust with the Biometric HUD before moving to Style &amp; AI.
+        </p>
+      </div>
+      <div class="shot-box">
+        <img src="./assets/screen-crop.png" alt="Snap Studio Biometric Cropper HUD Real Screenshot" />
+      </div>
+    </section>
+
+    <!-- Step 5 -->
+    <section class="step-card">
+      <div>
+        <div class="step-badge">05</div>
+        <h2 style="margin:0 0 8px;" data-i18n="s5Title">Style Clothes, Hair, Glasses &amp; Generate with Google Flow</h2>
+        <p style="color:var(--muted);font-size:14.5px;" data-i18n="s5Desc">
+          Make sure you are signed in to Google Flow once in Chrome. Choose Clothes, Hair, Glasses, and Backdrop (White or Blue), then click <strong>Generate Portrait</strong>. Free users get <strong>2 complete outputs/day</strong>; Pro users get unlimited runs.
+        </p>
+      </div>
+      <div class="shot-box">
+        <img src="./assets/screen-studio.png" alt="Snap Studio AI Styling Panel Real Screenshot" />
+      </div>
+    </section>
+
+    <!-- Step 6 -->
+    <section class="step-card">
+      <div>
+        <div class="step-badge">06</div>
+        <h2 style="margin:0 0 8px;" data-i18n="s6Title">Activate License &amp; Auto-Updates in Settings</h2>
+        <p style="color:var(--muted);font-size:14.5px;" data-i18n="s6Desc">
+          Open <strong>Settings</strong> inside Snap Studio to enter your <strong>$7.5 Pro License Key</strong> (from Phum Digital Telegram), check for new versions or patches, or switch between English / Khmer &amp; Light / Dark mode.
+        </p>
+      </div>
+      <div class="shot-box">
+        <img src="./assets/screen-settings.png" alt="Snap Studio Settings Real Screenshot" />
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Snap Studio</strong> by <strong>Chuob Piseth (Phum Digital)</strong> •
+        <a href="./index.html" style="color:var(--cyan);">← Back to Homepage</a> •
+        <a href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="color:var(--cyan);">Telegram @phum_digital</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(dark) {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeToggle.checked = dark;
+      try { localStorage.setItem('snap_landing_theme', dark ? 'dark' : 'light'); } catch {}
+    }
+    try { if (localStorage.getItem('snap_landing_theme') === 'light') applyTheme(false); } catch {}
+    themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked));
+
+    const dict = {
+      en: {
+        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navInstall: 'How to Install', navSubscribe: 'Subscribe', navDownload: 'Download',
+        badge: 'CHROME EXTENSION SETUP &amp; USER GUIDE',
+        title: 'How to <span class="gradient-text">Install &amp; Use</span> Snap Studio',
+        subtitle: 'Download the package from our homepage, load it into Google Chrome in under 1 minute, and start generating ID portraits right away.',
+        btnDownload: 'Download Snap Studio v1.1.0 (.zip)',
+        s1Title: 'Download from Homepage &amp; Unzip',
+        s1Desc: 'Click the <strong>Download</strong> button to save <code class="inline">snap-studio-v1.1.0.zip</code> to your computer. Right-click the ZIP file and choose <strong>Extract All</strong> into a permanent folder.',
+        s2Title: 'Enable Developer Mode &amp; Load Unpacked',
+        s2Desc: 'Open a new tab and go to <code class="inline">chrome://extensions</code>. Turn ON <strong>Developer mode</strong> (top-right), click <strong>Load unpacked</strong>, and pick your extracted folder.',
+        s3Title: 'Pin &amp; Start Your First Project',
+        s3Desc: 'Pin Snap Studio to your Chrome toolbar and click it to open the Project Hub. Start a <strong>New ID Photo Project</strong> or test immediately with <strong>Try Sample Photo</strong>.',
+        s4Title: 'Biometric Framing &amp; Auto-Fit Crop',
+        s4Desc: 'Upload any portrait or selfie, pick a document size (<code class="inline">3.5×4.5 cm</code>, <code class="inline">4×6 cm</code>, etc.), click <strong>Auto Fit</strong>, and continue to Style &amp; AI.',
+        s5Title: 'Style Clothes, Hair, Glasses &amp; Generate with Google Flow',
+        s5Desc: 'Choose Clothes, Hair, Glasses, and White or Blue Backdrop, then click <strong>Generate Portrait</strong>. Free users receive <strong>2 complete outputs/day</strong>.',
+        s6Title: 'Activate License &amp; Auto-Updates in Settings',
+        s6Desc: 'Open <strong>Settings</strong> to activate your <strong>$7.5 Pro License Key</strong>, check version &amp; live patches, or change Language and Light/Dark Mode.'
+      },
+      km: {
+        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navInstall: 'របៀបដំឡើង', navSubscribe: 'របៀបទិញ', navDownload: 'ទាញយក',
+        badge: 'ការណែនាំដំឡើង CHROME EXTENSION និងរបៀបប្រើប្រាស់',
+        title: 'របៀប<span class="gradient-text">ដំឡើង និងប្រើប្រាស់</span> Snap Studio',
+        subtitle: 'ទាញយកឯកសារពីទំព័រដើម ដំឡើងចូល Chrome ក្នុងពេលមិនដល់ ១ នាទី រួចចាប់ផ្តើមបង្កើតរូបថតអត្តសញ្ញាណភ្លាមៗ។',
+        btnDownload: 'ទាញយក Snap Studio v1.1.0 (.zip)',
+        s1Title: '១. ទាញយកពីទំព័រដើម និងពន្លា ZIP',
+        s1Desc: 'ចុចប៊ូតុង <strong>ទាញយក</strong> ដើម្បីរក្សាទុក <code class="inline">snap-studio-v1.1.0.zip</code>។ បន្ទាប់មកចុច Mouse ស្តាំរើស <strong>Extract All</strong> ទុកក្នុងថតឯកសារ។',
+        s2Title: '២. បើក Developer Mode និង Load Unpacked',
+        s2Desc: 'បើកផ្ទាំងថ្មី វាយ <code class="inline">chrome://extensions</code>។ បើក <strong>Developer mode</strong> (ខាងលើស្តាំ) ចុច <strong>Load unpacked</strong> រួចជ្រើសថតដែលបានពន្លា។',
+        s3Title: '៣. បើក Snap Studio និងចាប់ផ្តើមគម្រោង',
+        s3Desc: 'ចុចលើរូបសញ្ញា Snap Studio ក្នុង Chrome។ ជ្រើស <strong>គម្រោងរូបថតអត្តសញ្ញាណ</strong> ឬចុច <strong>សាកល្បងរូបថតគំរូ</strong>។',
+        s4Title: '៤. កាត់តម្រឹមមុខតាមស្តង់ដារ (Biometric HUD)',
+        s4Desc: 'បញ្ចូលរូបថត ជ្រើសទំហំ (<code class="inline">3.5×4.5 cm</code>, <code class="inline">4×6 cm</code> ។ល។) ចុច <strong>Auto Fit</strong> រួចបន្តទៅ Style &amp; AI។',
+        s5Title: '៥. ជ្រើសអាវ សក់ វ៉ែនតា និងបង្កើតដោយ Google Flow',
+        s5Desc: 'ជ្រើសសម្លៀកបំពាក់ ម៉ូតសក់ វ៉ែនតា និងពណ៌ផ្ទៃស/ខៀវ រួចចុច <strong>Generate Portrait</strong>។ កញ្ចប់ឥតគិតថ្លៃបាន ២ ដង/ថ្ងៃ។',
+        s6Title: '៦. ដាក់អាជ្ញាប័ណ្ណ Pro និងពិនិត្យកំណែថ្មីក្នុង Settings',
+        s6Desc: 'ចូល <strong>Settings</strong> ដើម្បីដាក់កូដ <strong>$7.5 Pro</strong>, ពិនិត្យកំណែថ្មី ឬប្តូរភាសា និង Light/Dark Mode។'
+      }
+    };
+    const btnEn = document.getElementById('btnLangEn');
+    const btnKm = document.getElementById('btnLangKm');
+    function applyLang(lang) {
+      const d = dict[lang] || dict.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.innerHTML = d[k];
+      });
+      btnEn.classList.toggle('active', lang === 'en');
+      btnKm.classList.toggle('active', lang === 'km');
+      try { localStorage.setItem('snap_landing_lang', lang); } catch {}
+    }
+    btnEn.addEventListener('click', () => applyLang('en'));
+    btnKm.addEventListener('click', () => applyLang('km'));
+    try { if (localStorage.getItem('snap_landing_lang') === 'km') applyLang('km'); } catch {}
+  </script>
+</body>
+</html>

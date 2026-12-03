@@ -32,9 +32,7 @@
       --pf-back-clouds-color: #AACADF;
       --pf-transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
       --pf-circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; flex-shrink: 0;
     }
     .pf-theme-switch, .pf-theme-switch *, .pf-theme-switch *::before, .pf-theme-switch *::after {
       box-sizing: border-box; margin: 0; padding: 0; font-size: var(--pf-toggle-size);
@@ -48,8 +46,7 @@
     }
     .pf-theme-switch__container::before {
       content: ""; position: absolute; z-index: 1; inset: 0;
-      box-shadow: 0em 0.05em 0.187em rgba(0,0,0,0.25) inset, 0em 0.05em 0.187em rgba(0,0,0,0.25) inset;
-      border-radius: var(--pf-container-radius);
+      box-shadow: 0em 0.05em 0.187em rgba(0,0,0,0.25) inset; border-radius: var(--pf-container-radius);
     }
     .pf-theme-switch__checkbox { display: none; }
     .pf-theme-switch__circle-container {
@@ -75,7 +72,6 @@
     .pf-theme-switch__spot {
       position: absolute; top: 0.75em; left: 0.312em; width: 0.75em; height: 0.75em;
       border-radius: var(--pf-container-radius); background-color: var(--pf-spot-color);
-      box-shadow: 0em 0.0312em 0.062em rgba(0,0,0,0.25) inset;
     }
     .pf-theme-switch__spot:nth-of-type(2) { width: 0.375em; height: 0.375em; top: 0.937em; left: 1.375em; }
     .pf-theme-switch__spot:nth-last-of-type(3) { width: 0.25em; height: 0.25em; top: 0.312em; left: 0.812em; }
@@ -98,8 +94,8 @@
 
     :root {
       --bg: #03040A;
-      --nav-bg: rgba(6, 8, 18, 0.80);
-      --surface: rgba(14, 17, 34, 0.78);
+      --nav-bg: rgba(6, 8, 18, 0.82);
+      --surface: rgba(14, 17, 34, 0.80);
       --surface-soft: rgba(255, 255, 255, 0.045);
       --border: rgba(255, 255, 255, 0.11);
       --text: #F8FAFC;
@@ -141,13 +137,9 @@
     html { scroll-behavior: smooth; }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: 'Kanit', 'Kantumruy Pro', system-ui, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      margin: 0; font-family: 'Kanit', 'Kantumruy Pro', system-ui, sans-serif;
+      background-color: var(--bg); color: var(--text); line-height: 1.6;
+      overflow-x: hidden; transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     .ambient-bg {
@@ -168,21 +160,19 @@
       to { transform: translate(28px, 24px) scale(1.1); }
     }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
     a { color: inherit; text-decoration: none; }
 
     .nav {
       position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(20px); background: var(--nav-bg);
-      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px); background: var(--nav-bg); border-bottom: 1px solid var(--border);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 14px; flex-wrap: wrap; padding: 8px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; shrink: 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 12px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; flex-shrink: 0; }
     .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 6px 18px rgba(6, 182, 212, 0.3); }
-    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .nav-links a {
-      padding: 6px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 500; color: var(--muted);
-      transition: all 0.2s ease;
+      padding: 6px 11px; border-radius: 10px; font-size: 13.5px; font-weight: 500; color: var(--muted); transition: all 0.2s ease;
     }
     .nav-links a:hover { color: var(--text); background: var(--surface-soft); }
 
@@ -194,10 +184,7 @@
     }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .lang-group {
-      display: inline-flex; padding: 3px; border-radius: 12px;
-      background: var(--surface-soft); border: 1px solid var(--border); gap: 3px;
-    }
+    .lang-group { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); gap: 3px; }
     .lang-btn {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px;
       border: none; background: transparent; color: var(--muted); font-family: inherit;
@@ -210,87 +197,111 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 24px; border-radius: 14px; font-weight: 700; font-size: 14px;
+      padding: 13px 22px; border-radius: 14px; font-weight: 700; font-size: 14px;
       border: 1px solid transparent; cursor: pointer; font-family: inherit;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary {
       background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 55%, #06B6D4 100%);
-      color: #FFFFFF;
-      box-shadow: 0 12px 30px rgba(6, 182, 212, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+      color: #FFFFFF; box-shadow: 0 12px 30px rgba(6, 182, 212, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
     }
     .btn-primary:hover { box-shadow: 0 16px 38px rgba(6, 182, 212, 0.5); }
-    .btn-secondary {
-      background: var(--surface-soft); border-color: var(--border); color: var(--text);
-    }
-    .btn-telegram {
-      background: rgba(34, 158, 217, 0.14); border-color: rgba(34, 158, 217, 0.4);
-      color: #0284C7;
-    }
+    .btn-secondary { background: var(--surface-soft); border-color: var(--border); color: var(--text); }
+    .btn-telegram { background: rgba(34, 158, 217, 0.14); border-color: rgba(34, 158, 217, 0.4); color: #0284C7; }
     html[data-theme="dark"] .btn-telegram { color: #7DD3FC; }
 
-    .hero { padding: 56px 0 40px; text-align: center; }
+    /* Split 2-column Hero */
+    .hero-split {
+      padding: 52px 0 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      .hero-split { grid-template-columns: 0.92fr 1.08fr; }
+    }
     .powered-row {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
-      padding: 6px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 6px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
       font-size: 12px; font-weight: 600; color: var(--muted); box-shadow: var(--card-shadow);
     }
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 56px); line-height: 1.1; margin: 18px auto 16px;
-      max-width: 840px; font-weight: 800; letter-spacing: -0.02em;
+    .hero-left h1 {
+      font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; margin: 16px 0 14px;
+      font-weight: 800; letter-spacing: -0.02em;
     }
     .gradient-text {
       background: linear-gradient(95deg, #22D3EE 0%, #6366F1 52%, #06B6D4 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { color: var(--muted); max-width: 660px; margin: 0 auto 26px; font-size: 16px; }
-    .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-
+    .hero-left p { color: var(--muted); font-size: 15.5px; margin: 0 0 24px; max-width: 520px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
     .trial-banner {
-      display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 14px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px;
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.14));
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--emerald); font-size: 13.5px; font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.35); color: var(--emerald); font-size: 13px; font-weight: 600;
     }
 
-    /* Hero App Screenshot Frame */
+    /* Right Hero Screenshot Window */
     .preview-frame {
-      margin: 34px auto 0; max-width: 960px; border-radius: 26px; padding: 12px;
+      border-radius: 22px; padding: 10px;
       background: linear-gradient(145deg, rgba(34, 211, 238, 0.35), rgba(99, 102, 241, 0.28), rgba(255, 255, 255, 0.08));
-      box-shadow: 0 28px 80px rgba(6, 182, 212, 0.22), var(--card-shadow);
+      box-shadow: 0 24px 65px rgba(6, 182, 212, 0.22), var(--card-shadow);
     }
-    .preview-inner {
-      border-radius: 18px; overflow: hidden; background: #070912; border: 1px solid rgba(255,255,255,0.12);
+    .preview-inner { border-radius: 15px; overflow: hidden; background: #070912; border: 1px solid rgba(255,255,255,0.12); }
+    .preview-tabs {
+      display: flex; align-items: center; gap: 6px; padding: 9px 12px; overflow-x: auto;
+      background: rgba(10, 12, 24, 0.96); border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .preview-bar {
-      display: flex; align-items: center; justify-content: space-between; padding: 10px 16px;
-      background: rgba(12, 14, 28, 0.96); border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #94A3B8;
+    .shot-tab {
+      border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: #94A3B8;
+      padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;
+      white-space: nowrap; transition: all 0.2s;
     }
-    .dots { display: flex; gap: 6px; }
-    .dots span { width: 10px; height: 10px; border-radius: 999px; }
-    .preview-img { display: block; width: 100%; height: auto; object-fit: cover; }
+    .shot-tab.active {
+      background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFF; border-color: transparent;
+    }
+    .preview-img { display: block; width: 100%; height: auto; }
 
-    .section { padding: 56px 0; }
+    .section { padding: 52px 0; }
     .section-title { font-size: 28px; font-weight: 800; margin: 0 0 8px; text-align: center; }
-    .section-sub { color: var(--muted); text-align: center; margin: 0 auto 32px; max-width: 620px; font-size: 14.5px; }
+    .section-sub { color: var(--muted); text-align: center; margin: 0 auto 32px; max-width: 650px; font-size: 14.5px; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
+
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px;
       box-shadow: var(--card-shadow); backdrop-filter: blur(18px);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .card:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, 0.42); }
-    .card h3 { margin: 0 0 8px; font-size: 18px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .step-badge {
-      display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
-      border-radius: 11px; background: linear-gradient(135deg, #4F46E5, #06B6D4);
-      color: #FFF; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; margin-bottom: 14px;
-      box-shadow: 0 6px 16px rgba(6, 182, 212, 0.28);
+    .card h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 700; }
+    .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .feat-icon { margin-bottom: 12px; display: inline-flex; }
+
+    /* Before & After Demo Cards */
+    .demo-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
+      box-shadow: var(--card-shadow); display: flex; flex-direction: column;
     }
+    .demo-media { position: relative; background: #070912; }
+    .demo-media img { display: block; width: 100%; height: auto; object-fit: cover; }
+    .demo-labels {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; pointer-events: none;
+    }
+    .badge-before, .badge-after {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .badge-before { background: rgba(15, 23, 42, 0.78); color: #E2E8F0; border: 1px solid rgba(255,255,255,0.2); }
+    .badge-after { background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFF; border: 1px solid rgba(255,255,255,0.28); }
+    .demo-body { padding: 18px 20px; }
+    .demo-body h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+    .demo-body p { margin: 0; font-size: 13px; color: var(--muted); }
 
     /* Pricing Cards */
     .price-card-pro {
@@ -309,25 +320,10 @@
     .list { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 10px; font-size: 14px; }
     .list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
 
-    /* FAQ Accordion */
-    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
-    details.faq-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 22px;
-      box-shadow: var(--card-shadow); backdrop-filter: blur(16px); transition: border-color 0.2s ease;
-    }
-    details.faq-item[open] { border-color: rgba(34, 211, 238, 0.45); }
-    details.faq-item summary {
-      cursor: pointer; font-weight: 700; font-size: 15.5px; list-style: none;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after {
-      content: "+"; font-family: 'JetBrains Mono', monospace; font-size: 18px; color: var(--cyan);
-    }
-    details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item .faq-body {
-      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 14px; line-height: 1.65;
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+      border-radius: 10px; background: linear-gradient(135deg, #4F46E5, #06B6D4);
+      color: #FFF; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; margin-bottom: 12px;
     }
 
     code.inline {
@@ -357,9 +353,11 @@
 
       <div class="nav-links">
         <a href="#home" data-i18n="navHome">Home</a>
-        <a href="#features" data-i18n="navHow">How it Works</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#demos" data-i18n="navDemos">Before &amp; After</a>
         <a href="#pricing" data-i18n="navPricing">Pricing</a>
-        <a href="#faq" data-i18n="navFaq">Install &amp; FAQ</a>
+        <a href="#subscribe" data-i18n="navSubscribe">How to Subscribe</a>
+        <a href="./install.html" data-i18n="navInstall">How to Install</a>
         <a href="#about" data-i18n="navAbout">About</a>
       </div>
 
@@ -405,105 +403,201 @@
   </nav>
 
   <main class="container">
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="powered-row">
-        <!-- Gemini 4-point sparkle SVG -->
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#38BDF8" />
-              <stop offset="0.5" stop-color="#818CF8" />
-              <stop offset="1" stop-color="#22D3EE" />
-            </linearGradient>
-          </defs>
-          <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="url(#geminiGrad)" />
-        </svg>
-        <span data-i18n="heroBadge">Powered by Google Flow &amp; Gemini AI • Chrome Workstation</span>
-        <!-- Flow connected nodes SVG -->
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
-          <circle cx="6" cy="7" r="2.5" stroke="#22D3EE" stroke-width="2" />
-          <circle cx="18" cy="17" r="2.5" stroke="#818CF8" stroke-width="2" />
-          <path d="M8.5 7H12C14.2 7 15.5 8.3 15.5 10.5V17H15.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
-        </svg>
+    <!-- Split Hero: Left (Name + Slogan + CTA) / Right (Real Extension UI Screenshots) -->
+    <section class="hero-split" id="home">
+      <div class="hero-left">
+        <div class="powered-row">
+          <!-- Gemini Sparkle SVG -->
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#38BDF8" />
+                <stop offset="0.5" stop-color="#818CF8" />
+                <stop offset="1" stop-color="#22D3EE" />
+              </linearGradient>
+            </defs>
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="url(#geminiGrad)" />
+          </svg>
+          <span data-i18n="heroBadge">Powered by Google Flow &amp; Gemini AI</span>
+          <!-- Flow Nodes SVG -->
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+            <circle cx="6" cy="7" r="2.5" stroke="#22D3EE" stroke-width="2" />
+            <circle cx="18" cy="17" r="2.5" stroke="#818CF8" stroke-width="2" />
+            <path d="M8.5 7H12C14.2 7 15.5 8.3 15.5 10.5V17H15.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 data-i18n="heroTitle">Snap Studio — <span class="gradient-text">Studio-Grade ID &amp; Passport Photos</span> from Any Selfie</h1>
+        <p data-i18n="heroSubtitle">
+          Turn casual or angled selfies into straight, official ID portraits with formal suits, school &amp; police uniforms,
+          clean hairstyles, glasses, and 300 DPI print sheets — automated directly inside Google Chrome.
+        </p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="heroDownloadBtn" type="button" data-i18n="ctaDownload">
+            Download Extension v1.1.0 (.zip)
+          </button>
+          <a class="btn btn-secondary" href="./install.html" data-i18n="ctaInstallPage">
+            How to Install Guide
+          </a>
+        </div>
+
+        <div class="trial-banner" data-i18n="trialNote">
+          Free Version: 2 complete outputs/day • Launch Pro Offer: $7.5 (was $10)
+        </div>
       </div>
 
-      <h1 data-i18n="heroTitle">Studio-Grade <span class="gradient-text">ID &amp; Passport Photos</span> in Seconds</h1>
-      <p data-i18n="heroSubtitle">
-        Biometric face cropping, AI wardrobe, hairstyle, eyewear &amp; backdrop styling powered by Google Flow &amp; Gemini,
-        plus 300 DPI print sheet export (10×15 cm &amp; A4 PDF) inside Chrome.
-      </p>
-
-      <div class="hero-cta">
-        <button class="btn btn-primary" id="heroDownloadBtn" type="button" data-i18n="ctaDownload">
-          Download Snap Studio v1.1.0 (.zip)
-        </button>
-        <a class="btn btn-secondary" href="#pricing" data-i18n="ctaPricing">
-          View Plans (Free + $7.5 Pro)
-        </a>
-        <a class="btn btn-telegram" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" data-i18n="ctaTelegram">
-          Telegram: Phum Digital
-        </a>
-      </div>
-
-      <div class="trial-banner" data-i18n="trialNote">
-        Free Version Included: Generate &amp; save 2 completed ID portraits per day (failed runs never count).
-      </div>
-
-      <!-- Application Screenshot Showcase -->
-      <div class="preview-frame">
-        <div class="preview-inner">
-          <div class="preview-bar">
-            <div class="dots">
-              <span style="background:#EF4444;"></span>
-              <span style="background:#F59E0B;"></span>
-              <span style="background:#10B981;"></span>
+      <div class="hero-right">
+        <div class="preview-frame">
+          <div class="preview-inner">
+            <div class="preview-tabs">
+              <button class="shot-tab active" type="button" data-shot="./assets/screen-crop.png" data-i18n="tabCrop">Biometric Crop HUD</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-studio.png" data-i18n="tabStudio">Style &amp; AI Generate</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-hair.png" data-i18n="tabHair">Hair &amp; Glasses</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-hub.png" data-i18n="tabHub">Project Hub</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-settings.png" data-i18n="tabSettings">Settings &amp; DRM</button>
             </div>
-            <span style="font-family:'JetBrains Mono',monospace;">Snap Studio — AI ID Photo Workstation</span>
-            <span class="pill-tag" style="padding:2px 8px;font-size:10px;">Google Flow + Gemini</span>
+            <img id="heroShotImg" src="./assets/screen-crop.png" alt="Snap Studio Real Extension UI Screenshot" class="preview-img" />
           </div>
-          <img
-            src="./assets/studio-showcase.jpg"
-            alt="Snap Studio Extension Interface Preview"
-            class="preview-img"
-            onerror="this.style.display='none'"
-          />
         </div>
       </div>
     </section>
 
-    <!-- How It Works -->
+    <!-- All Features List with Custom SVG Icons (Hairstyle, Glasses, Clothes, Backdrop, Crop, Print, Google Flow + Gemini) -->
     <section class="section" id="features">
-      <h2 class="section-title" data-i18n="featHeading">How Snap Studio Works with Google Flow</h2>
+      <h2 class="section-title" data-i18n="featHeading">Complete Studio Feature Toolkit</h2>
       <p class="section-sub" data-i18n="featSub">
-        Three focused steps that preserve 100% real facial identity while automating studio-level outfits, hair, glasses, and lighting.
+        Every tool needed by photo shops, students, office staff, and everyday creators — powered by crisp SVG presets and Google Flow AI.
       </p>
-      <div class="grid-3">
+
+      <div class="grid-4">
         <article class="card">
-          <div class="step-badge">01</div>
-          <h3 data-i18n="f1Title">Upload &amp; Biometric Crop HUD</h3>
-          <p data-i18n="f1Desc">Drop any portrait photo, click Auto-Fit, and frame to Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm, or custom dimensions.</p>
+          <span class="feat-icon">
+            <svg viewBox="0 0 36 36" width="38" height="38" fill="none"><rect width="36" height="36" rx="10" fill="#6366F1" fill-opacity="0.16" stroke="#818CF8"/><path d="M12 10c0-3 3-4.5 6-4.5s6 1.5 6 4.5c2 1.2 2.5 4.2 1.2 6.5-1-1.8-2.5-3-4.5-3.4-1.5 1-3.9 1-5.4 0-2 .4-3.5 1.6-4.5 3.4C9.5 14.2 10 11.2 12 10Z" fill="#818CF8"/><path d="M13 24l10-10m-10 0l10 10" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <h3 data-i18n="ftHairTitle">Hairstyle Studio</h3>
+          <p data-i18n="ftHairDesc">Classic short cut, neat side part, executive updo, or keep natural hair — keeps ears visible and forehead tidy.</p>
         </article>
+
         <article class="card">
-          <div class="step-badge">02</div>
-          <h3 data-i18n="f2Title">Generate via Google Flow &amp; Gemini</h3>
-          <p data-i18n="f2Desc">Select suit, hairstyle, glasses, and pure white or passport blue backdrop. Snap Studio automates Google Flow seamlessly in the background.</p>
+          <span class="feat-icon">
+            <svg viewBox="0 0 36 36" width="38" height="38" fill="none"><rect width="36" height="36" rx="10" fill="#06B6D4" fill-opacity="0.16" stroke="#22D3EE"/><rect x="7" y="14" width="9" height="7" rx="2.5" stroke="#22D3EE" stroke-width="2"/><rect x="20" y="14" width="9" height="7" rx="2.5" stroke="#22D3EE" stroke-width="2"/><path d="M16 17h4" stroke="#818CF8" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <h3 data-i18n="ftGlassesTitle">Eyewear &amp; Glasses Control</h3>
+          <p data-i18n="ftGlassesDesc">Keep existing glasses, remove glare/frames cleanly for strict passport rules, or try professional clear-lens frames.</p>
         </article>
+
         <article class="card">
-          <div class="step-badge">03</div>
-          <h3 data-i18n="f3Title">300 DPI Print &amp; Instant Export</h3>
-          <p data-i18n="f3Desc">Preview, apply to canvas, arrange 10×15 cm or A4 print sheets with cut lines, and export print-ready PNG or PDF files.</p>
+          <span class="feat-icon">
+            <svg viewBox="0 0 36 36" width="38" height="38" fill="none"><rect width="36" height="36" rx="10" fill="#3B82F6" fill-opacity="0.16" stroke="#60A5FA"/><path d="M13 9l5 3 5-3 5 4-2.5 5-2.5-1.5V27H13V16.5L10.5 18 8 13l5-4Z" fill="#60A5FA" fill-opacity="0.3" stroke="#93C5FD" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 data-i18n="ftClothesTitle">Suits, Student &amp; Official Uniforms</h3>
+          <p data-i18n="ftClothesDesc">Business suits, white student uniforms, Cambodian civil/police uniforms, or upload any custom attire reference.</p>
+        </article>
+
+        <article class="card">
+          <span class="feat-icon">
+            <svg viewBox="0 0 36 36" width="38" height="38" fill="none"><rect width="36" height="36" rx="10" fill="#0EA5E9" fill-opacity="0.16" stroke="#38BDF8"/><rect x="9" y="8" width="18" height="20" rx="4" fill="#0066CC" stroke="#E2E8F0" stroke-width="1.6"/><circle cx="18" cy="15" r="3" fill="#FFF"/><path d="M12.5 25c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5" fill="#FFF"/></svg>
+          </span>
+          <h3 data-i18n="ftBgTitle">Blue &amp; White Backdrops</h3>
+          <p data-i18n="ftBgDesc">One-click Official Passport Blue (#0066CC), Pure Studio White (#FFFFFF), or any custom backdrop color + studio lighting.</p>
+        </article>
+
+        <article class="card">
+          <span class="feat-icon">
+            <svg viewBox="0 0 36 36" width="38" height="38" fill="none"><rect width="36" height="36" rx="10" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE"/><path d="M9 13V9h4M23 9h4v4M9 23v4h4M23 27h4v-4" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/><ellipse cx="18" cy="18" rx="4.5" ry="6" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="2.5 2"/></svg>
+          </span>
+          <h3 data-i18n="ftCropTitle">Biometric Crop HUD</h3>
+          <p data-i18n="ftCropDesc">Exact presets for Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm, or custom cm/mm/inch with Auto-Fit centering.</p>
+        </article>
+
+        <article class="card">
+          <span class="feat-icon">
+            <svg viewBox="0 0 36 36" width="38" height="38" fill="none"><rect width="36" height="36" rx="10" fill="#10B981" fill-opacity="0.14" stroke="#34D399"/><rect x="9" y="8" width="8" height="9" rx="1.5" fill="#34D399" fill-opacity="0.45" stroke="#34D399"/><rect x="19" y="8" width="8" height="9" rx="1.5" fill="#34D399" fill-opacity="0.45" stroke="#34D399"/><rect x="9" y="19" width="8" height="9" rx="1.5" fill="#34D399" fill-opacity="0.45" stroke="#34D399"/><rect x="19" y="19" width="8" height="9" rx="1.5" fill="#34D399" fill-opacity="0.45" stroke="#34D399"/></svg>
+          </span>
+          <h3 data-i18n="ftPrintTitle">300 DPI Print Sheets</h3>
+          <p data-i18n="ftPrintDesc">Auto-arrange photos on 10×15 cm or A4 paper with trim/cut guides and export ultra-crisp PNG or printable PDF.</p>
+        </article>
+
+        <article class="card">
+          <span class="feat-icon">
+            <svg viewBox="0 0 36 36" width="38" height="38" fill="none"><rect width="36" height="36" rx="10" fill="#8B5CF6" fill-opacity="0.16" stroke="#A78BFA"/><path d="M18 7l2.2 6.8L27 16l-6.8 2.2L18 25l-2.2-6.8L9 16l6.8-2.2L18 7Z" fill="#22D3EE"/><circle cx="27" cy="25" r="2.2" fill="#A78BFA"/></svg>
+          </span>
+          <h3 data-i18n="ftFlowTitle">Google Flow &amp; Gemini Auto-Pilot</h3>
+          <p data-i18n="ftFlowDesc">Runs in Chrome using your Google Flow session with zero paid API keys — keeping the person's real face 100% consistent.</p>
+        </article>
+
+        <article class="card">
+          <span class="feat-icon">
+            <svg viewBox="0 0 36 36" width="38" height="38" fill="none"><rect width="36" height="36" rx="10" fill="#F59E0B" fill-opacity="0.14" stroke="#FBBF24"/><circle cx="18" cy="18" r="7" stroke="#FBBF24" stroke-width="1.8"/><path d="M11 18h14M18 11c2.2 2 2.2 12 0 14M18 11c-2.2 2-2.2 12 0 14" stroke="#FCD34D" stroke-width="1.4"/></svg>
+          </span>
+          <h3 data-i18n="ftUiTitle">Bilingual &amp; Light/Dark UI</h3>
+          <p data-i18n="ftUiDesc">Full Khmer (ខ្មែរ) and English workspace with Kanit typography, Side Panel or App Window mode, and Light/Dark switch.</p>
         </article>
       </div>
     </section>
 
-    <!-- Pricing (Free Version + Pro $7.5 Discount) -->
+    <!-- Before & After Real Transformations Showcase -->
+    <section class="section" id="demos">
+      <h2 class="section-title" data-i18n="demoHeading">Before &amp; After AI Transformations</h2>
+      <p class="section-sub" data-i18n="demoSub">
+        Real examples from angled smartphone selfies straight to front-facing official ID portraits with studio uniforms and backdrops.
+      </p>
+
+      <div class="grid-3">
+        <!-- Demo 1: Kid Student + Blue Background -->
+        <article class="demo-card">
+          <div class="demo-media">
+            <div class="demo-labels">
+              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
+              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
+            </div>
+            <img src="./assets/demo-kid-student.jpg" alt="Kid casual selfie to straight student ID photo on blue background" />
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d1Title">Student Kid • Uniform + Blue Backdrop</h3>
+            <p data-i18n="d1Desc">Angled outdoor selfie automatically straightened into a crisp white Cambodian student uniform on official Passport Blue background.</p>
+          </div>
+        </article>
+
+        <!-- Demo 2: Female Cambodia Police + Blue Background -->
+        <article class="demo-card">
+          <div class="demo-media">
+            <div class="demo-labels">
+              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
+              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
+            </div>
+            <img src="./assets/demo-female-police.jpg" alt="Female selfie to straight Cambodian Police official ID portrait on blue background" />
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d2Title">Female • Cambodia Police Uniform + Blue</h3>
+            <p data-i18n="d2Desc">Casual selfie converted into a straight, formal Cambodia Police official ID portrait with neat tied hair and solid Blue backdrop.</p>
+          </div>
+        </article>
+
+        <!-- Demo 3: Male Professional Suit + White Background -->
+        <article class="demo-card">
+          <div class="demo-media">
+            <div class="demo-labels">
+              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
+              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
+            </div>
+            <img src="./assets/demo-man-pro.jpg" alt="Male t-shirt selfie to straight professional suit passport photo on white background" />
+          </div>
+          <div class="demo-body">
+            <h3 data-i18n="d3Title">Male • Professional Suit + White Backdrop</h3>
+            <p data-i18n="d3Desc">Casual t-shirt selfie upgraded to a sharp navy business suit, white dress shirt, tie, and Pure White Studio backdrop.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pricing Plans (Free 2/day + Pro $7.5) -->
     <section class="section" id="pricing">
       <h2 class="section-title" data-i18n="priceHeading">Plans &amp; Pricing</h2>
-      <p class="section-sub" data-i18n="priceSub">Start free with 2 complete generations per day, or unlock unlimited Pro studio power for $7.5.</p>
+      <p class="section-sub" data-i18n="priceSub">Try the Free version twice per day, or upgrade once for unlimited studio generations.</p>
 
       <div class="grid-2">
-        <!-- Free Version -->
         <article class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <span class="pill-tag" data-i18n="planFreeTag">FREE VERSION</span>
@@ -512,13 +606,13 @@
           <h3 style="margin-top:14px;font-size:21px;" data-i18n="planFreeTitle">Free Daily Trial</h3>
           <div class="price-row">
             <span class="price-new">$0</span>
-            <span class="price-unit" data-i18n="freeUnit">/ 2 complete runs every day</span>
+            <span class="price-unit" data-i18n="freeUnit">/ 2 complete tasks every day</span>
           </div>
-          <p data-i18n="planFreeDesc">Test the complete workflow from input photo to finished saved portrait without paying first.</p>
+          <p data-i18n="planFreeDesc">Test the complete workflow from casual selfie input to saved portrait output without paying first.</p>
           <ul class="list">
-            <li data-i18n="pf1">2 free successful AI portrait generations every day</li>
-            <li data-i18n="pf2">Failed or cancelled runs never waste your daily limit</li>
-            <li data-i18n="pf3">Save &amp; print every completed result at 300 DPI</li>
+            <li data-i18n="pf1">2 free completed AI portrait generations every day</li>
+            <li data-i18n="pf2">Failed or cancelled runs never waste your daily quota</li>
+            <li data-i18n="pf3">Save &amp; print every finished result at 300 DPI</li>
             <li data-i18n="pf4">Unlimited local biometric cropping &amp; Light/Dark themes</li>
           </ul>
           <button class="btn btn-secondary" type="button" style="width:100%;" id="freeDownloadBtn" data-i18n="btnTryFree">
@@ -526,7 +620,6 @@
           </button>
         </article>
 
-        <!-- Pro Version -->
         <article class="card price-card-pro">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <span class="pill-tag">SNAP STUDIO PRO</span>
@@ -538,75 +631,59 @@
             <span class="price-new gradient-text">$7.5</span>
             <span class="price-unit" data-i18n="priceUnit">/ Full License (Was $10)</span>
           </div>
-          <p data-i18n="planProDesc">Unlimited daily ID &amp; passport generations for photo shops, print studios, and professionals.</p>
+          <p data-i18n="planProDesc">Unlimited daily ID &amp; passport portrait generations for photo shops, studios, and professionals.</p>
           <ul class="list">
             <li data-i18n="pp1">Unlimited AI portrait generations every day</li>
-            <li data-i18n="pp2">All Suits, Hairstyles, Glasses &amp; Backdrop Lighting modes</li>
+            <li data-i18n="pp2">All Suits, Uniforms, Hairstyles, Glasses &amp; Lighting modes</li>
             <li data-i18n="pp3">No hardware ID lock — offline verification via CPS DRM</li>
-            <li data-i18n="pp4">Automatic updates, live patches &amp; direct Phum Digital support</li>
+            <li data-i18n="pp4">Automatic live patches, updates &amp; Phum Digital support</li>
           </ul>
           <a class="btn btn-primary" style="width:100%;" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" data-i18n="btnBuyTelegram">
-            Order Pro License ($7.5) on Telegram — Phum Digital
+            Subscribe ($7.5) on Telegram — Phum Digital
           </a>
         </article>
       </div>
     </section>
 
-    <!-- FAQ / Install & Usage Q&A -->
-    <section class="section" id="faq">
-      <h2 class="section-title" data-i18n="faqHeading">Installation Guide &amp; FAQ (Q&amp;A)</h2>
-      <p class="section-sub" data-i18n="faqSub">Everything you need to install, connect with Google Flow, use your free 2/day quota, and activate Pro.</p>
+    <!-- Dedicated How to Subscribe Section -->
+    <section class="section" id="subscribe">
+      <h2 class="section-title" data-i18n="subHeading">How to Subscribe &amp; Activate Pro</h2>
+      <p class="section-sub" data-i18n="subSub">Simple 3-step activation with no hardware ID required. Works immediately after entering your license key.</p>
 
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary data-i18n="q1">1. How do I download and install Snap Studio in Chrome?</summary>
-          <div class="faq-body" data-i18n="a1">
-            Click <strong>Download Snap Studio</strong> to save <code class="inline">snap-studio-v1.1.0.zip</code>, extract the folder, open <code class="inline">chrome://extensions</code> in Google Chrome, switch on <strong>Developer mode</strong> (top-right), click <strong>Load unpacked</strong>, and select the extracted folder.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary data-i18n="q2">2. How do I use it with Google Flow &amp; Gemini to create an ID photo?</summary>
-          <div class="faq-body" data-i18n="a2">
-            Sign in to Google Flow once in Chrome. Open Snap Studio, upload your customer's portrait, frame it with the Crop HUD, choose Hair/Clothes/Glasses/Backdrop, and press <strong>Generate AI Portrait</strong>. Snap Studio automatically submits references to Flow and imports the result directly back to your canvas.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary data-i18n="q3">3. How does the Free Version (2 times a day) count tasks?</summary>
-          <div class="faq-body" data-i18n="a3">
-            You receive <strong>2 free successful generations per day</strong>. A run only counts once an input portrait successfully generates a finished output image that you can review, print, and save. If a run fails or is cancelled, zero daily quota is deducted.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary data-i18n="q4">4. How do I upgrade from Free to the $7.5 Pro License?</summary>
-          <div class="faq-body" data-i18n="a4">
-            Message <strong>Phum Digital</strong> on Telegram (<code class="inline">@phum_digital</code>) to purchase your license key for <strong>$7.5</strong> (discounted from $10). Paste your key into <strong>Settings → CPS DRM License → Activate</strong> and unlock unlimited generations immediately without any hardware lock.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary data-i18n="q5">5. How do I check for updates or live patches?</summary>
-          <div class="faq-body" data-i18n="a5">
-            Open Snap Studio <strong>Settings → Updates &amp; Patch Manager</strong>, click <strong>Check Updates</strong>, or enable <strong>Auto-refresh &amp; reload</strong> so live selector/preset patches apply cleanly.
-          </div>
-        </details>
+      <div class="grid-3">
+        <article class="card">
+          <div class="step-badge">1</div>
+          <h3 data-i18n="sub1Title">Message Phum Digital on Telegram</h3>
+          <p data-i18n="sub1Desc">Contact <code class="inline">@phum_digital</code> on Telegram to subscribe to <strong>Snap Studio Pro ($7.5 launch price)</strong> via ABA / KHQR or local payment.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge">2</div>
+          <h3 data-i18n="sub2Title">Receive Your License Key</h3>
+          <p data-i18n="sub2Desc">You will immediately receive a verified <strong>CPS DRM Key</strong> (<code class="inline">CPS-XXXX-...</code>) or offline <code class="inline">.cpslicense</code> file for product <code class="inline">SNAP-STUDIO</code>.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge">3</div>
+          <h3 data-i18n="sub3Title">Paste in Settings &amp; Unlock</h3>
+          <p data-i18n="sub3Desc">Open <strong>Snap Studio → Settings → CPS DRM License</strong>, paste your key, and click <strong>Activate</strong> for unlimited studio generations.</p>
+        </article>
       </div>
     </section>
 
     <!-- About Section -->
     <section class="section" id="about">
-      <div class="card" style="max-width:900px;margin:0 auto;">
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
-          <img src="./assets/snap-studio-logo.svg" alt="Snap Studio" width="48" height="48" style="border-radius:14px;" />
-          <div>
-            <h2 style="margin:0;font-size:22px;font-weight:800;" data-i18n="aboutTitle">About Snap Studio</h2>
-            <p style="margin:2px 0 0;font-size:13px;" data-i18n="aboutOwner">Created &amp; Owned by <strong>Chuob Piseth (Phum Digital)</strong></p>
+      <div class="card" style="max-width:960px;margin:0 auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img src="./assets/snap-studio-logo.svg" alt="Snap Studio" width="48" height="48" style="border-radius:14px;" />
+            <div>
+              <h2 style="margin:0;font-size:22px;font-weight:800;" data-i18n="aboutTitle">About Snap Studio</h2>
+              <p style="margin:2px 0 0;font-size:13px;" data-i18n="aboutOwner">Owned &amp; Created by <strong>Chuob Piseth (Phum Digital)</strong></p>
+            </div>
           </div>
+          <a class="btn btn-secondary" href="./install.html" style="padding:9px 16px;font-size:13px;" data-i18n="btnReadInstall">Read Install Guide →</a>
         </div>
         <p style="font-size:14.5px;line-height:1.7;" data-i18n="aboutBody">
-          <strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built specifically for Cambodian &amp; international portrait standards. It combines accurate biometric framing, live Google Flow &amp; Gemini AI portrait automation, 300 DPI print sheet generation (10×15 cm &amp; A4 PDF), and privacy-first CPS DRM licensing (no OS hardware fingerprinting, no API secret exposure).
+          <strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and international ID standards. Combining biometric framing, Google Flow &amp; Gemini AI portrait synthesis, 300 DPI print sheet output (10×15 cm &amp; A4 PDF), and privacy-respecting CPS DRM licensing, it helps studios and individuals produce official portraits in seconds without leaking private API secrets or hardware IDs.
         </p>
       </div>
     </section>
@@ -636,151 +713,120 @@
       a.click();
       a.remove();
     }
-
     document.getElementById('heroDownloadBtn').addEventListener('click', triggerCleanDownload);
     document.getElementById('freeDownloadBtn').addEventListener('click', triggerCleanDownload);
 
-    // Theme Switch (Light / Dark Mode)
+    // Screenshot tab switcher in Hero
+    const heroImg = document.getElementById('heroShotImg');
+    document.querySelectorAll('.shot-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.shot-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        heroImg.src = btn.getAttribute('data-shot');
+      });
+    });
+
+    // Dark / Light Theme Switch
     const themeToggle = document.getElementById('themeToggle');
     function applyTheme(dark) {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       themeToggle.checked = dark;
       try { localStorage.setItem('snap_landing_theme', dark ? 'dark' : 'light'); } catch {}
     }
-    try {
-      if (localStorage.getItem('snap_landing_theme') === 'light') applyTheme(false);
-    } catch {}
+    try { if (localStorage.getItem('snap_landing_theme') === 'light') applyTheme(false); } catch {}
     themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked));
 
     // Bilingual EN / KM
     const i18n = {
       en: {
-        navHome: 'Home',
-        navHow: 'How it Works',
-        navPricing: 'Pricing',
-        navFaq: 'Install &amp; FAQ',
-        navAbout: 'About',
-        navDownload: 'Download',
-        heroBadge: 'Powered by Google Flow &amp; Gemini AI • Chrome Workstation',
-        heroTitle: 'Studio-Grade <span class="gradient-text">ID &amp; Passport Photos</span> in Seconds',
-        heroSubtitle: 'Biometric face cropping, AI wardrobe, hairstyle, eyewear &amp; backdrop styling powered by Google Flow &amp; Gemini, plus 300 DPI print sheet export (10×15 cm &amp; A4 PDF) inside Chrome.',
-        ctaDownload: 'Download Snap Studio v1.1.0 (.zip)',
-        ctaPricing: 'View Plans (Free + $7.5 Pro)',
-        ctaTelegram: 'Telegram: Phum Digital',
-        trialNote: 'Free Version Included: Generate &amp; save 2 completed ID portraits per day (failed runs never count).',
-        featHeading: 'How Snap Studio Works with Google Flow',
-        featSub: 'Three focused steps that preserve 100% real facial identity while automating studio-level outfits, hair, glasses, and lighting.',
-        f1Title: 'Upload &amp; Biometric Crop HUD',
-        f1Desc: 'Drop any portrait photo, click Auto-Fit, and frame to Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm, or custom dimensions.',
-        f2Title: 'Generate via Google Flow &amp; Gemini',
-        f2Desc: 'Select suit, hairstyle, glasses, and pure white or passport blue backdrop. Snap Studio automates Google Flow seamlessly in the background.',
-        f3Title: '300 DPI Print &amp; Instant Export',
-        f3Desc: 'Preview, apply to canvas, arrange 10×15 cm or A4 print sheets with cut lines, and export print-ready PNG or PDF files.',
-        priceHeading: 'Plans &amp; Pricing',
-        priceSub: 'Start free with 2 complete generations per day, or unlock unlimited Pro studio power for $7.5.',
-        planFreeTag: 'FREE VERSION',
-        freeQuotaTag: '2 Tasks / Day',
-        planFreeTitle: 'Free Daily Trial',
-        freeUnit: '/ 2 complete runs every day',
-        planFreeDesc: 'Test the complete workflow from input photo to finished saved portrait without paying first.',
-        pf1: '2 free successful AI portrait generations every day',
-        pf2: 'Failed or cancelled runs never waste your daily limit',
-        pf3: 'Save &amp; print every completed result at 300 DPI',
-        pf4: 'Unlimited local biometric cropping &amp; Light/Dark themes',
+        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navSubscribe: 'How to Subscribe', navInstall: 'How to Install', navAbout: 'About', navDownload: 'Download',
+        heroBadge: 'Powered by Google Flow &amp; Gemini AI',
+        heroTitle: 'Snap Studio — <span class="gradient-text">Studio-Grade ID &amp; Passport Photos</span> from Any Selfie',
+        heroSubtitle: 'Turn casual or angled selfies into straight, official ID portraits with formal suits, school &amp; police uniforms, clean hairstyles, glasses, and 300 DPI print sheets — automated directly inside Google Chrome.',
+        ctaDownload: 'Download Extension v1.1.0 (.zip)', ctaInstallPage: 'How to Install Guide',
+        trialNote: 'Free Version: 2 complete outputs/day • Launch Pro Offer: $7.5 (was $10)',
+        tabCrop: 'Biometric Crop HUD', tabStudio: 'Style &amp; AI Generate', tabHair: 'Hair &amp; Glasses', tabHub: 'Project Hub', tabSettings: 'Settings &amp; DRM',
+        featHeading: 'Complete Studio Feature Toolkit', featSub: 'Every tool needed by photo shops, students, office staff, and everyday creators — powered by crisp SVG presets and Google Flow AI.',
+        ftHairTitle: 'Hairstyle Studio', ftHairDesc: 'Classic short cut, neat side part, executive updo, or keep natural hair — keeps ears visible and forehead tidy.',
+        ftGlassesTitle: 'Eyewear &amp; Glasses Control', ftGlassesDesc: 'Keep existing glasses, remove glare/frames cleanly for strict passport rules, or try professional clear-lens frames.',
+        ftClothesTitle: 'Suits, Student &amp; Official Uniforms', ftClothesDesc: 'Business suits, white student uniforms, Cambodian civil/police uniforms, or upload any custom attire reference.',
+        ftBgTitle: 'Blue &amp; White Backdrops', ftBgDesc: 'One-click Official Passport Blue (#0066CC), Pure Studio White (#FFFFFF), or any custom backdrop color + studio lighting.',
+        ftCropTitle: 'Biometric Crop HUD', ftCropDesc: 'Exact presets for Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm, or custom cm/mm/inch with Auto-Fit centering.',
+        ftPrintTitle: '300 DPI Print Sheets', ftPrintDesc: 'Auto-arrange photos on 10×15 cm or A4 paper with trim/cut guides and export ultra-crisp PNG or printable PDF.',
+        ftFlowTitle: 'Google Flow &amp; Gemini Auto-Pilot', ftFlowDesc: 'Runs in Chrome using your Google Flow session with zero paid API keys — keeping the person\'s real face 100% consistent.',
+        ftUiTitle: 'Bilingual &amp; Light/Dark UI', ftUiDesc: 'Full Khmer (ខ្មែរ) and English workspace with Kanit typography, Side Panel or App Window mode, and Light/Dark switch.',
+        demoHeading: 'Before &amp; After AI Transformations', demoSub: 'Real examples from angled smartphone selfies straight to front-facing official ID portraits with studio uniforms and backdrops.',
+        lblBefore: 'BEFORE (Selfie)', lblAfter: 'AFTER (Studio AI)',
+        d1Title: 'Student Kid • Uniform + Blue Backdrop', d1Desc: 'Angled outdoor selfie automatically straightened into a crisp white Cambodian student uniform on official Passport Blue background.',
+        d2Title: 'Female • Cambodia Police Uniform + Blue', d2Desc: 'Casual selfie converted into a straight, formal Cambodia Police official ID portrait with neat tied hair and solid Blue backdrop.',
+        d3Title: 'Male • Professional Suit + White Backdrop', d3Desc: 'Casual t-shirt selfie upgraded to a sharp navy business suit, white dress shirt, tie, and Pure White Studio backdrop.',
+        priceHeading: 'Plans &amp; Pricing', priceSub: 'Try the Free version twice per day, or upgrade once for unlimited studio generations.',
+        planFreeTag: 'FREE VERSION', freeQuotaTag: '2 Tasks / Day', planFreeTitle: 'Free Daily Trial', freeUnit: '/ 2 complete tasks every day',
+        planFreeDesc: 'Test the complete workflow from casual selfie input to saved portrait output without paying first.',
+        pf1: '2 free completed AI portrait generations every day', pf2: 'Failed or cancelled runs never waste your daily quota',
+        pf3: 'Save &amp; print every finished result at 300 DPI', pf4: 'Unlimited local biometric cropping &amp; Light/Dark themes',
         btnTryFree: 'Download Free Version (.zip)',
-        discountTag: '25% OFF LAUNCH',
-        planProTitle: 'Pro Workstation License',
-        priceUnit: '/ Full License (Was $10)',
-        planProDesc: 'Unlimited daily ID &amp; passport generations for photo shops, print studios, and professionals.',
-        pp1: 'Unlimited AI portrait generations every day',
-        pp2: 'All Suits, Hairstyles, Glasses &amp; Backdrop Lighting modes',
-        pp3: 'No hardware ID lock — offline verification via CPS DRM',
-        pp4: 'Automatic updates, live patches &amp; direct Phum Digital support',
-        btnBuyTelegram: 'Order Pro License ($7.5) on Telegram — Phum Digital',
-        faqHeading: 'Installation Guide &amp; FAQ (Q&amp;A)',
-        faqSub: 'Everything you need to install, connect with Google Flow, use your free 2/day quota, and activate Pro.',
-        q1: '1. How do I download and install Snap Studio in Chrome?',
-        a1: 'Click <strong>Download Snap Studio</strong> to save <code class="inline">snap-studio-v1.1.0.zip</code>, extract the folder, open <code class="inline">chrome://extensions</code> in Google Chrome, switch on <strong>Developer mode</strong> (top-right), click <strong>Load unpacked</strong>, and select the extracted folder.',
-        q2: '2. How do I use it with Google Flow &amp; Gemini to create an ID photo?',
-        a2: 'Sign in to Google Flow once in Chrome. Open Snap Studio, upload your customer\'s portrait, frame it with the Crop HUD, choose Hair/Clothes/Glasses/Backdrop, and press <strong>Generate AI Portrait</strong>. Snap Studio automatically submits references to Flow and imports the result directly back to your canvas.',
-        q3: '3. How does the Free Version (2 times a day) count tasks?',
-        a3: 'You receive <strong>2 free successful generations per day</strong>. A run only counts once an input portrait successfully generates a finished output image that you can review, print, and save. If a run fails or is cancelled, zero daily quota is deducted.',
-        q4: '4. How do I upgrade from Free to the $7.5 Pro License?',
-        a4: 'Message <strong>Phum Digital</strong> on Telegram (<code class="inline">@phum_digital</code>) to purchase your license key for <strong>$7.5</strong> (discounted from $10). Paste your key into <strong>Settings → CPS DRM License → Activate</strong> and unlock unlimited generations immediately without any hardware lock.',
-        q5: '5. How do I check for updates or live patches?',
-        a5: 'Open Snap Studio <strong>Settings → Updates &amp; Patch Manager</strong>, click <strong>Check Updates</strong>, or enable <strong>Auto-refresh &amp; reload</strong> so live selector/preset patches apply cleanly.',
-        aboutTitle: 'About Snap Studio',
-        aboutOwner: 'Created &amp; Owned by <strong>Chuob Piseth (Phum Digital)</strong>',
-        aboutBody: '<strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built specifically for Cambodian &amp; international portrait standards. It combines accurate biometric framing, live Google Flow &amp; Gemini AI portrait automation, 300 DPI print sheet generation (10×15 cm &amp; A4 PDF), and privacy-first CPS DRM licensing (no OS hardware fingerprinting, no API secret exposure).'
+        discountTag: '25% OFF LAUNCH', planProTitle: 'Pro Workstation License', priceUnit: '/ Full License (Was $10)',
+        planProDesc: 'Unlimited daily ID &amp; passport portrait generations for photo shops, studios, and professionals.',
+        pp1: 'Unlimited AI portrait generations every day', pp2: 'All Suits, Uniforms, Hairstyles, Glasses &amp; Lighting modes',
+        pp3: 'No hardware ID lock — offline verification via CPS DRM', pp4: 'Automatic live patches, updates &amp; Phum Digital support',
+        btnBuyTelegram: 'Subscribe ($7.5) on Telegram — Phum Digital',
+        subHeading: 'How to Subscribe &amp; Activate Pro', subSub: 'Simple 3-step activation with no hardware ID required. Works immediately after entering your license key.',
+        sub1Title: 'Message Phum Digital on Telegram', sub1Desc: 'Contact <code class="inline">@phum_digital</code> on Telegram to subscribe to <strong>Snap Studio Pro ($7.5 launch price)</strong> via ABA / KHQR or local payment.',
+        sub2Title: 'Receive Your License Key', sub2Desc: 'You will immediately receive a verified <strong>CPS DRM Key</strong> (<code class="inline">CPS-XXXX-...</code>) or offline <code class="inline">.cpslicense</code> file for product <code class="inline">SNAP-STUDIO</code>.',
+        sub3Title: 'Paste in Settings &amp; Unlock', sub3Desc: 'Open <strong>Snap Studio → Settings → CPS DRM License</strong>, paste your key, and click <strong>Activate</strong> for unlimited studio generations.',
+        aboutTitle: 'About Snap Studio', aboutOwner: 'Owned &amp; Created by <strong>Chuob Piseth (Phum Digital)</strong>', btnReadInstall: 'Read Install Guide →',
+        aboutBody: '<strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and international ID standards. Combining biometric framing, Google Flow &amp; Gemini AI portrait synthesis, 300 DPI print sheet output (10×15 cm &amp; A4 PDF), and privacy-respecting CPS DRM licensing, it helps studios and individuals produce official portraits in seconds without leaking private API secrets or hardware IDs.'
       },
       km: {
-        navHome: 'ទំព័រដើម',
-        navHow: 'របៀបប្រើ',
-        navPricing: 'តម្លៃ',
-        navFaq: 'ការដំឡើង &amp; FAQ',
-        navAbout: 'អំពីកម្មវិធី',
-        navDownload: 'ទាញយក',
-        heroBadge: 'ដំណើរការជាមួយ Google Flow &amp; Gemini AI • កម្មវិធី Chrome',
-        heroTitle: 'បង្កើត<span class="gradient-text">រូបថតអត្តសញ្ញាណ និងលិខិតឆ្លងដែន</span>ក្នុងប៉ុន្មានវិនាទី',
-        heroSubtitle: 'កាត់រូបមុខតាមស្តង់ដារ ប្តូរសំលៀកបំពាក់ ម៉ូតសក់ វ៉ែនតា និងផ្ទៃខាងក្រោយដោយ Google Flow &amp; Gemini AI ព្រមទាំងប្លង់បោះពុម្ព 300 DPI (10×15 cm &amp; A4 PDF)។',
-        ctaDownload: 'ទាញយក Snap Studio v1.1.0 (.zip)',
-        ctaPricing: 'មើលតម្លៃ (ឥតគិតថ្លៃ + $7.5 Pro)',
-        ctaTelegram: 'Telegram: Phum Digital',
-        trialNote: 'មានកញ្ចប់ឥតគិតថ្លៃ៖ បង្កើតរូប AI ជោគជ័យ និងរក្សាទុកបាន ២ ដងក្នុង ១ ថ្ងៃ (បើបរាជ័យ មិនកាត់ចំនួនឡើយ)។',
-        featHeading: 'របៀបដែល Snap Studio ដំណើរការជាមួយ Google Flow',
-        featSub: '៣ ជំហានងាយស្រួល រក្សាមុខមាត់ដើម 100% ខណៈប្តូរអាវធំ សក់ វ៉ែនតា និងពន្លឺស្ទូឌីយោ។',
-        f1Title: '១. បញ្ចូលរូប និងកាត់តាមស្តង់ដារ',
-        f1Desc: 'បញ្ចូលរូបថត ចុច Auto-Fit និងកាត់ខ្នាត Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm ឬទំហំខ្លួនឯង។',
-        f2Title: '២. បង្កើតដោយ Google Flow &amp; Gemini',
-        f2Desc: 'ជ្រើសឈុត អាវ សក់ វ៉ែនតា និងផ្ទៃពណ៌ស ឬខៀវ។ Snap Studio ដំណើរការ Google Flow ដោយស្វ័យប្រវត្តិ។',
-        f3Title: '៣. បោះពុម្ព 300 DPI និងទាញយក',
-        f3Desc: 'រៀបចំប្លង់ 10×15 cm ឬ A4 ភ្លាមៗជាមួយបន្ទាត់កាត់ និងរក្សាទុកជា PNG ឬ PDF ច្បាស់ខ្លាំង។',
-        priceHeading: 'កញ្ចប់តម្លៃ និងការសាកល្បង',
-        priceSub: 'ចាប់ផ្តើមប្រើឥតគិតថ្លៃបាន ២ ដង/ថ្ងៃ ឬបើកកញ្ចប់ Pro គ្មានដែនកំណត់ត្រឹម $7.5។',
-        planFreeTag: 'កញ្ចប់ឥតគិតថ្លៃ',
-        freeQuotaTag: '២ ដង / ថ្ងៃ',
-        planFreeTitle: 'សាកល្បងឥតគិតថ្លៃប្រចាំថ្ងៃ',
-        freeUnit: '/ ២ រូបជោគជ័យរៀងរាល់ថ្ងៃ',
-        planFreeDesc: 'សាកល្បងដំណើរការពេញលេញពីរូបដើមដល់រូបសម្រេច និងរក្សាទុកបានដោយមិនបាច់បង់ប្រាក់ជាមុន។',
-        pf1: 'បង្កើតរូប AI ជោគជ័យបាន ២ ដងរៀងរាល់ថ្ងៃ',
-        pf2: 'ដំណើរការបរាជ័យ ឬបោះបង់ មិនកាត់ចំនួនសាកល្បងឡើយ',
-        pf3: 'អាចរក្សាទុក និងបោះពុម្ព 300 DPI រាល់រូបដែលជោគជ័យ',
-        pf4: 'កាត់រូបភាពដោយឥតគិតថ្លៃ + Light/Dark Theme',
+        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navSubscribe: 'របៀបទិញ', navInstall: 'របៀបដំឡើង', navAbout: 'អំពីកម្មវិធី', navDownload: 'ទាញយក',
+        heroBadge: 'ដំណើរការជាមួយ Google Flow &amp; Gemini AI',
+        heroTitle: 'Snap Studio — <span class="gradient-text">បង្កើតរូបថតអត្តសញ្ញាណស្ទូឌីយោ</span> ពីរូប Selfie ធម្មតា',
+        heroSubtitle: 'កែប្រែរូប Selfie ផ្អៀងៗឱ្យទៅជារូបថតអត្តសញ្ញាណត្រង់ស្មើស្អាត ជាមួយអាវធំ ឈុតសិស្ស ឯកសណ្ឋាននគរបាល ម៉ូតសក់ វ៉ែនតា និងប្លង់បោះពុម្ព 300 DPI ផ្ទាល់ក្នុង Chrome។',
+        ctaDownload: 'ទាញយក Extension v1.1.0 (.zip)', ctaInstallPage: 'មើលរបៀបដំឡើង',
+        trialNote: 'ឥតគិតថ្លៃ៖ ២ ដង/ថ្ងៃ • តម្លៃបញ្ចុះពិសេស៖ $7.5 (តម្លៃដើម $10)',
+        tabCrop: 'កាត់តម្រឹមមុខ', tabStudio: 'ម៉ូត &amp; AI', tabHair: 'សក់ &amp; វ៉ែនតា', tabHub: 'ទំព័រដើម App', tabSettings: 'ការកំណត់ &amp; DRM',
+        featHeading: 'មុខងារស្ទូឌីយោពេញលេញទាំងអស់', featSub: 'ឧបករណ៍គ្រប់ជ្រុងជ្រោយសម្រាប់ហាងថតរូប សិស្ស មន្ត្រី និងអ្នកប្រើប្រាស់ទូទៅ ជាមួយបច្ចេកវិទ្យា Google Flow AI។',
+        ftHairTitle: 'កែម៉ូតសក់ស្អាតៗ', ftHairDesc: 'ជ្រើសម៉ូតសក់ខ្លីផ្លូវការ បួងសក់ ឬរក្សាសក់ដើម ដោយបើកត្រចៀក និងថ្ងាសច្បាស់តាមស្តង់ដារ។',
+        ftGlassesTitle: 'គ្រប់គ្រងវ៉ែនតា', ftGlassesDesc: 'រក្សាវ៉ែនតាដើម ដោះវ៉ែនតាចេញស្អាតសម្រាប់លិខិតឆ្លងដែន ឬបន្ថែមវ៉ែនតាកញ្ចក់ថ្លាផ្លូវការ។',
+        ftClothesTitle: 'អាវធំ ឈុតសិស្ស និងឯកសណ្ឋាន', ftClothesDesc: 'ប្តូរទៅជាអាវធំផ្លូវការ ឯកសណ្ឋានសិស្សសាលា ឯកសណ្ឋាននគរបាលជាតិ ឬបញ្ចូលរូបអាវផ្ទាល់ខ្លួន។',
+        ftBgTitle: 'ផ្ទៃខាងក្រោយខៀវ និងស', ftBgDesc: 'ចុចមួយដងប្តូរទៅពណ៌ខៀវលិខិតឆ្លងដែន (#0066CC) ពណ៌ស (#FFFFFF) ឬពណ៌តាមចិត្ត។',
+        ftCropTitle: 'កាត់តម្រឹមមុខ Biometric HUD', ftCropDesc: 'មានខ្នាត 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm ឬកំណត់ខ្លួនឯងជាមួយ Auto-Fit ស្វ័យប្រវត្តិ។',
+        ftPrintTitle: 'ប្លង់បោះពុម្ព 300 DPI', ftPrintDesc: 'តម្រៀបរូបលើក្រដាស 10×15 cm ឬ A4 PDF ជាមួយបន្ទាត់កាត់ និងគុណភាពច្បាស់ខ្លាំង។',
+        ftFlowTitle: 'Google Flow &amp; Gemini Auto-Pilot', ftFlowDesc: 'ដំណើរការក្នុង Chrome ដោយមិនបាច់ទិញ API Key ខាងក្រៅ ហើយរក្សាមុខមាត់ដើម 100%។',
+        ftUiTitle: 'ភាសាខ្មែរ/អង់គ្លេស &amp; Light/Dark', ftUiDesc: 'ប្រើអក្សរ Kanit និង Kantumruy Pro ច្បាស់ស្អាត មានផ្ទាំងចំហៀង ឬផ្ទាំង App ដាច់ដោយឡែក។',
+        demoHeading: 'ឧទាហរណ៍លទ្ធផល មុន និង ក្រោយ', demoSub: 'ពីរូបថត Selfie ធម្មតា ទៅជារូបថតអត្តសញ្ញាណផ្លូវការត្រង់ស្មើ ជាមួយឯកសណ្ឋាន និងផ្ទៃខាងក្រោយស្អាត។',
+        lblBefore: 'មុន (Selfie)', lblAfter: 'ក្រោយ (Studio AI)',
+        d1Title: 'សិស្ស • ឯកសណ្ឋានសិស្ស + ផ្ទៃពណ៌ខៀវ', d1Desc: 'ពីរូប Selfie ក្រៅផ្ទះ ទៅជារូបត្រង់ស្មើស្លៀកឯកសណ្ឋានសិស្សសាលាខ្មែរ និងផ្ទៃពណ៌ខៀវ។',
+        d2Title: 'នារី • ឯកសណ្ឋាននគរបាលកម្ពុជា + ផ្ទៃខៀវ', d2Desc: 'ពីរូប Selfie ធម្មតា ទៅជារូបថតផ្លូវការក្នុងឯកសណ្ឋាននគរបាលកម្ពុជា សក់រៀបរយ និងផ្ទៃខៀវ។',
+        d3Title: 'បុរស • ឈុតអាវធំផ្លូវការ + ផ្ទៃពណ៌ស', d3Desc: 'ពីរូប Selfie អាវយឺត ទៅជាឈុតអាវធំពណ៌ខៀវចាស់ ក្រវ៉ាត់កផ្លូវការ និងផ្ទៃពណ៌សស្អាត។',
+        priceHeading: 'កញ្ចប់តម្លៃ និងការសាកល្បង', priceSub: 'សាកល្បងឥតគិតថ្លៃបាន ២ ដងក្នុង ១ ថ្ងៃ ឬទិញកញ្ចប់ Pro គ្មានដែនកំណត់ត្រឹម $7.5។',
+        planFreeTag: 'កញ្ចប់ឥតគិតថ្លៃ', freeQuotaTag: '២ ដង / ថ្ងៃ', planFreeTitle: 'សាកល្បងឥតគិតថ្លៃប្រចាំថ្ងៃ', freeUnit: '/ ២ រូបជោគជ័យរៀងរាល់ថ្ងៃ',
+        planFreeDesc: 'សាកល្បងពីរូប Selfie ដល់រូបសម្រេច និងរក្សាទុកបានដោយឥតគិតថ្លៃ។',
+        pf1: 'បង្កើតរូប AI ជោគជ័យបាន ២ ដងរៀងរាល់ថ្ងៃ', pf2: 'បើបរាជ័យ ឬបោះបង់ មិនកាត់ចំនួនប្រចាំថ្ងៃទេ',
+        pf3: 'រក្សាទុក និងបោះពុម្ព 300 DPI រាល់រូបដែលជោគជ័យ', pf4: 'ប្រើឧបករណ៍កាត់រូបគ្មានដែនកំណត់ + Light/Dark',
         btnTryFree: 'ទាញយកកញ្ចប់ឥតគិតថ្លៃ (.zip)',
-        discountTag: 'បញ្ចុះតម្លៃ 25%',
-        planProTitle: 'អាជ្ញាប័ណ្ណ Pro ពេញលេញ',
-        priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (តម្លៃដើម $10)',
+        discountTag: 'បញ្ចុះតម្លៃ 25%', planProTitle: 'អាជ្ញាប័ណ្ណ Pro ពេញលេញ', priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (តម្លៃដើម $10)',
         planProDesc: 'បង្កើតរូបថត AI គ្មានដែនកំណត់ប្រចាំថ្ងៃ សម្រាប់ហាងថតរូប និងអ្នកជំនាញ។',
-        pp1: 'បង្កើតរូបថត AI គ្មានដែនកំណត់រៀងរាល់ថ្ងៃ',
-        pp2: 'ប្រើគ្រប់ម៉ូតសំលៀកបំពាក់ សក់ វ៉ែនតា និងផ្ទៃខាងក្រោយ',
-        pp3: 'មិនជាប់ Hardware ID — ផ្ទៀងផ្ទាត់សុវត្ថិភាពដោយ CPS DRM',
-        pp4: 'ធ្វើបច្ចុប្បន្នភាព Patch និង Version ស្វ័យប្រវត្តិ + គាំទ្រពី Phum Digital',
-        btnBuyTelegram: 'ទិញអាជ្ញាប័ណ្ណ Pro ($7.5) តាម Telegram — Phum Digital',
-        faqHeading: 'ការណែនាំអំពីការដំឡើង និងសំណួរញឹកញាប់ (Q&amp;A)',
-        faqSub: 'របៀបដំឡើង របៀបប្រើជាមួយ Google Flow លក្ខខណ្ឌ ២ ដង/ថ្ងៃ និងការដាក់កូដអាជ្ញាប័ណ្ណ។',
-        q1: '១. តើត្រូវទាញយក និងដំឡើង Snap Studio ក្នុង Chrome យ៉ាងដូចម្តេច?',
-        a1: 'ចុច <strong>ទាញយក Snap Studio</strong> ដើម្បីរក្សាទុក <code class="inline">snap-studio-v1.1.0.zip</code> រួចពន្លា (Extract) ថតឯកសារ។ បន្ទាប់មកបើក <code class="inline">chrome://extensions</code> បើក <strong>Developer mode</strong> (ខាងលើស្តាំ) ចុច <strong>Load unpacked</strong> រួចជ្រើសថតដែលបានពន្លា។',
-        q2: '២. តើត្រូវប្រើជាមួយ Google Flow &amp; Gemini យ៉ាងដូចម្តេច?',
-        a2: 'ចូលគណនី Google Flow ក្នុង Chrome ជាមុន។ បើក Snap Studio បញ្ចូលរូប កាត់តម្រឹមមុខ ជ្រើសម៉ូតអាវ/សក់/វ៉ែនតា/ផ្ទៃ រួចចុច <strong>Generate AI Portrait</strong>។ កម្មវិធីនឹងផ្ញើទៅ Flow ស្វ័យប្រវត្តិ និងទាញលទ្ធផលចូលមកវិញ។',
-        q3: '៣. តើកញ្ចប់ឥតគិតថ្លៃ (២ ដងក្នុង ១ ថ្ងៃ) គណនាយ៉ាងដូចម្តេច?',
-        a3: 'អ្នកទទួលបាន <strong>២ ដងក្នុង ១ ថ្ងៃ</strong> សម្រាប់តែដំណើរការដែលជោគជ័យពីដើមដល់ចប់ និងចេញរូបលទ្ធផលសម្រេចប៉ុណ្ណោះ។ ប្រសិនបើបរាជ័យ មិនកាត់ចំនួនប្រចាំថ្ងៃទេ។',
-        q4: '៤. តើត្រូវទិញ និងដាក់អាជ្ញាប័ណ្ណ Pro $7.5 យ៉ាងដូចម្តេច?',
-        a4: 'ទាក់ទង <strong>Phum Digital</strong> តាម Telegram (<code class="inline">@phum_digital</code>) ដើម្បីទទួលបានកូដអាជ្ញាប័ណ្ណតម្លៃពិសេស <strong>$7.5</strong> (បញ្ចុះពី $10)។ រួចបញ្ចូលកូដក្នុង <strong>Settings → CPS DRM License → Activate</strong>។',
-        q5: '៥. តើត្រូវពិនិត្យកំណែថ្មី ឬ Patch យ៉ាងដូចម្តេច?',
-        a5: 'បើក <strong>Settings → Updates &amp; Patch Manager</strong> ចុច <strong>Check Updates</strong> ឬបើក <strong>Auto-refresh &amp; reload</strong>។',
-        aboutTitle: 'អំពីកម្មវិធី Snap Studio',
-        aboutOwner: 'បង្កើត និងគ្រប់គ្រងដោយ <strong>Chuob Piseth (Phum Digital)</strong>',
-        aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណប័ណ្ណ និងលិខិតឆ្លងដែន AI ដោយរួមបញ្ចូលការកាត់រូបជាក់លាក់ បច្ចេកវិទ្យា Google Flow &amp; Gemini AI ប្លង់បោះពុម្ព 300 DPI និងប្រព័ន្ធការពារ CPS DRM (គ្មាន Hardware ID និងគ្មានការបែកធ្លាយទិន្នន័យ)។'
+        pp1: 'បង្កើតរូបថត AI គ្មានដែនកំណត់រៀងរាល់ថ្ងៃ', pp2: 'ប្រើគ្រប់ម៉ូតអាវ សក់ វ៉ែនតា និងពន្លឺស្ទូឌីយោ',
+        pp3: 'មិនជាប់ Hardware ID — ផ្ទៀងផ្ទាត់ដោយ CPS DRM', pp4: 'ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ + គាំទ្រពី Phum Digital',
+        btnBuyTelegram: 'ទិញអាជ្ញាប័ណ្ណ ($7.5) តាម Telegram — Phum Digital',
+        subHeading: 'របៀបជាវ និងដាក់អាជ្ញាប័ណ្ណ Pro', subSub: '៣ ជំហានងាយស្រួល ដោយមិនបាច់ប្រើ Hardware ID ឡើយ។',
+        sub1Title: 'ទាក់ទង Phum Digital តាម Telegram', sub1Desc: 'ផ្ញើសារទៅ <code class="inline">@phum_digital</code> លើ Telegram ដើម្បីទិញ <strong>Snap Studio Pro ($7.5)</strong> តាម ABA / KHQR។',
+        sub2Title: 'ទទួលកូដអាជ្ញាប័ណ្ណ', sub2Desc: 'អ្នកនឹងទទួលបានកូដ <strong>CPS DRM</strong> (<code class="inline">CPS-XXXX-...</code>) ឬឯកសារ <code class="inline">.cpslicense</code> សម្រាប់ <code class="inline">SNAP-STUDIO</code>។',
+        sub3Title: 'ដាក់កូដក្នុង Settings រួចចុច Activate', sub3Desc: 'បើក <strong>Snap Studio → Settings → CPS DRM License</strong> បញ្ចូលកូដ រួចចុច <strong>Activate</strong> ជាការស្រេច។',
+        aboutTitle: 'អំពីកម្មវិធី Snap Studio', aboutOwner: 'បង្កើត និងគ្រប់គ្រងដោយ <strong>Chuob Piseth (Phum Digital)</strong>', btnReadInstall: 'មើលរបៀបដំឡើង →',
+        aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណ AI ដែលរួមបញ្ចូលការកាត់រូបជាក់លាក់ Google Flow &amp; Gemini AI ប្លង់បោះពុម្ព 300 DPI (10×15 cm / A4 PDF) និងប្រព័ន្ធការពារ CPS DRM (គ្មាន Hardware ID និងគ្មានការបែកធ្លាយទិន្នន័យ)។'
       }
     };
 
     const btnEn = document.getElementById('btnLangEn');
     const btnKm = document.getElementById('btnLangKm');
     function applyLang(lang) {
-      const dict = i18n[lang] || i18n.en;
+      const d = i18n[lang] || i18n.en;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.innerHTML = dict[key];
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.innerHTML = d[k];
       });
       btnEn.classList.toggle('active', lang === 'en');
       btnKm.classList.toggle('active', lang === 'km');
@@ -788,11 +834,8 @@
     }
     btnEn.addEventListener('click', () => applyLang('en'));
     btnKm.addEventListener('click', () => applyLang('km'));
-    try {
-      if (localStorage.getItem('snap_landing_lang') === 'km') applyLang('km');
-    } catch {}
+    try { if (localStorage.getItem('snap_landing_lang') === 'km') applyLang('km'); } catch {}
 
-    // Hydrate version pill cleanly from own domain version.json
     fetch('./version.json').then(r => r.ok ? r.json() : null).then(v => {
       if (v && v.version) {
         document.getElementById('versionPill').textContent = 'v' + v.version;
