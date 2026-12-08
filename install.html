@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -200,7 +200,7 @@
       <a href="./index.html" class="brand">
         <img src="./assets/snap-studio-logo.svg" alt="Snap Studio" />
         <span>Snap Studio</span>
-        <span class="pill-tag">v1.1.3</span>
+        <span class="pill-tag">v1.2.0</span>
       </a>
 
       <div class="nav-links">
@@ -209,6 +209,7 @@
         <a href="./index.html#demos" data-i18n="navDemos">Before &amp; After</a>
         <a href="./index.html#pricing" data-i18n="navPricing">Pricing</a>
         <a href="./install.html" class="active" data-i18n="navInstall">How to Install</a>
+        <a href="./docs.html" data-i18n="navDocs" style="color:#4F46E5;background:rgba(79,70,229,0.1);border:1px solid rgba(79,70,229,0.25);font-weight:700;">Documentary + Video</a>
         <a href="./index.html#subscribe" data-i18n="navSubscribe">Subscribe</a>
       </div>
 
@@ -226,7 +227,7 @@
 
         <!-- From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 -->
         <label class="pf-theme-switch" title="Toggle Dark / Light Mode">
-          <input type="checkbox" class="pf-theme-switch__checkbox" id="themeToggle" checked />
+          <input type="checkbox" class="pf-theme-switch__checkbox" id="themeToggle" />
           <div class="pf-theme-switch__container">
             <div class="pf-theme-switch__clouds"></div>
             <div class="pf-theme-switch__stars-container">
@@ -251,7 +252,7 @@
           <span data-i18n="navTelegram">Telegram</span>
         </a>
 
-        <a class="btn btn-primary" href="./downloads/snap-studio-v1.1.3.zip" download="snap-studio-v1.1.3.zip" style="padding:8px 15px;font-size:13px;" data-i18n="navDownload">
+        <a class="btn btn-primary" href="./downloads/snap-studio-v1.2.0.zip" download="snap-studio-v1.2.0.zip" style="padding:8px 15px;font-size:13px;" data-i18n="navDownload">
           Download
         </a>
       </div>
@@ -265,9 +266,14 @@
       <p style="color:var(--muted);max-width:650px;margin:0 auto 24px;" data-i18n="subtitle">
         Download the package from our homepage, load it into Google Chrome in under 1 minute, and start generating ID portraits right away.
       </p>
-      <a class="btn btn-primary" href="./downloads/snap-studio-v1.1.3.zip" download="snap-studio-v1.1.3.zip" data-i18n="btnDownload">
-        Download Snap Studio v1.1.3 (.zip)
-      </a>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="./downloads/snap-studio-v1.2.0.zip" download="snap-studio-v1.2.0.zip" data-i18n="btnDownload">
+          Download Snap Studio v1.2.0 (.zip)
+        </a>
+        <a class="btn" href="./docs.html" style="background:var(--surface);border-color:var(--border);color:var(--text);" data-i18n="btnWatchVideo">
+          ▶ Watch Video Walkthroughs
+        </a>
+      </div>
     </section>
 
     <!-- Step 1 -->
@@ -276,11 +282,11 @@
         <div class="step-badge">01</div>
         <h2 style="margin:0 0 8px;" data-i18n="s1Title">Download from Homepage &amp; Unzip</h2>
         <p style="color:var(--muted);font-size:14.5px;" data-i18n="s1Desc">
-          Click the <strong>Download</strong> button to save <code class="inline">snap-studio-v1.1.3.zip</code> to your computer. Right-click the ZIP file and choose <strong>Extract All</strong> into a permanent folder (e.g., <code class="inline">Documents\SnapStudio</code>).
+          Click the <strong>Download</strong> button to save <code class="inline">snap-studio-v1.2.0.zip</code> to your computer. Right-click the ZIP file and choose <strong>Extract All</strong> into a permanent folder (e.g., <code class="inline">Documents\SnapStudio</code>).
         </p>
       </div>
       <div class="chrome-bar-mock">
-        <div style="font-weight:700;color:#22D3EE;margin-bottom:6px;">snap-studio-v1.1.3.zip → Extract</div>
+        <div style="font-weight:700;color:#22D3EE;margin-bottom:6px;">snap-studio-v1.2.0.zip → Extract</div>
         <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#94A3B8;line-height:1.8;">
           📁 SnapStudio/<br/>
           &nbsp;&nbsp;├── manifest.json<br/>
@@ -347,7 +353,7 @@
         <div class="step-badge">05</div>
         <h2 style="margin:0 0 8px;" data-i18n="s5Title">Style Clothes, Hair, Glasses &amp; Generate with Google Flow</h2>
         <p style="color:var(--muted);font-size:14.5px;" data-i18n="s5Desc">
-          Make sure you are signed in to Google Flow once in Chrome. Choose Clothes, Hair, Glasses, and Backdrop (White or Blue), then click <strong>Generate Portrait</strong>. Free users get <strong>2 complete outputs/day</strong>; Pro users get unlimited runs.
+          Make sure you are signed in to Google Flow once in Chrome. Choose Clothes, Hair, Glasses, and Backdrop (White or Blue), then click <strong>Generate Portrait</strong>. <strong>Snap Studio Lite</strong> gives <strong>2 complete outputs/day</strong>; <strong>Pro</strong> unlocks unlimited runs.
         </p>
       </div>
       <div class="shot-box">
@@ -385,20 +391,24 @@
     function applyTheme(dark) {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       themeToggle.checked = dark;
-      try { localStorage.setItem('snap_landing_theme', dark ? 'dark' : 'light'); } catch {}
+      try { localStorage.setItem('snap_landing_theme_v2', dark ? 'dark' : 'light'); } catch {}
     }
-    try { if (localStorage.getItem('snap_landing_theme') === 'light') applyTheme(false); } catch {}
+    try {
+      const savedTheme = localStorage.getItem('snap_landing_theme_v2');
+      applyTheme(savedTheme === 'dark');
+    } catch { applyTheme(false); }
     themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked));
 
     const dict = {
       en: {
-        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navInstall: 'How to Install', navSubscribe: 'Subscribe', navTelegram: 'Telegram', navDownload: 'Download',
+        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navInstall: 'How to Install', navDocs: 'Documentary + Video', navSubscribe: 'Subscribe', navTelegram: 'Telegram', navDownload: 'Download',
         badge: 'CHROME EXTENSION SETUP &amp; USER GUIDE',
         title: 'How to <span class="gradient-text">Install &amp; Use</span> Snap Studio',
         subtitle: 'Download the package from our homepage, load it into Google Chrome in under 1 minute, and start generating ID portraits right away.',
-        btnDownload: 'Download Snap Studio v1.1.3 (.zip)',
+        btnDownload: 'Download Snap Studio v1.2.0 (.zip)',
+        btnWatchVideo: '▶ Watch Video Walkthroughs',
         s1Title: 'Download from Homepage &amp; Unzip',
-        s1Desc: 'Click the <strong>Download</strong> button to save <code class="inline">snap-studio-v1.1.3.zip</code> to your computer. Right-click the ZIP file and choose <strong>Extract All</strong> into a permanent folder.',
+        s1Desc: 'Click the <strong>Download</strong> button to save <code class="inline">snap-studio-v1.2.0.zip</code> to your computer. Right-click the ZIP file and choose <strong>Extract All</strong> into a permanent folder.',
         s2Title: 'Enable Developer Mode &amp; Load Unpacked',
         s2Desc: 'Open a new tab and go to <code class="inline">chrome://extensions</code>. Turn ON <strong>Developer mode</strong> (top-right), click <strong>Load unpacked</strong>, and pick your extracted folder.',
         s3Title: 'Pin &amp; Start Your First Project',
@@ -406,18 +416,19 @@
         s4Title: 'Biometric Framing &amp; Auto-Fit Crop',
         s4Desc: 'Upload any portrait or selfie, pick a document size (<code class="inline">3.5×4.5 cm</code>, <code class="inline">4×6 cm</code>, etc.), click <strong>Auto Fit</strong>, and continue to Style &amp; AI.',
         s5Title: 'Style Clothes, Hair, Glasses &amp; Generate with Google Flow',
-        s5Desc: 'Choose Clothes, Hair, Glasses, and White or Blue Backdrop, then click <strong>Generate Portrait</strong>. Free users receive <strong>2 complete outputs/day</strong>.',
+        s5Desc: 'Choose Clothes, Hair, Glasses, and White or Blue Backdrop, then click <strong>Generate Portrait</strong>. <strong>Snap Studio Lite</strong> includes <strong>2 complete outputs/day</strong>.',
         s6Title: 'Activate License &amp; Auto-Updates in Settings',
-        s6Desc: 'Open <strong>Settings</strong> to activate your <strong>$7.5 Pro License Key</strong>, check version &amp; live patches, or change Language and Light/Dark Mode.'
+        s6Desc: 'Open <strong>Settings</strong> to activate your <strong>$7.5 Pro License Key</strong> (upgrades Yellow Lite → Gold ★ Pro), check version &amp; live patches, or change Language and Light/Dark Mode.'
       },
       km: {
-        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navInstall: 'របៀបដំឡើង', navSubscribe: 'របៀបទិញ', navTelegram: 'Telegram', navDownload: 'ទាញយក',
+        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navInstall: 'របៀបដំឡើង', navDocs: 'ឯកសារ + វីដេអូពន្យល់', navSubscribe: 'របៀបទិញ', navTelegram: 'Telegram', navDownload: 'ទាញយក',
         badge: 'ការណែនាំដំឡើង CHROME EXTENSION និងរបៀបប្រើប្រាស់',
         title: 'របៀប<span class="gradient-text">ដំឡើង និងប្រើប្រាស់</span> Snap Studio',
         subtitle: 'ទាញយកឯកសារពីទំព័រដើម ដំឡើងចូល Chrome ក្នុងពេលមិនដល់ ១ នាទី រួចចាប់ផ្តើមបង្កើតរូបថតអត្តសញ្ញាណភ្លាមៗ។',
-        btnDownload: 'ទាញយក Snap Studio v1.1.3 (.zip)',
+        btnDownload: 'ទាញយក Snap Studio v1.2.0 (.zip)',
+        btnWatchVideo: '▶ មើលវីដេអូពន្យល់',
         s1Title: '១. ទាញយកពីទំព័រដើម និងពន្លា ZIP',
-        s1Desc: 'ចុចប៊ូតុង <strong>ទាញយក</strong> ដើម្បីរក្សាទុក <code class="inline">snap-studio-v1.1.3.zip</code>។ បន្ទាប់មកចុច Mouse ស្តាំរើស <strong>Extract All</strong> ទុកក្នុងថតឯកសារ។',
+        s1Desc: 'ចុចប៊ូតុង <strong>ទាញយក</strong> ដើម្បីរក្សាទុក <code class="inline">snap-studio-v1.2.0.zip</code>។ បន្ទាប់មកចុច Mouse ស្តាំរើស <strong>Extract All</strong> ទុកក្នុងថតឯកសារ។',
         s2Title: '២. បើក Developer Mode និង Load Unpacked',
         s2Desc: 'បើកផ្ទាំងថ្មី វាយ <code class="inline">chrome://extensions</code>។ បើក <strong>Developer mode</strong> (ខាងលើស្តាំ) ចុច <strong>Load unpacked</strong> រួចជ្រើសថតដែលបានពន្លា។',
         s3Title: '៣. បើក Snap Studio និងចាប់ផ្តើមគម្រោង',
@@ -425,9 +436,9 @@
         s4Title: '៤. កាត់តម្រឹមមុខតាមស្តង់ដារ (Biometric HUD)',
         s4Desc: 'បញ្ចូលរូបថត ជ្រើសទំហំ (<code class="inline">3.5×4.5 cm</code>, <code class="inline">4×6 cm</code> ។ល។) ចុច <strong>Auto Fit</strong> រួចបន្តទៅ Style &amp; AI។',
         s5Title: '៥. ជ្រើសអាវ សក់ វ៉ែនតា និងបង្កើតដោយ Google Flow',
-        s5Desc: 'ជ្រើសសម្លៀកបំពាក់ ម៉ូតសក់ វ៉ែនតា និងពណ៌ផ្ទៃស/ខៀវ រួចចុច <strong>Generate Portrait</strong>។ កញ្ចប់ឥតគិតថ្លៃបាន ២ ដង/ថ្ងៃ។',
+        s5Desc: 'ជ្រើសសម្លៀកបំពាក់ ម៉ូតសក់ វ៉ែនតា និងពណ៌ផ្ទៃស/ខៀវ រួចចុច <strong>Generate Portrait</strong>។ កញ្ចប់ <strong>Snap Studio Lite</strong> បាន ២ ដង/ថ្ងៃ។',
         s6Title: '៦. ដាក់អាជ្ញាប័ណ្ណ Pro និងពិនិត្យកំណែថ្មីក្នុង Settings',
-        s6Desc: 'ចូល <strong>Settings</strong> ដើម្បីដាក់កូដ <strong>30,000 ៛ Pro</strong>, ពិនិត្យកំណែថ្មី ឬប្តូរភាសា និង Light/Dark Mode។'
+        s6Desc: 'ចូល <strong>Settings</strong> ដើម្បីដាក់កូដ <strong>30,000 ៛ Pro</strong> (ប្តូរពី Lite លឿង → ★ Pro មាស), ពិនិត្យកំណែថ្មី ឬប្តូរភាសា និង Light/Dark Mode។'
       }
     };
     const btnEn = document.getElementById('btnLangEn');

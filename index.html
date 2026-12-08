@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
@@ -565,6 +565,11 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
+    html[data-theme="light"] .preview-inner {
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
     .preview-tabs {
       display: flex;
       align-items: center;
@@ -573,6 +578,11 @@
       overflow-x: auto;
       background: rgba(10, 12, 24, 0.96);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    html[data-theme="light"] .preview-tabs {
+      background: #F8FAFC;
+      border-bottom-color: rgba(15, 23, 42, 0.1);
     }
 
     .shot-tab {
@@ -587,6 +597,133 @@
       font-family: inherit;
       white-space: nowrap;
       transition: all 0.2s;
+    }
+
+    html[data-theme="light"] .shot-tab {
+      border-color: rgba(15, 23, 42, 0.12);
+      background: #FFFFFF;
+      color: #475569;
+    }
+
+    .badge-lite {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FEF08A 0%, #FACC15 100%);
+      color: #713F12;
+      border: 1px solid #CA8A04;
+      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.28);
+      white-space: nowrap;
+    }
+
+    .badge-pro {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FEF3C7 0%, #F59E0B 52%, #B45309 100%);
+      color: #451A03;
+      border: 1px solid #D97706;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.36);
+      white-space: nowrap;
+    }
+
+    .nav-docs-pill {
+      color: var(--indigo) !important;
+      background: rgba(79, 70, 229, 0.1) !important;
+      border: 1px solid rgba(79, 70, 229, 0.25);
+      font-weight: 700 !important;
+    }
+
+    .nav-docs-pill:hover {
+      background: rgba(79, 70, 229, 0.18) !important;
+    }
+
+    .video-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .video-mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-mini-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+    }
+
+    .video-mini-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #0F172A;
+      overflow: hidden;
+    }
+
+    .video-mini-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-mini-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.28);
+    }
+
+    .video-mini-play span {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4F46E5, #06B6D4);
+      color: #FFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.45);
+    }
+
+    .video-mini-body {
+      padding: 16px 18px 18px;
+    }
+
+    .video-mini-body h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .video-mini-body p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .shot-tab.active {
@@ -872,7 +1009,7 @@
       <a href="#home" class="brand">
         <img src="./assets/snap-studio-logo.svg" alt="Snap Studio Logo" />
         <span>Snap Studio</span>
-        <span class="pill-tag" id="versionPill">v1.1.3</span>
+        <span class="pill-tag" id="versionPill">v1.2.0</span>
       </a>
 
       <div class="nav-links">
@@ -882,6 +1019,7 @@
         <a href="#pricing" data-i18n="navPricing">Pricing</a>
         <a href="#subscribe" data-i18n="navSubscribe">How to Subscribe</a>
         <a href="./install.html" data-i18n="navInstall">How to Install</a>
+        <a href="./docs.html" class="nav-docs-pill" data-i18n="navDocs">Documentary + Video</a>
         <a href="#about" data-i18n="navAbout">About</a>
       </div>
 
@@ -914,7 +1052,7 @@
 
         <!-- From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 -->
         <label class="pf-theme-switch" title="Toggle Dark / Light Mode">
-          <input type="checkbox" class="pf-theme-switch__checkbox" id="themeToggle" checked />
+          <input type="checkbox" class="pf-theme-switch__checkbox" id="themeToggle" />
           <div class="pf-theme-switch__container">
             <div class="pf-theme-switch__clouds"></div>
             <div class="pf-theme-switch__stars-container">
@@ -945,8 +1083,8 @@
           <span data-i18n="navTelegram">Telegram</span>
         </a>
 
-        <a class="btn btn-primary" id="navDownloadBtn" href="./downloads/snap-studio-v1.1.3.zip"
-          download="snap-studio-v1.1.3.zip" style="padding:8px 15px;font-size:13px;" data-i18n="navDownload">
+        <a class="btn btn-primary" id="navDownloadBtn" href="./downloads/snap-studio-v1.2.0.zip"
+          download="snap-studio-v1.2.0.zip" style="padding:8px 15px;font-size:13px;" data-i18n="navDownload">
           Download
         </a>
       </div>
@@ -989,15 +1127,18 @@
 
         <div class="hero-cta">
           <button class="btn btn-primary" id="heroDownloadBtn" type="button" data-i18n="ctaDownload">
-            Download Extension v1.1.3 (.zip)
+            Download Extension v1.2.0 (.zip)
           </button>
+          <a class="btn btn-secondary" href="./docs.html" data-i18n="ctaDocsVideo">
+            Documentary + Video Explain
+          </a>
           <a class="btn btn-secondary" href="./install.html" data-i18n="ctaInstallPage">
             How to Install Guide
           </a>
         </div>
 
         <div class="trial-banner" data-i18n="trialNote">
-          Free Version: 2 complete outputs/day • Launch Pro Offer: $7.5 (was $10)
+          <span class="badge-lite">Lite</span> 2 complete outputs/day • <span class="badge-pro">★ Pro</span> Unlimited Launch Offer: $7.5 (was $10)
         </div>
       </div>
 
@@ -1005,18 +1146,13 @@
         <div class="preview-frame">
           <div class="preview-inner">
             <div class="preview-tabs">
-              <button class="shot-tab active" type="button" data-shot="./assets/screen-crop.png"
-                data-i18n="tabCrop">Biometric Crop HUD</button>
-              <button class="shot-tab" type="button" data-shot="./assets/screen-studio.png" data-i18n="tabStudio">Style
-                &amp; AI Generate</button>
-              <button class="shot-tab" type="button" data-shot="./assets/screen-hair.png" data-i18n="tabHair">Hair &amp;
-                Glasses</button>
-              <button class="shot-tab" type="button" data-shot="./assets/screen-hub.png" data-i18n="tabHub">Project
-                Hub</button>
-              <button class="shot-tab" type="button" data-shot="./assets/screen-settings.png"
-                data-i18n="tabSettings">Settings &amp; License</button>
+              <button class="shot-tab active" type="button" data-shot="./assets/screen-studio.png" data-i18n="tabStudio">Light Mode &amp; Glasses</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-3d.png" data-i18n="tab3d">3D 360° Camera</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-crop.png" data-i18n="tabCrop">Biometric Crop HUD</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-print.png" data-i18n="tabPrint">300 DPI Print Sheet</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-hair.png" data-i18n="tabHair">Hair &amp; Showroom</button>
             </div>
-            <img id="heroShotImg" src="./assets/screen-crop.png" alt="Snap Studio Real Extension UI Screenshot"
+            <img id="heroShotImg" src="./assets/screen-studio.png" alt="Snap Studio v1.2.0 Light Mode Extension UI Screenshot"
               class="preview-img" />
           </div>
         </div>
@@ -1293,54 +1429,105 @@
       </div>
     </section>
 
-    <!-- Pricing Plans (Free 2/day + Pro $7.5) -->
+    <!-- Documentary + Video Explain Preview Section -->
+    <section class="section" id="video-guides">
+      <h2 class="section-title" data-i18n="vidHeading">Documentary &amp; Video Walkthroughs</h2>
+      <p class="section-sub" data-i18n="vidSub">
+        Watch ultra-fast web-optimized video guides (&lt; 8 MB each) and read the full step-by-step documentation — from download and Google Flow login to Pro activation and seamless updates.
+      </p>
+
+      <div class="video-strip">
+        <a class="video-mini-card" href="./docs.html?v=install">
+          <div class="video-mini-thumb">
+            <img src="./videos/download-and-connect-poster.jpg" alt="Download, Install & Connect Google Flow Video" />
+            <div class="video-mini-play"><span>▶</span></div>
+          </div>
+          <div class="video-mini-body">
+            <span class="pill-tag" style="margin-bottom:8px;display:inline-block;">01 • 7.7 MB HD</span>
+            <h3 data-i18n="v1Title">Download, Install &amp; Connect Google Flow</h3>
+            <p data-i18n="v1Desc">Unzip Snap Studio v1.2.0, load unpacked into Chrome, sign in to Google Flow, and generate your first ID photo.</p>
+          </div>
+        </a>
+
+        <a class="video-mini-card" href="./docs.html?v=license">
+          <div class="video-mini-thumb">
+            <img src="./videos/activate-license-poster.jpg" alt="Activate Snap Studio Pro License Video" />
+            <div class="video-mini-play"><span>▶</span></div>
+          </div>
+          <div class="video-mini-body">
+            <span class="pill-tag" style="margin-bottom:8px;display:inline-block;">02 • 7.5 MB HD</span>
+            <h3 data-i18n="v2Title">Upgrade Lite → Pro License Activation</h3>
+            <p data-i18n="v2Desc">Enter your CPS License Key in Settings to switch your badge from Yellow Lite to Gold ★ Pro with unlimited outputs.</p>
+          </div>
+        </a>
+
+        <a class="video-mini-card" href="./docs.html?v=update">
+          <div class="video-mini-thumb">
+            <img src="./videos/update-snap-studio-poster.jpg" alt="How to Update Snap Studio Video" />
+            <div class="video-mini-play"><span>▶</span></div>
+          </div>
+          <div class="video-mini-body">
+            <span class="pill-tag" style="margin-bottom:8px;display:inline-block;">03 • 7.6 MB HD</span>
+            <h3 data-i18n="v3Title">How to Update Snap Studio Cleanly</h3>
+            <p data-i18n="v3Desc">Upgrade to new releases while keeping your Pro license, projects, and settings 100% intact.</p>
+          </div>
+        </a>
+      </div>
+
+      <div style="text-align:center;margin-top:24px;">
+        <a class="btn btn-primary" href="./docs.html" data-i18n="btnOpenDocs">
+          Open Full Documentary + Playable Videos →
+        </a>
+      </div>
+    </section>
+
+    <!-- Pricing Plans (Snap Studio Lite 2/day + Pro $7.5) -->
     <section class="section" id="pricing">
       <h2 class="section-title" data-i18n="priceHeading">Plans &amp; Pricing</h2>
-      <p class="section-sub" data-i18n="priceSub">Try the Free version twice per day, or upgrade once for unlimited
-        studio generations.</p>
+      <p class="section-sub" data-i18n="priceSub">Start with Snap Studio Lite (2 complete tasks/day), or upgrade once to Pro for unlimited studio generations.</p>
 
       <div class="grid-2">
         <article class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <span class="pill-tag" data-i18n="planFreeTag">FREE VERSION</span>
+            <span class="badge-lite" data-i18n="planFreeTag">Lite</span>
             <span style="font-size:12px;color:var(--emerald);font-weight:700;" data-i18n="freeQuotaTag">2 Tasks /
               Day</span>
           </div>
-          <h3 style="margin-top:14px;font-size:21px;" data-i18n="planFreeTitle">Free Daily Trial</h3>
+          <h3 style="margin-top:14px;font-size:21px;" data-i18n="planFreeTitle">Snap Studio Lite</h3>
           <div class="price-row">
             <span class="price-new" data-i18n="freePrice">$0</span>
             <span class="price-unit" data-i18n="freeUnit">/ 2 complete tasks every day</span>
           </div>
           <p data-i18n="planFreeDesc">Test the complete workflow from casual selfie input to saved portrait output
-            without paying first.</p>
+            without paying first — displays the yellow Lite badge in the header.</p>
           <ul class="list">
             <li data-i18n="pf1">2 free completed AI portrait generations every day</li>
             <li data-i18n="pf2">Failed or cancelled runs never waste your daily quota</li>
             <li data-i18n="pf3">Save &amp; print every finished result at 300 DPI</li>
-            <li data-i18n="pf4">Unlimited local biometric cropping &amp; Light/Dark themes</li>
+            <li data-i18n="pf4">Unlimited local biometric cropping, 3D camera &amp; Light/Dark themes</li>
           </ul>
           <button class="btn btn-secondary" type="button" style="width:100%;" id="freeDownloadBtn"
             data-i18n="btnTryFree">
-            Download Free Version (.zip)
+            Download Snap Studio Lite (.zip)
           </button>
         </article>
 
         <article class="card price-card-pro">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <span class="pill-tag">SNAP STUDIO PRO</span>
+            <span class="badge-pro">★ Pro</span>
             <span class="discount-ribbon" data-i18n="discountTag">25% OFF LAUNCH</span>
           </div>
-          <h3 style="margin-top:14px;font-size:21px;" data-i18n="planProTitle">Pro Workstation License</h3>
+          <h3 style="margin-top:14px;font-size:21px;" data-i18n="planProTitle">Snap Studio Pro License</h3>
           <div class="price-row">
             <span class="price-old" data-i18n="proPriceOld">$10</span>
             <span class="price-new gradient-text" data-i18n="proPriceNew">$7.5</span>
             <span class="price-unit" data-i18n="priceUnit">/ Full License (Was $10)</span>
           </div>
           <p data-i18n="planProDesc">Unlimited daily ID &amp; passport portrait generations for photo shops, studios,
-            and professionals.</p>
+            and professionals — instantly upgrades your header badge to Gold ★ Pro.</p>
           <ul class="list">
             <li data-i18n="pp1">Unlimited AI portrait generations every day</li>
-            <li data-i18n="pp2">All Suits, Uniforms, Hairstyles, Glasses &amp; Lighting modes</li>
+            <li data-i18n="pp2">All Suits, Uniforms, Hairstyles, Showroom Glasses &amp; Lighting modes</li>
             <li data-i18n="pp3">No hardware ID lock — fast offline license key activation</li>
             <li data-i18n="pp4">Automatic live patches, updates &amp; Phum Digital support</li>
           </ul>
@@ -1464,8 +1651,8 @@
   </footer>
 
   <script>
-    const DOWNLOAD_PATH = './downloads/snap-studio-v1.1.3.zip';
-    const DOWNLOAD_NAME = 'snap-studio-v1.1.3.zip';
+    const DOWNLOAD_PATH = './downloads/snap-studio-v1.2.0.zip';
+    const DOWNLOAD_NAME = 'snap-studio-v1.2.0.zip';
     let currentDownloadUrl = DOWNLOAD_PATH;
 
     function triggerCleanDownload() {
@@ -1490,26 +1677,34 @@
       });
     });
 
-    // Dark / Light Theme Switch
+    // Dark / Light Theme Switch (Light Mode Default in v1.2.0)
     const themeToggle = document.getElementById('themeToggle');
     function applyTheme(dark) {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       themeToggle.checked = dark;
-      try { localStorage.setItem('snap_landing_theme', dark ? 'dark' : 'light'); } catch { }
+      try { localStorage.setItem('snap_landing_theme_v2', dark ? 'dark' : 'light'); } catch { }
     }
-    try { if (localStorage.getItem('snap_landing_theme') === 'light') applyTheme(false); } catch { }
+    try {
+      const savedTheme = localStorage.getItem('snap_landing_theme_v2');
+      applyTheme(savedTheme === 'dark');
+    } catch { applyTheme(false); }
     themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked));
 
     // Bilingual EN / KM
     const i18n = {
       en: {
-        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navSubscribe: 'How to Subscribe', navInstall: 'How to Install', navAbout: 'About', navTelegram: 'Telegram', navDownload: 'Download',
+        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navSubscribe: 'How to Subscribe', navInstall: 'How to Install', navDocs: 'Documentary + Video', navAbout: 'About', navTelegram: 'Telegram', navDownload: 'Download',
         heroBadge: 'Powered by Google Flow &amp; Gemini AI',
         heroTitle: 'Snap Studio — <span class="gradient-text">Studio-Grade ID &amp; Passport Photos</span> from Any Selfie',
-        heroSubtitle: 'Turn casual or angled selfies into straight, official ID portraits with formal suits, school &amp; police uniforms, clean hairstyles, glasses, and 300 DPI print sheets — automated directly inside Google Chrome.',
-        ctaDownload: 'Download Extension v1.1.3 (.zip)', ctaInstallPage: 'How to Install Guide',
-        trialNote: 'Free Version: 2 complete outputs/day • Launch Pro Offer: $7.5 (was $10)',
-        tabCrop: 'Biometric Crop HUD', tabStudio: 'Style &amp; AI Generate', tabHair: 'Hair &amp; Glasses', tabHub: 'Project Hub', tabSettings: 'Settings &amp; License',
+        heroSubtitle: 'Turn casual or angled selfies into straight, official ID portraits with formal suits, school &amp; police uniforms, clean hairstyles, showroom glasses, 3D 360° camera control, and 300 DPI print sheets — automated directly inside Google Chrome.',
+        ctaDownload: 'Download Extension v1.2.0 (.zip)', ctaDocsVideo: 'Documentary + Video Explain', ctaInstallPage: 'How to Install Guide',
+        trialNote: '<span class="badge-lite">Lite</span> 2 complete outputs/day • <span class="badge-pro">★ Pro</span> Unlimited Launch Offer: $7.5 (was $10)',
+        tabStudio: 'Light Mode &amp; Glasses', tab3d: '3D 360° Camera', tabCrop: 'Biometric Crop HUD', tabPrint: '300 DPI Print Sheet', tabHair: 'Hair &amp; Showroom',
+        vidHeading: 'Documentary &amp; Video Walkthroughs', vidSub: 'Watch ultra-fast web-optimized video guides (&lt; 8 MB each) and read the full step-by-step documentation — from download and Google Flow login to Pro activation and seamless updates.',
+        v1Title: 'Download, Install &amp; Connect Google Flow', v1Desc: 'Unzip Snap Studio v1.2.0, load unpacked into Chrome, sign in to Google Flow, and generate your first ID photo.',
+        v2Title: 'Upgrade Lite → Pro License Activation', v2Desc: 'Enter your CPS License Key in Settings to switch your badge from Yellow Lite to Gold ★ Pro with unlimited outputs.',
+        v3Title: 'How to Update Snap Studio Cleanly', v3Desc: 'Upgrade to new releases while keeping your Pro license, projects, and settings 100% intact.',
+        btnOpenDocs: 'Open Full Documentary + Playable Videos →',
         featHeading: 'Complete Studio Feature Toolkit', featSub: 'Every tool needed by photo shops, students, office staff, and everyday creators — powered by crisp SVG presets and Google Flow AI.',
         ftHairTitle: 'Hairstyle Studio', ftHairDesc: 'Classic short cut, neat side part, executive updo, or keep natural hair — keeps ears visible and forehead tidy.',
         ftGlassesTitle: 'Eyewear &amp; Glasses Control', ftGlassesDesc: 'Keep existing glasses, remove glare/frames cleanly for strict passport rules, or try professional clear-lens frames.',
@@ -1529,15 +1724,15 @@
         d6Title: 'Khmer Style • Glasses Off + Tied Hair + White', d6Desc: 'Eyeglasses cleanly removed, bangs pulled into a sleek bun showing ears clearly, in cream-gold Khmer silk on Pure White.',
         d7Title: 'Kid (7yo) • School Uniform + Blue', d7Desc: 'Casual outdoor t-shirt selfie straightened into a crisp white Cambodian primary school uniform with neat hair on Passport Blue.',
         d8Title: 'Teen (17yo) • Glasses Off + Hair + White', d8Desc: 'Thick glasses cleanly removed and messy bangs styled into a crisp school ID haircut on a Pure White studio backdrop.',
-        priceHeading: 'Plans &amp; Pricing', priceSub: 'Try the Free version twice per day, or upgrade once for unlimited studio generations.',
-        planFreeTag: 'FREE VERSION', freeQuotaTag: '2 Tasks / Day', planFreeTitle: 'Free Daily Trial', freePrice: '$0', freeUnit: '/ 2 complete tasks every day',
-        planFreeDesc: 'Test the complete workflow from casual selfie input to saved portrait output without paying first.',
+        priceHeading: 'Plans &amp; Pricing', priceSub: 'Start with Snap Studio Lite (2 complete tasks/day), or upgrade once to Pro for unlimited studio generations.',
+        planFreeTag: 'Lite', freeQuotaTag: '2 Tasks / Day', planFreeTitle: 'Snap Studio Lite', freePrice: '$0', freeUnit: '/ 2 complete tasks every day',
+        planFreeDesc: 'Test the complete workflow from casual selfie input to saved portrait output without paying first — displays the yellow Lite badge in the header.',
         pf1: '2 free completed AI portrait generations every day', pf2: 'Failed or cancelled runs never waste your daily quota',
-        pf3: 'Save &amp; print every finished result at 300 DPI', pf4: 'Unlimited local biometric cropping &amp; Light/Dark themes',
-        btnTryFree: 'Download Free Version (.zip)',
-        discountTag: '25% OFF LAUNCH', planProTitle: 'Pro Workstation License', proPriceOld: '$10', proPriceNew: '$7.5', priceUnit: '/ Full License (Was $10)',
-        planProDesc: 'Unlimited daily ID &amp; passport portrait generations for photo shops, studios, and professionals.',
-        pp1: 'Unlimited AI portrait generations every day', pp2: 'All Suits, Uniforms, Hairstyles, Glasses &amp; Lighting modes',
+        pf3: 'Save &amp; print every finished result at 300 DPI', pf4: 'Unlimited local biometric cropping, 3D camera &amp; Light/Dark themes',
+        btnTryFree: 'Download Snap Studio Lite (.zip)',
+        discountTag: '25% OFF LAUNCH', planProTitle: 'Snap Studio Pro License', proPriceOld: '$10', proPriceNew: '$7.5', priceUnit: '/ Full License (Was $10)',
+        planProDesc: 'Unlimited daily ID &amp; passport portrait generations for photo shops, studios, and professionals — instantly upgrades your header badge to Gold ★ Pro.',
+        pp1: 'Unlimited AI portrait generations every day', pp2: 'All Suits, Uniforms, Hairstyles, Showroom Glasses &amp; Lighting modes',
         pp3: 'No hardware ID lock — fast offline license key activation', pp4: 'Automatic live patches, updates &amp; Phum Digital support',
         btnBuyTelegram: 'Subscribe ($7.5) on Telegram — Phum Digital',
         subHeading: 'How to Subscribe &amp; Activate Pro', subSub: 'Simple 3-step activation with no hardware ID required. Works immediately after entering your license key.',
@@ -1546,10 +1741,10 @@
         sub3Title: 'Paste in Settings &amp; Unlock', sub3Desc: 'Open <strong>Snap Studio → Settings → Application License</strong>, paste your key, and click <strong>Activate</strong> for unlimited studio generations.',
         aboutTitle: 'About Snap Studio', aboutOwner: 'Owned &amp; Created by <strong>Chuob Piseth (Phum Digital)</strong>', aboutPageTag: 'About Application &amp; EULA',
         btnContactTelegram: 'Contact Phum Digital on Telegram', btnReadInstall: 'Read Install Guide →',
-        aboutBody: '<strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and international official portrait standards. By combining a biometric framing HUD, Google Flow &amp; Gemini AI portrait synthesis (wardrobe, hairstyles, eyewear, lighting, backdrops), and 300 DPI print sheets (10×15 cm &amp; A4 PDF), it helps photo shops, offices, and everyday users produce compliant portraits in seconds. Inside the extension, click the <strong>About</strong> button anytime to inspect your active version, patch status, ownership notice, and user agreement.',
+        aboutBody: '<strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and international official portrait standards. By combining a biometric framing HUD, real-time 3D 360° camera positioning, Google Flow &amp; Gemini AI portrait synthesis (wardrobe, hairstyles, showroom eyewear, lighting, backdrops), and 300 DPI print sheets (10×15 cm &amp; A4 PDF), it helps photo shops, offices, and everyday users produce compliant portraits in seconds. Inside the extension, click the <strong>About</strong> button anytime to inspect your active version, patch status, ownership notice, and user agreement.',
         uaTitle: 'User Acceptance &amp; Terms of Use',
         ua1: '<strong>Authorized Personal &amp; Studio Use:</strong> By installing or running Snap Studio, you agree to use it for lawful personal or authorized shop ID photo creation.',
-        ua2: '<strong>Fair Trial &amp; Licensing:</strong> Free users receive 2 completed daily outputs; failed runs do not consume quota. Pro unlocks unlimited daily runs without hardware-ID tracking.',
+        ua2: '<strong>Snap Studio Lite &amp; Pro Licensing:</strong> Snap Studio Lite provides 2 completed daily outputs; failed runs do not consume quota. Pro unlocks unlimited daily runs without hardware-ID tracking.',
         ua3: '<strong>Privacy &amp; Local Control:</strong> Source photos stay inside your own Chrome browser and Google Flow session — zero external portrait harvesting.',
         ua4: '<strong>Ownership &amp; Integrity:</strong> Developed and owned exclusively by Chuob Piseth (Phum Digital). Cloning, reselling, or redistributing source code without permission is prohibited.',
         aboutPageCardTitle: 'Built-in About Page &amp; Release Transparency',
@@ -1560,13 +1755,18 @@
         footerCopy: 'Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.'
       },
       km: {
-        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navSubscribe: 'របៀបទិញ', navInstall: 'របៀបដំឡើង', navAbout: 'អំពីកម្មវិធី', navTelegram: 'Telegram', navDownload: 'ទាញយក',
+        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navSubscribe: 'របៀបទិញ', navInstall: 'របៀបដំឡើង', navDocs: 'ឯកសារ + វីដេអូពន្យល់', navAbout: 'អំពីកម្មវិធី', navTelegram: 'Telegram', navDownload: 'ទាញយក',
         heroBadge: 'ដំណើរការជាមួយ Google Flow &amp; Gemini AI',
         heroTitle: 'Snap Studio — <span class="gradient-text">បង្កើតរូបថតអត្តសញ្ញាណស្ទូឌីយោ</span> ពីរូប Selfie ធម្មតា',
-        heroSubtitle: 'កែប្រែរូប Selfie ផ្អៀងៗឱ្យទៅជារូបថតអត្តសញ្ញាណត្រង់ស្មើស្អាត ជាមួយអាវធំ ឈុតសិស្ស ឯកសណ្ឋាននគរបាល ម៉ូតសក់ វ៉ែនតា និងប្លង់បោះពុម្ព 300 DPI ផ្ទាល់ក្នុង Chrome។',
-        ctaDownload: 'ទាញយក Extension v1.1.3 (.zip)', ctaInstallPage: 'មើលរបៀបដំឡើង',
-        trialNote: 'ឥតគិតថ្លៃ៖ ២ ដង/ថ្ងៃ • តម្លៃបញ្ចុះពិសេស៖ 30,000 ៛ (តម្លៃដើម 40,000 ៛)',
-        tabCrop: 'កាត់តម្រឹមមុខ', tabStudio: 'ម៉ូត &amp; AI', tabHair: 'សក់ &amp; វ៉ែនតា', tabHub: 'ទំព័រដើម App', tabSettings: 'ការកំណត់ &amp; អាជ្ញាប័ណ្ណ',
+        heroSubtitle: 'កែប្រែរូប Selfie ផ្អៀងៗឱ្យទៅជារូបថតអត្តសញ្ញាណត្រង់ស្មើស្អាត ជាមួយអាវធំ ឈុតសិស្ស ឯកសណ្ឋាននគរបាល ម៉ូតសក់ វ៉ែនតា កាមេរ៉ា 3D 360° និងប្លង់បោះពុម្ព 300 DPI ផ្ទាល់ក្នុង Chrome។',
+        ctaDownload: 'ទាញយក Extension v1.2.0 (.zip)', ctaDocsVideo: 'ឯកសារ + វីដេអូពន្យល់', ctaInstallPage: 'មើលរបៀបដំឡើង',
+        trialNote: '<span class="badge-lite">Lite</span> ២ រូប/ថ្ងៃ • <span class="badge-pro">★ Pro</span> គ្មានដែនកំណត់៖ 30,000 ៛ (តម្លៃដើម 40,000 ៛)',
+        tabStudio: 'Light Mode &amp; វ៉ែនតា', tab3d: 'កាមេរ៉ា 3D 360°', tabCrop: 'កាត់តម្រឹមមុខ', tabPrint: 'ប្លង់បោះពុម្ព 300 DPI', tabHair: 'ម៉ូតសក់ &amp; Showroom',
+        vidHeading: 'ឯកសារណែនាំ និងវីដេអូពន្យល់ពេញលេញ', vidSub: 'ទស្សនាវីដេអូពន្យល់ច្បាស់ៗទំហំតូច (&lt; 8 MB) និងអានឯកសារណែនាំគ្រប់ជំហាន — ចាប់ពីការដំឡើង ការភ្ជាប់ Google Flow ការបើកកញ្ចប់ Pro និងការ Update។',
+        v1Title: 'ទាញយក ដំឡើង និងភ្ជាប់ Google Flow', v1Desc: 'ពន្លា Snap Studio v1.2.0, ដំឡើងចូល Chrome, ចូលគណនី Google Flow និងបង្កើតរូបថតដំបូងរបស់អ្នក។',
+        v2Title: 'ដំឡើងពី Lite ទៅអាជ្ញាប័ណ្ណ Pro', v2Desc: 'បញ្ចូលកូដ CPS License Key ក្នុង Settings ដើម្បីប្តូរស្លាកពី Lite ពណ៌លឿង ទៅ ★ Pro ពណ៌មាស គ្មានដែនកំណត់។',
+        v3Title: 'របៀប Update Snap Studio ដោយសុវត្ថិភាព', v3Desc: 'ដំឡើងកំណែថ្មីដោយរក្សាទុកអាជ្ញាប័ណ្ណ Pro គម្រោង និងការកំណត់ទាំងអស់ 100%។',
+        btnOpenDocs: 'បើកទំព័រ ឯកសារ + វីដេអូពន្យល់ពេញលេញ →',
         featHeading: 'មុខងារស្ទូឌីយោពេញលេញទាំងអស់', featSub: 'ឧបករណ៍គ្រប់ជ្រុងជ្រោយសម្រាប់ហាងថតរូប សិស្ស មន្ត្រី និងអ្នកប្រើប្រាស់ទូទៅ ជាមួយបច្ចេកវិទ្យា Google Flow AI។',
         ftHairTitle: 'កែម៉ូតសក់ស្អាតៗ', ftHairDesc: 'ជ្រើសម៉ូតសក់ខ្លីផ្លូវការ បួងសក់ ឬរក្សាសក់ដើម ដោយបើកត្រចៀក និងថ្ងាសច្បាស់តាមស្តង់ដារ។',
         ftGlassesTitle: 'គ្រប់គ្រងវ៉ែនតា', ftGlassesDesc: 'រក្សាវ៉ែនតាដើម ដោះវ៉ែនតាចេញស្អាតសម្រាប់លិខិតឆ្លងដែន ឬបន្ថែមវ៉ែនតាកញ្ចក់ថ្លាផ្លូវការ។',
@@ -1586,15 +1786,15 @@
         d6Title: 'នារីឈុតខ្មែរ • ដោះវ៉ែនតា + បួងសក់ + ស', d6Desc: 'ដោះវ៉ែនតាចេញស្អាត បួងសក់បើកត្រចៀក ជាមួយអាវសូត្រខ្មែរ និងផ្ទៃពណ៌សស្អាត។',
         d7Title: 'កុមារ (៧ ឆ្នាំ) • ឯកសណ្ឋានសិស្ស + ខៀវ', d7Desc: 'ពីរូប Selfie អាវយឺតខាងក្រៅ ទៅជារូបត្រង់ស្មើស្លៀកឯកសណ្ឋានសិស្សបឋមសិក្សា សក់រៀបរយ និងផ្ទៃពណ៌ខៀវ។',
         d8Title: 'យុវវ័យ (១៧ ឆ្នាំ) • ដោះវ៉ែនតា + ម៉ូតសក់ + ស', d8Desc: 'ដោះវ៉ែនតាចេញស្អាត កែម៉ូតសក់សិស្សផ្លូវការបើកត្រចៀក និងថ្ងាសច្បាស់ ជាមួយផ្ទៃពណ៌សស្អាត។',
-        priceHeading: 'កញ្ចប់តម្លៃ និងការសាកល្បង', priceSub: 'សាកល្បងឥតគិតថ្លៃបាន ២ ដងក្នុង ១ ថ្ងៃ ឬទិញកញ្ចប់ Pro គ្មានដែនកំណត់ត្រឹម 30,000 ៛។',
-        planFreeTag: 'កញ្ចប់ឥតគិតថ្លៃ', freeQuotaTag: '២ ដង / ថ្ងៃ', planFreeTitle: 'សាកល្បងឥតគិតថ្លៃប្រចាំថ្ងៃ', freePrice: '0 ៛', freeUnit: '/ ២ រូបជោគជ័យរៀងរាល់ថ្ងៃ',
-        planFreeDesc: 'សាកល្បងពីរូប Selfie ដល់រូបសម្រេច និងរក្សាទុកបានដោយឥតគិតថ្លៃ។',
+        priceHeading: 'កញ្ចប់តម្លៃ Snap Studio Lite &amp; Pro', priceSub: 'ចាប់ផ្តើមប្រើ Snap Studio Lite ឥតគិតថ្លៃ ២ ដងក្នុង ១ ថ្ងៃ ឬទិញកញ្ចប់ Pro គ្មានដែនកំណត់ត្រឹម 30,000 ៛។',
+        planFreeTag: 'Lite', freeQuotaTag: '២ ដង / ថ្ងៃ', planFreeTitle: 'Snap Studio Lite', freePrice: '0 ៛', freeUnit: '/ ២ រូបជោគជ័យរៀងរាល់ថ្ងៃ',
+        planFreeDesc: 'សាកល្បងពីរូប Selfie ដល់រូបសម្រេច និងរក្សាទុកបានដោយឥតគិតថ្លៃ — បង្ហាញស្លាក Lite ពណ៌លឿងនៅខាងលើ។',
         pf1: 'បង្កើតរូប AI ជោគជ័យបាន ២ ដងរៀងរាល់ថ្ងៃ', pf2: 'បើបរាជ័យ ឬបោះបង់ មិនកាត់ចំនួនប្រចាំថ្ងៃទេ',
-        pf3: 'រក្សាទុក និងបោះពុម្ព 300 DPI រាល់រូបដែលជោគជ័យ', pf4: 'ប្រើឧបករណ៍កាត់រូបគ្មានដែនកំណត់ + Light/Dark',
-        btnTryFree: 'ទាញយកកញ្ចប់ឥតគិតថ្លៃ (.zip)',
-        discountTag: 'បញ្ចុះតម្លៃ 25%', planProTitle: 'អាជ្ញាប័ណ្ណ Pro ពេញលេញ', proPriceOld: '40,000 ៛', proPriceNew: '30,000 ៛', priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (តម្លៃដើម 40,000 ៛)',
-        planProDesc: 'បង្កើតរូបថត AI គ្មានដែនកំណត់ប្រចាំថ្ងៃ សម្រាប់ហាងថតរូប និងអ្នកជំនាញ។',
-        pp1: 'បង្កើតរូបថត AI គ្មានដែនកំណត់រៀងរាល់ថ្ងៃ', pp2: 'ប្រើគ្រប់ម៉ូតអាវ សក់ វ៉ែនតា និងពន្លឺស្ទូឌីយោ',
+        pf3: 'រក្សាទុក និងបោះពុម្ព 300 DPI រាល់រូបដែលជោគជ័យ', pf4: 'កាត់រូបគ្មានដែនកំណត់ + កាមេរ៉ា 3D + Light/Dark',
+        btnTryFree: 'ទាញយក Snap Studio Lite (.zip)',
+        discountTag: 'បញ្ចុះតម្លៃ 25%', planProTitle: 'អាជ្ញាប័ណ្ណ Snap Studio Pro', proPriceOld: '40,000 ៛', proPriceNew: '30,000 ៛', priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (តម្លៃដើម 40,000 ៛)',
+        planProDesc: 'បង្កើតរូបថត AI គ្មានដែនកំណត់ប្រចាំថ្ងៃ សម្រាប់ហាងថតរូប និងអ្នកជំនាញ — ប្តូរស្លាកទៅ ★ Pro ពណ៌មាសភ្លាមៗ។',
+        pp1: 'បង្កើតរូបថត AI គ្មានដែនកំណត់រៀងរាល់ថ្ងៃ', pp2: 'ប្រើគ្រប់ម៉ូតអាវ សក់ វ៉ែនតា Showroom និងពន្លឺស្ទូឌីយោ',
         pp3: 'មិនជាប់ Hardware ID — បើកប្រើកូដអាជ្ញាប័ណ្ណបានលឿន', pp4: 'ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ + គាំទ្រពី Phum Digital',
         btnBuyTelegram: 'ទិញអាជ្ញាប័ណ្ណ (30,000 ៛) តាម Telegram — Phum Digital',
         subHeading: 'របៀបជាវ និងដាក់អាជ្ញាប័ណ្ណ Pro', subSub: '៣ ជំហានងាយស្រួល ដោយមិនបាច់ប្រើ Hardware ID ឡើយ។',
@@ -1603,10 +1803,10 @@
         sub3Title: 'ដាក់កូដក្នុង Settings រួចចុច Activate', sub3Desc: 'បើក <strong>Snap Studio → Settings → Application License</strong> បញ្ចូលកូដ រួចចុច <strong>Activate</strong> ជាការស្រេច។',
         aboutTitle: 'អំពីកម្មវិធី Snap Studio', aboutOwner: 'បង្កើត និងគ្រប់គ្រងដោយ <strong>Chuob Piseth (Phum Digital)</strong>', aboutPageTag: 'អំពីកម្មវិធី &amp; លក្ខខណ្ឌ',
         btnContactTelegram: 'ទាក់ទង Phum Digital តាម Telegram', btnReadInstall: 'មើលរបៀបដំឡើង →',
-        aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណ AI ដែលរួមបញ្ចូលការកាត់រូបជាក់លាក់ Google Flow &amp; Gemini AI និងប្លង់បោះពុម្ព 300 DPI (10×15 cm / A4 PDF) សម្រាប់ហាងថតរូប ការិយាល័យ និងអ្នកប្រើប្រាស់ទូទៅ។ ក្នុងកម្មវិធី លោកអ្នកអាចចុចប៊ូតុង <strong>About</strong> ដើម្បីមើលកំណែប្រើប្រាស់ ព័ត៌មានម្ចាស់កម្មសិទ្ធិ និងលក្ខខណ្ឌអ្នកប្រើប្រាស់គ្រប់ពេល។',
+        aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណ AI ដែលរួមបញ្ចូលការកាត់រូបជាក់លាក់ កាមេរ៉ា 3D 360° Google Flow &amp; Gemini AI និងប្លង់បោះពុម្ព 300 DPI (10×15 cm / A4 PDF) សម្រាប់ហាងថតរូប ការិយាល័យ និងអ្នកប្រើប្រាស់ទូទៅ។ ក្នុងកម្មវិធី លោកអ្នកអាចចុចប៊ូតុង <strong>About</strong> ដើម្បីមើលកំណែប្រើប្រាស់ ព័ត៌មានម្ចាស់កម្មសិទ្ធិ និងលក្ខខណ្ឌអ្នកប្រើប្រាស់គ្រប់ពេល។',
         uaTitle: 'ការយល់ព្រម និងលក្ខខណ្ឌអ្នកប្រើប្រាស់ (User Acceptance)',
         ua1: '<strong>ការប្រើប្រាស់ស្របច្បាប់៖</strong> ការដំឡើង និងប្រើប្រាស់ Snap Studio គឺសម្រាប់បង្កើតរូបថតអត្តសញ្ញាណផ្ទាល់ខ្លួន ឬអាជីវកម្មហាងថតរូបស្របច្បាប់។',
-        ua2: '<strong>កញ្ចប់សាកល្បង និងអាជ្ញាប័ណ្ណ៖</strong> កញ្ចប់ឥតគិតថ្លៃបាន ២ រូបជោគជ័យ/ថ្ងៃ (ការបរាជ័យមិនកាត់ចំនួនទេ)។ Pro ដោះសោគ្មានដែនកំណត់ដោយគ្មានការតាមដាន Hardware ID។',
+        ua2: '<strong>កញ្ចប់ Snap Studio Lite និង Pro៖</strong> Snap Studio Lite បាន ២ រូបជោគជ័យ/ថ្ងៃ (ការបរាជ័យមិនកាត់ចំនួនទេ)។ Pro ដោះសោគ្មានដែនកំណត់ដោយគ្មានការតាមដាន Hardware ID។',
         ua3: '<strong>ឯកជនភាពទិន្នន័យ៖</strong> រូបថតដំណើរការផ្ទាល់ក្នុង Chrome និងគណនី Google Flow របស់អ្នកដោយគ្មានការរក្សាទុកលើម៉ាស៊ីនមេខាងក្រៅ។',
         ua4: '<strong>កម្មសិទ្ធិផ្តាច់មុខ៖</strong> បង្កើតដោយលោក Chuob Piseth (Phum Digital)។ ហាមឃាត់ការចម្លង ក្លូន ឬចែកចាយឡើងវិញដោយគ្មានការអនុញ្ញាត។',
         aboutPageCardTitle: 'ទំព័រ About ក្នុងកម្មវិធី និងតម្លាភាពកំណែថ្មី',
