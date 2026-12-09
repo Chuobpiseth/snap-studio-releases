@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentary + Video Guide — Snap Studio v1.2.0 | Phum Digital</title>
+  <title>Docs — Snap Studio v1.2.0 | Phum Digital</title>
   <link rel="canonical" href="https://snap-studio.phumdigital.org/docs.html" />
   <link rel="icon" type="image/svg+xml" href="./assets/snap-studio-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -308,6 +308,7 @@
     }
 
     .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+    .split-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 14px; }
     .info-box {
       padding: 16px 18px; border-radius: 16px;
       background: var(--surface-soft); border: 1px solid var(--border);
@@ -362,8 +363,7 @@
         <a href="./index.html#features" data-i18n="navFeatures">Features</a>
         <a href="./index.html#demos" data-i18n="navDemos">Before &amp; After</a>
         <a href="./index.html#pricing" data-i18n="navPricing">Pricing</a>
-        <a href="./index.html#subscribe" data-i18n="navSubscribe">How to Subscribe</a>
-        <a href="./docs.html" class="active" data-i18n="navDocs">Documentary + Video</a>
+        <a href="./docs.html" class="active" data-i18n="navDocs">Docs</a>
         <a href="./index.html#about" data-i18n="navAbout">About</a>
       </div>
 
@@ -415,8 +415,8 @@
   <main class="container">
     <!-- Hero -->
     <section class="hero">
-      <span class="pill-tag" data-i18n="heroTag">ALL-IN-ONE INSTALL, VIDEO WALKTHROUGHS &amp; COMPLETE FEATURE MANUAL</span>
-      <h1 data-i18n="heroTitle">Snap Studio <span class="gradient-text">Documentary + Video Explain</span></h1>
+      <span class="pill-tag" data-i18n="heroTag">ALL-IN-ONE INSTALL, SUBSCRIBE, VIDEO WALKTHROUGHS &amp; COMPLETE FEATURE MANUAL</span>
+      <h1 data-i18n="heroTitle">Snap Studio <span class="gradient-text">Docs &amp; Video Explain</span></h1>
       <p data-i18n="heroSub">
         Everything in one place — from downloading and connecting the Chrome extension, activating Pro, and checking updates, to a complete visual tour of the v1.2.0 Light Mode UI: changing clothes, hairstyles, showroom glasses, backdrops, 3D 360° camera angle, biometric crop, and 300 DPI printing.
       </p>
@@ -494,7 +494,7 @@
         <h3 data-i18n="tocTitle">Complete Guide Contents</h3>
         <a href="#download-install"><span class="toc-num">01</span><span data-i18n="toc1">Download, Install &amp; Connect</span></a>
         <a href="#ui-intro"><span class="toc-num">02</span><span data-i18n="toc2">UI Introduction &amp; Tour</span></a>
-        <a href="#apply-license"><span class="toc-num">03</span><span data-i18n="toc3">Apply Pro License (Lite → Pro)</span></a>
+        <a href="#apply-license"><span class="toc-num">03</span><span data-i18n="toc3">How to Subscribe &amp; Activate Pro</span></a>
         <a href="#check-update"><span class="toc-num">04</span><span data-i18n="toc4">Check Updates &amp; Patches</span></a>
         <a href="#how-to-clothes"><span class="toc-num">05</span><span data-i18n="toc5">How to Change Clothes</span></a>
         <a href="#how-to-hair"><span class="toc-num">06</span><span data-i18n="toc6">How to Change Hair</span></a>
@@ -618,14 +618,14 @@
           </div>
         </article>
 
-        <!-- CHAPTER 03: APPLY PRO EXTENSION LICENSE -->
+        <!-- CHAPTER 03: HOW TO SUBSCRIBE & APPLY PRO EXTENSION LICENSE -->
         <article class="doc-card" id="apply-license">
           <div class="doc-header">
             <div class="doc-title-row">
               <span class="step-badge">03</span>
               <div>
-                <h2 data-i18n="c3Title">Apply Extension License — Snap Studio Lite → Pro</h2>
-                <p class="doc-subtitle" data-i18n="c3Sub">How to activate your license key so your top-left badge upgrades from Yellow Lite to Gold ★ Pro.</p>
+                <h2 data-i18n="c3Title">How to Subscribe &amp; Apply Pro License (Lite → Pro)</h2>
+                <p class="doc-subtitle" data-i18n="c3Sub">Simple 3-step subscription &amp; offline activation — upgrades your top-left badge from Yellow Lite to Gold ★ Pro with no Hardware ID lock.</p>
               </div>
             </div>
             <button class="watch-link" type="button" onclick="playVideo('activate')">▶ <span data-i18n="watchV2">Watch Video #2</span></button>
@@ -645,18 +645,32 @@
               <ul>
                 <li>Automatically switches header badge to <strong>Metallic Gold <code class="inline">★ Pro</code></strong>.</li>
                 <li><strong>Unlimited daily AI portrait generations</strong> for photo shops &amp; studios.</li>
-                <li>Offline verified — <strong>no Hardware ID lock</strong>. Launch offer: <strong>$7.5 (30,000 ៛)</strong>.</li>
+                <li>Offline verified — <strong>no Hardware ID lock</strong>. Launch offer: <strong>$7.5 (30,000 ៛, was $10)</strong>.</li>
               </ul>
             </div>
           </div>
 
-          <h3 data-i18n="c3StepsHead">Step-by-Step License Activation</h3>
-          <ol>
-            <li data-i18n="c3s1">Contact <strong>Phum Digital</strong> on Telegram (<code class="inline">@phum_digital</code>) to receive your official license key (<code class="inline">CPS-XXXXX-XXXXX-...</code>) or <code class="inline">.cpslicense</code> file for product <code class="inline">SNAP-STUDIO</code>.</li>
-            <li data-i18n="c3s2">Open Snap Studio → click the <strong>Settings (⚙)</strong> button in the top-right header → scroll to <strong>CPS DRM LICENSE</strong>.</li>
-            <li data-i18n="c3s3">Paste your license key into the input box and click <strong>Activate</strong> (or click <strong>Import .cpslicense</strong> to load the file).</li>
-            <li data-i18n="c3s4">Status turns green and your header immediately displays <span class="badge-pro">★ Pro</span> with unlimited runs!</li>
-          </ol>
+          <h3 data-i18n="c3StepsHead">3-Step Subscription &amp; License Activation</h3>
+          <div class="split-3">
+            <div class="info-box">
+              <h4><span class="toc-num">1</span> Message Phum Digital on Telegram</h4>
+              <p>Contact <code class="inline">@phum_digital</code> on Telegram to subscribe to <strong>Snap Studio Pro ($7.5 / 30,000 ៛ launch price)</strong> via ABA / KHQR or local payment.</p>
+            </div>
+            <div class="info-box">
+              <h4><span class="toc-num">2</span> Receive Your License Key</h4>
+              <p>Immediately receive your verified <strong>License Key</strong> (<code class="inline">CPS-XXXX-...</code>) or offline <code class="inline">.cpslicense</code> file for product <code class="inline">SNAP-STUDIO</code>.</p>
+            </div>
+            <div class="info-box">
+              <h4><span class="toc-num">3</span> Paste in Settings &amp; Unlock</h4>
+              <p>Open <strong>Settings (⚙) → CPS DRM LICENSE</strong>, paste your key (or click <strong>Import .cpslicense</strong>), and click <strong>Activate</strong> — your badge immediately switches to <span class="badge-pro">★ Pro</span>!</p>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <a class="btn btn-telegram" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" data-i18n="btnSubTelegram">
+              Subscribe ($7.5 / 30,000 ៛) on Telegram — @phum_digital
+            </a>
+          </div>
 
           <figure class="shot-figure">
             <img src="./assets/screen-settings-license.png" alt="Snap Studio Settings: Updates & Patch Manager and CPS DRM License Activation" />
@@ -1020,23 +1034,24 @@
     // Bilingual EN / KM
     const i18n = {
       en: {
-        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navSubscribe: 'How to Subscribe', navDocs: 'Documentary + Video', navAbout: 'About', navDownload: 'Download v1.2.0',
-        heroTag: 'ALL-IN-ONE INSTALL, VIDEO WALKTHROUGHS &amp; COMPLETE FEATURE MANUAL',
-        heroTitle: 'Snap Studio <span class="gradient-text">Documentary + Video Explain</span>',
-        heroSub: 'Everything in one place — from downloading and connecting the Chrome extension, activating Pro, and checking updates, to a complete visual tour of the v1.2.0 Light Mode UI: changing clothes, hairstyles, showroom glasses, backdrops, 3D 360° camera angle, biometric crop, and 300 DPI printing.',
+        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navDocs: 'Docs', navAbout: 'About', navDownload: 'Download v1.2.0',
+        heroTag: 'ALL-IN-ONE INSTALL, SUBSCRIBE, VIDEO WALKTHROUGHS &amp; COMPLETE FEATURE MANUAL',
+        heroTitle: 'Snap Studio <span class="gradient-text">Docs &amp; Video Explain</span>',
+        heroSub: 'Everything in one place — from downloading and connecting the Chrome extension, subscribing &amp; activating Pro, and checking updates, to a complete visual tour of the v1.2.0 Light Mode UI: changing clothes, hairstyles, showroom glasses, backdrops, 3D 360° camera angle, biometric crop, and 300 DPI printing.',
         heroBtnDownload: 'Download Snap Studio v1.2.0 (.zip)', heroBtnStart: 'Start Step 1: Install &amp; Connect ↓',
         playlistLabel: 'Playable Video Guides (All Compressed &lt; 10 MB)',
         v1Title: '1. Download, Install &amp; Connect', v1Sub: 'Unzip, Load Unpacked in Chrome &amp; link Google Flow.',
-        v2Title: '2. Apply Pro Extension License', v2Sub: 'Activate CPS key to upgrade Yellow Lite → Gold ★ Pro.',
+        v2Title: '2. Subscribe &amp; Apply Pro License', v2Sub: 'Activate CPS key to upgrade Yellow Lite → Gold ★ Pro.',
         v3Title: '3. Check Updates &amp; Upgrade Safely', v3Sub: 'Update to v1.2.0 while keeping your license &amp; projects.',
         tocTitle: 'Complete Guide Contents',
-        toc1: 'Download, Install &amp; Connect', toc2: 'UI Introduction &amp; Tour', toc3: 'Apply Pro License (Lite → Pro)',
+        toc1: 'Download, Install &amp; Connect', toc2: 'UI Introduction &amp; Tour', toc3: 'How to Subscribe &amp; Activate Pro',
         toc4: 'Check Updates &amp; Patches', toc5: 'How to Change Clothes', toc6: 'How to Change Hair',
         toc7: 'Glasses, Backdrop &amp; Light', toc8: 'Retouch, 3D 360° &amp; Generate', toc9: 'Step 2: Biometric Crop HUD', toc10: 'Step 3: 300 DPI Print &amp; FAQ',
         watchV1: 'Watch Video #1', watchV2: 'Watch Video #2', watchV3: 'Watch Video #3',
         c1Title: 'Download, Install &amp; Connect Extension', c1Sub: 'Go from fresh download to a connected Chrome workstation in under 60 seconds.',
         c2Title: 'UI Introduction &amp; Complete Workspace Tour', c2Sub: 'Understand every bar, button, badge, and studio zone in the clean v1.2.0 Light Mode interface.',
-        c3Title: 'Apply Extension License — Snap Studio Lite → Pro', c3Sub: 'How to activate your license key so your top-left badge upgrades from Yellow Lite to Gold ★ Pro.',
+        c3Title: 'How to Subscribe &amp; Apply Pro License (Lite → Pro)', c3Sub: 'Simple 3-step subscription &amp; offline activation — upgrades your top-left badge from Yellow Lite to Gold ★ Pro with no Hardware ID lock.',
+        btnSubTelegram: 'Subscribe ($7.5 / 30,000 ៛) on Telegram — @phum_digital',
         c4Title: 'Check Updates, Live Patches &amp; Safe Upgrade', c4Sub: 'Keep Snap Studio current without ever losing your Pro license, settings, or saved projects.',
         c5Title: 'Step 1A — Upload Photo &amp; How to Change Clothes', c5Sub: 'Swap t-shirts or casual selfies into executive suits, student uniforms, official uniforms, or Khmer silk.',
         c6Title: 'Step 1B — How to Change Hairstyles', c6Sub: 'Fix messy hair or bangs into neat passport-compliant Asian &amp; studio hairstyles on pure-white preview cards.',
@@ -1046,23 +1061,24 @@
         c10Title: 'Step 3 — 300 DPI Print Sheets, Export &amp; Troubleshooting', c10Sub: 'Auto-layout up to 8 passport photos on 10×15 cm or A4 paper with trim guides and ultra-sharp 300 DPI PNG / PDF export.'
       },
       km: {
-        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navSubscribe: 'របៀបទិញ', navDocs: 'ឯកសារ + វីដេអូពន្យល់', navAbout: 'អំពីកម្មវិធី', navDownload: 'ទាញយក v1.2.0',
-        heroTag: 'ការណែនាំដំឡើង វីដេអូពន្យល់ និងមគ្គុទ្ទេសក៍ប្រើប្រាស់គ្រប់មុខងារក្នុងទំព័រតែមួយ',
+        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navDocs: 'ឯកសារ', navAbout: 'អំពីកម្មវិធី', navDownload: 'ទាញយក v1.2.0',
+        heroTag: 'ការណែនាំដំឡើង របៀបទិញ វីដេអូពន្យល់ និងមគ្គុទ្ទេសក៍ប្រើប្រាស់គ្រប់មុខងារក្នុងទំព័រតែមួយ',
         heroTitle: 'Snap Studio <span class="gradient-text">ឯកសារ + វីដេអូពន្យល់ពេញលេញ</span>',
-        heroSub: 'រួមបញ្ចូលគ្រប់ជំហានក្នុងទំព័រតែមួយ — ចាប់ពីការទាញយក ដំឡើង និងភ្ជាប់ Chrome Extension ដាក់អាជ្ញាប័ណ្ណ Pro ពិនិត្យ Update ការណែនាំ UI ថ្មី ការប្តូរសម្លៀកបំពាក់ ម៉ូតសក់ វ៉ែនតា Showroom ផ្ទៃខាងក្រោយ កាមេរ៉ា 3D 360° ការកាត់តម្រឹម និងការបោះពុម្ព 300 DPI។',
+        heroSub: 'រួមបញ្ចូលគ្រប់ជំហានក្នុងទំព័រតែមួយ — ចាប់ពីការទាញយក ដំឡើង និងភ្ជាប់ Chrome Extension របៀបទិញ និងដាក់អាជ្ញាប័ណ្ណ Pro ពិនិត្យ Update ការណែនាំ UI ថ្មី ការប្តូរសម្លៀកបំពាក់ ម៉ូតសក់ វ៉ែនតា Showroom ផ្ទៃខាងក្រោយ កាមេរ៉ា 3D 360° ការកាត់តម្រឹម និងការបោះពុម្ព 300 DPI។',
         heroBtnDownload: 'ទាញយក Snap Studio v1.2.0 (.zip)', heroBtnStart: 'ចាប់ផ្តើមជំហានទី ១៖ ដំឡើង និងភ្ជាប់ ↓',
         playlistLabel: 'វីដេអូពន្យល់ផ្ទាល់ (បង្រួមតូចក្រោម 10 MB គ្រប់វីដេអូ)',
         v1Title: '១. ទាញយក ដំឡើង និងភ្ជាប់ Extension', v1Sub: 'ពន្លា ZIP, Load Unpacked ក្នុង Chrome និងភ្ជាប់ Google Flow។',
-        v2Title: '២. ដាក់អាជ្ញាប័ណ្ណ Pro Extension', v2Sub: 'ដាក់កូដ CPS ដើម្បីប្តូរស្លាក Lite (លឿង) → ★ Pro (មាស)។',
+        v2Title: '២. របៀបទិញ និងដាក់អាជ្ញាប័ណ្ណ Pro', v2Sub: 'ដាក់កូដ CPS ដើម្បីប្តូរស្លាក Lite (លឿង) → ★ Pro (មាស)។',
         v3Title: '៣. ពិនិត្យ Update និងដំឡើងកំណែថ្មី', v3Sub: 'ដំឡើងទៅ v1.2.0 ដោយរក្សាអាជ្ញាប័ណ្ណ និងគម្រោង 100%។',
         tocTitle: 'មាតិកាមគ្គុទ្ទេសក៍ពេញលេញ',
-        toc1: 'ទាញយក ដំឡើង និងភ្ជាប់', toc2: 'ការណែនាំ UI កម្មវិធី', toc3: 'ដាក់អាជ្ញាប័ណ្ណ Pro (Lite → Pro)',
+        toc1: 'ទាញយក ដំឡើង និងភ្ជាប់', toc2: 'ការណែនាំ UI កម្មវិធី', toc3: 'របៀបទិញ &amp; ដាក់អាជ្ញាប័ណ្ណ Pro',
         toc4: 'ពិនិត្យ Update &amp; Patch', toc5: 'របៀបប្តូរសម្លៀកបំពាក់', toc6: 'របៀបប្តូរម៉ូតសក់',
         toc7: 'វ៉ែនតា ផ្ទៃខាងក្រោយ &amp; ពន្លឺ', toc8: 'Retouch, 3D 360° &amp; បង្កើត AI', toc9: 'ជំហានទី ២៖ កាត់តម្រឹម Biometric', toc10: 'ជំហានទី ៣៖ បោះពុម្ព 300 DPI &amp; FAQ',
         watchV1: 'មើលវីដេអូទី ១', watchV2: 'មើលវីដេអូទី ២', watchV3: 'មើលវីដេអូទី ៣',
         c1Title: '១. ទាញយក ដំឡើង និងភ្ជាប់ Extension', c1Sub: 'ពីការទាញយក ZIP រហូតដល់ការភ្ជាប់ Google Flow ក្នុង Chrome មិនដល់ ១ នាទី។',
         c2Title: '២. ការណែនាំ UI និងតំបន់ការងារទាំង ៤', c2Sub: 'ស្វែងយល់ពីគ្រប់ប៊ូតុង ស្លាក Lite/Pro និងផ្ទាំងការងារ Light Mode v1.2.0។',
-        c3Title: '៣. របៀបដាក់អាជ្ញាប័ណ្ណ Pro (Lite → ★ Pro)', c3Sub: 'បញ្ចូលកូដ CPS License Key ដើម្បីដំឡើងស្លាកពីពណ៌លឿង Lite ទៅពណ៌មាស ★ Pro។',
+        c3Title: '៣. របៀបជាវ និងដាក់អាជ្ញាប័ណ្ណ Pro (Lite → ★ Pro)', c3Sub: '៣ ជំហានងាយស្រួលគ្មាន Hardware ID — ប្តូរស្លាកពីពណ៌លឿង Lite ទៅពណ៌មាស ★ Pro។',
+        btnSubTelegram: 'ទិញអាជ្ញាប័ណ្ណ (30,000 ៛) តាម Telegram — @phum_digital',
         c4Title: '៤. ពិនិត្យ Update, Live Patch និងដំឡើងកំណែដោយសុវត្ថិភាព', c4Sub: 'ដំឡើងកំណែថ្មីដោយមិនបាត់អាជ្ញាប័ណ្ណ Pro ឬគម្រោងដែលបានរក្សាទុក។',
         c5Title: '៥. ជំហាន 1A — បញ្ចូលរូប និងរបៀបប្តូរសម្លៀកបំពាក់', c5Sub: 'ប្តូរទៅជាអាវធំផ្លូវការ ឯកសណ្ឋានសិស្ស ឯកសណ្ឋានមន្ត្រី/នគរបាល អាវខ្មែរ ឬបញ្ចូលរូបអាវផ្ទាល់ខ្លួន។',
         c6Title: '៦. ជំហាន 1B — របៀបប្តូរម៉ូតសក់ស្អាតៗ', c6Sub: 'ជ្រើសម៉ូតសក់បុរស ១៥ ម៉ូត និងនារី ២០ ម៉ូតលើផ្ទៃសស្អាត ដោយបើកត្រចៀក និងថ្ងាសច្បាស់។',
