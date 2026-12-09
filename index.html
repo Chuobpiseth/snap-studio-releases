@@ -1088,7 +1088,7 @@
         </div>
 
         <div class="trial-banner" data-i18n="trialNote">
-          <span class="badge-lite">Lite</span> 2 complete outputs/day • <span class="badge-pro">★ Pro</span> Unlimited Launch Offer: $7.5 (was $10)
+          <span class="badge-lite">Free Trial</span> 2/day • <span class="badge-pro">★ Pro</span> 6 Months: $8 (32,000 ៛) • 12 Months: $12 (48,000 ៛)
         </div>
       </div>
 
@@ -1476,60 +1476,111 @@
       </div>
     </section>
 
-    <!-- 8. 3D CURSOR-INTERACTIVE PRICING CARDS -->
+    <!-- 8. 3D CURSOR-INTERACTIVE 3-TIER PRICING CARDS (Free Trial, 6 Months, 12 Months — USD & KHR) -->
     <section class="section" id="pricing">
       <h2 class="section-title" data-i18n="priceHeading">Plans &amp; Pricing</h2>
-      <p class="section-sub" data-i18n="priceSub">Hover over each 3D Liquid Glass card — start free with Snap Studio Lite (2/day) or upgrade to Pro for unlimited Nano Banana 3 generations and continuous free updates.</p>
+      <p class="section-sub" data-i18n="priceSub">
+        Normal rate is $1.50/month (6,000 ៛/mo) — save more with our 6-Month ($8) or 12-Month ($12) plans, or start free with Snap Studio Lite.
+      </p>
 
-      <div class="grid-2 pricing-stage">
+      <!-- Currency Toggle: USD ($) | Khmer Riel (៛) -->
+      <div style="display:flex;justify-content:center;margin-bottom:24px;">
+        <div class="lang-group" role="group" aria-label="Currency Switcher" style="padding:4px;border-radius:14px;">
+          <button class="lang-btn active" id="btnCurrUsd" type="button" style="padding:7px 16px;font-size:13px;">
+            <span>🇺🇸 USD ($)</span>
+          </button>
+          <button class="lang-btn" id="btnCurrKhr" type="button" style="padding:7px 16px;font-size:13px;">
+            <span>🇰🇭 ប្រាក់រៀល (៛)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-3 pricing-stage">
+        <!-- 1. Free Trial (Snap Studio Lite) -->
         <article class="glass-card card tilt-card" data-tilt>
           <div class="tilt-glare"></div>
           <div class="tilt-content">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <span class="badge-lite" data-i18n="planFreeTag">Lite</span>
+              <span class="badge-lite" data-i18n="planFreeTag">Free Trial · Lite</span>
               <span style="font-size:12px;color:var(--emerald);font-weight:700;" data-i18n="freeQuotaTag">2 Tasks / Day</span>
             </div>
-            <h3 style="margin-top:14px;font-size:22px;" data-i18n="planFreeTitle">Snap Studio Lite</h3>
+            <h3 style="margin-top:14px;font-size:21px;" data-i18n="planFreeTitle">Free Trial (Lite)</h3>
             <div class="price-row">
-              <span class="price-new" data-i18n="freePrice">$0</span>
-              <span class="price-unit" data-i18n="freeUnit">/ 2 complete tasks every day</span>
+              <span class="price-new" id="priceFreeMain">$0</span>
+              <span class="price-unit" id="priceFreeAlt">(0 ៛)</span>
             </div>
-            <p data-i18n="planFreeDesc">Test the complete workflow from selfie input to 300 DPI print output using Nano Banana 3 without paying first.</p>
+            <div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:10px;" data-i18n="freeUnit">2 complete AI portraits every day</div>
+            <p data-i18n="planFreeDesc">Try the full workflow from selfie input to 300 DPI print output with Nano Banana 3 before subscribing.</p>
             <ul class="list">
-              <li data-i18n="pf1">2 free completed Nano Banana 3 generations every day</li>
+              <li data-i18n="pf1">2 free completed Nano Banana 3 outputs every day</li>
               <li data-i18n="pf2">Failed or cancelled runs never consume daily quota</li>
               <li data-i18n="pf3">Node View, 9:16 Portrait Mode &amp; 300 DPI print export</li>
               <li data-i18n="pf4">Free continuous updates &amp; GitHub patch sync</li>
             </ul>
             <button class="btn btn-secondary" type="button" style="width:100%;" id="freeDownloadBtn" data-i18n="btnTryFree">
-              Download Snap Studio v1.3.0 (.zip)
+              Download Free Trial v1.3.0 (.zip)
             </button>
           </div>
         </article>
 
+        <!-- 2. 6 Months Plan ($8 — Normal $9 based on $1.50/mo) -->
+        <article class="glass-card card tilt-card" data-tilt style="border-color:rgba(99,102,241,0.45);">
+          <div class="tilt-glare"></div>
+          <div class="tilt-content">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span class="badge-pro">★ Pro · 6M</span>
+              <span class="pill-tag" data-i18n="plan6mSaveTag">SAVE 11% · 6 MONTHS</span>
+            </div>
+            <h3 style="margin-top:14px;font-size:21px;" data-i18n="plan6mTitle">6 Months Pro</h3>
+            <div class="price-row">
+              <span class="price-old" id="price6mOld">$9</span>
+              <span class="price-new gradient-text" id="price6mMain">$8</span>
+              <span class="price-unit" id="price6mAlt">(32,000 ៛)</span>
+            </div>
+            <div style="font-size:12px;color:var(--cyan);font-weight:700;margin-bottom:10px;" id="price6mRate" data-i18n="plan6mRate">
+              Only $1.33/mo · Normal $1.50/mo ($9 for 6 mo)
+            </div>
+            <p data-i18n="plan6mDesc">Unlimited daily ID &amp; passport portrait generations for 6 full months — unlocks Gold ★ Pro badge.</p>
+            <ul class="list">
+              <li data-i18n="p61">Unlimited Nano Banana 3 / Pro / 2 generations for 6 months</li>
+              <li data-i18n="p62">All 46 Outfits, 35 Hairstyles, 20 Glasses &amp; 8 Studio Lights</li>
+              <li data-i18n="p63">No hardware ID lock — instant CPS key activation</li>
+              <li data-i18n="p64">All free updates, patches &amp; Telegram support included</li>
+            </ul>
+            <a class="btn btn-secondary" style="width:100%;border-color:rgba(99,102,241,0.5);" href="https://t.me/phum_digital" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 256 256" width="17" height="17" aria-hidden="true"><defs><linearGradient id="tg6m" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#tg6m)" d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0Z"/><path fill="#FFF" d="M57.9 126.6c37.3-16.2 62.2-27 74.6-32.1 35.6-14.8 43-17.4 47.8-17.4 1.1 0 3.4.2 5 1.5 1.3 1 1.6 2.5 1.8 3.5.2 1 .4 3.3.2 5-1.9 20.2-10.3 69.4-14.5 92-1.8 9.6-5.3 12.8-8.7 13.1-7.4.7-13.1-4.9-20.3-9.6-11.3-7.4-17.6-12-28.6-19.2-12.6-8.3-4.4-12.9 2.8-20.4 1.9-2 34.6-31.7 35.3-34.5.1-.3.2-1.6-.6-2.3-.7-.7-1.8-.4-2.6-.3-1.1.3-19.1 12.2-54 35.7-5.1 3.5-9.7 5.2-13.9 5.1-4.6-.1-13.4-2.6-19.9-4.7-8-2.6-14.4-4-13.8-8.4.3-2.3 3.5-4.7 9.5-7.1Z"/></svg>
+              <span id="btnBuy6mText" data-i18n="btnBuy6m">Subscribe 6 Months ($8 / 32,000 ៛)</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. 12 Months / 1 Year Plan ($12 — Normal $18 based on $1.50/mo) -->
         <article class="glass-card card price-card-pro tilt-card" data-tilt>
           <div class="tilt-glare"></div>
           <div class="tilt-content">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <span class="badge-pro">★ Pro</span>
-              <span class="discount-ribbon" data-i18n="discountTag">25% OFF LAUNCH</span>
+              <span class="badge-pro">★ Pro · 1 Year</span>
+              <span class="discount-ribbon" data-i18n="discountTag">BEST VALUE · 33% OFF</span>
             </div>
-            <h3 style="margin-top:14px;font-size:22px;" data-i18n="planProTitle">Snap Studio Pro License</h3>
+            <h3 style="margin-top:14px;font-size:21px;" data-i18n="planProTitle">12 Months Pro (1 Year)</h3>
             <div class="price-row">
-              <span class="price-old" data-i18n="proPriceOld">$10</span>
-              <span class="price-new gradient-text" data-i18n="proPriceNew">$7.5</span>
-              <span class="price-unit" data-i18n="priceUnit">/ Full License (Was $10)</span>
+              <span class="price-old" id="price12mOld">$18</span>
+              <span class="price-new gradient-text" id="price12mMain">$12</span>
+              <span class="price-unit" id="price12mAlt">(48,000 ៛)</span>
             </div>
-            <p data-i18n="planProDesc">Unlimited daily ID &amp; passport portrait generations for photo shops and creators — upgrades your badge to Gold ★ Pro immediately.</p>
+            <div style="font-size:12px;color:var(--emerald);font-weight:700;margin-bottom:10px;" id="price12mRate" data-i18n="priceUnit">
+              Only $1.00/mo · Normal $1.50/mo ($18/year)
+            </div>
+            <p data-i18n="planProDesc">Best value for photo shops &amp; studios — full 12 months unlimited generations with Gold ★ Pro badge.</p>
             <ul class="list">
-              <li data-i18n="pp1">Unlimited Nano Banana 3 / Pro / 2 AI generations daily</li>
+              <li data-i18n="pp1">Unlimited Nano Banana 3 / Pro / 2 generations for 12 months</li>
               <li data-i18n="pp2">All 46 Outfits, 35 Hairstyles, 20 Glasses &amp; 8 Studio Lights</li>
-              <li data-i18n="pp3">No hardware ID lock — instant CPS key activation</li>
-              <li data-i18n="pp4">Continuous free updates, new features &amp; Phum Digital support</li>
+              <li data-i18n="pp3">Save $6/year (24,000 ៛) vs normal $1.50/month rate</li>
+              <li data-i18n="pp4">Priority continuous updates, new features &amp; Phum Digital support</li>
             </ul>
             <a class="btn btn-primary" style="width:100%;" href="https://t.me/phum_digital" target="_blank" rel="noreferrer">
               <svg viewBox="0 0 256 256" width="18" height="18" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#FFF" fill-opacity="0.22"/><path fill="#FFF" d="M57.9 126.6c37.3-16.2 62.2-27 74.6-32.1 35.6-14.8 43-17.4 47.8-17.4 1.1 0 3.4.2 5 1.5 1.3 1 1.6 2.5 1.8 3.5.2 1 .4 3.3.2 5-1.9 20.2-10.3 69.4-14.5 92-1.8 9.6-5.3 12.8-8.7 13.1-7.4.7-13.1-4.9-20.3-9.6-11.3-7.4-17.6-12-28.6-19.2-12.6-8.3-4.4-12.9 2.8-20.4 1.9-2 34.6-31.7 35.3-34.5.1-.3.2-1.6-.6-2.3-.7-.7-1.8-.4-2.6-.3-1.1.3-19.1 12.2-54 35.7-5.1 3.5-9.7 5.2-13.9 5.1-4.6-.1-13.4-2.6-19.9-4.7-8-2.6-14.4-4-13.8-8.4.3-2.3 3.5-4.7 9.5-7.1Z"/></svg>
-              <span data-i18n="btnBuyTelegram">Subscribe ($7.5) on Telegram — Phum Digital</span>
+              <span id="btnBuy12mText" data-i18n="btnBuyTelegram">Subscribe 12 Months ($12 / 48,000 ៛)</span>
             </a>
             <div style="text-align:center;margin-top:10px;font-size:12.5px;">
               <a href="./docs.html#apply-license" style="color:var(--cyan);font-weight:700;" data-i18n="linkSubGuide">How to Subscribe &amp; Activate in Docs →</a>
@@ -1793,7 +1844,7 @@
         heroSubtitle: 'Turn any casual selfie into a 300 DPI official ID or passport portrait using <strong>Nano Banana 3</strong> directly inside Google Flow — now with interactive <strong>Node View</strong>, <strong>9:16 Portrait Mode</strong>, <strong>46 Khmer &amp; formal outfits</strong>, <strong>35 single-model Asian hairstyles</strong>, and <strong>8 real studio lights</strong>.',
         autoUpdateBadge: 'Always Up-to-Date — Continuous Free Feature Updates &amp; Auto GitHub Patch Sync',
         ctaDownload: 'Download Full Extension v1.3.0 (.zip)', ctaDocsVideo: 'Docs &amp; Video Guide',
-        trialNote: '<span class="badge-lite">Lite</span> 2 complete outputs/day • <span class="badge-pro">★ Pro</span> Unlimited Launch Offer: $7.5 (was $10)',
+        trialNote: '<span class="badge-lite">Free Trial</span> 2/day • <span class="badge-pro">★ Pro</span> 6 Months: $8 (32,000 ៛) • 12 Months: $12 (48,000 ៛)',
         tabMotion: '▶ Live Motion Demo', tabNode: 'Node View', tabSettings: 'Liquid Settings', tab3d: '3D 360°', tabPrint: '300 DPI Print',
         sim1Title: 'Import Portrait', sim1Sub: 'Drop or paste any raw selfie',
         sim2Title: 'Choose Clothes', sim2Sub: 'Navy Suit / Khmer Silk / Uniforms',
@@ -1836,17 +1887,23 @@
         v2Title: 'Upgrade Lite → Pro License Activation', v2Desc: 'Enter your CPS License Key in Liquid Glass Settings to unlock Gold ★ Pro unlimited generations.',
         v3Title: 'Continuous Auto-Updates &amp; Safe Upgrades', v3Desc: 'Keep your extension automatically updated with new models, features, and patches while preserving your Pro key.',
         btnOpenDocs: 'Open Full Docs + Playable Videos →',
-        priceHeading: 'Plans &amp; Pricing', priceSub: 'Hover over each 3D Liquid Glass card — start free with Snap Studio Lite (2/day) or upgrade to Pro for unlimited Nano Banana 3 generations and continuous free updates.',
-        planFreeTag: 'Lite', freeQuotaTag: '2 Tasks / Day', planFreeTitle: 'Snap Studio Lite', freePrice: '$0', freeUnit: '/ 2 complete tasks every day',
-        planFreeDesc: 'Test the complete workflow from selfie input to 300 DPI print output using Nano Banana 3 without paying first.',
-        pf1: '2 free completed Nano Banana 3 generations every day', pf2: 'Failed or cancelled runs never consume daily quota',
+        priceHeading: 'Plans &amp; Pricing', priceSub: 'Normal rate is $1.50/month (6,000 ៛/mo) — save more with our 6-Month ($8) or 12-Month ($12) plans, or start free with Snap Studio Lite.',
+        planFreeTag: 'Free Trial · Lite', freeQuotaTag: '2 Tasks / Day', planFreeTitle: 'Free Trial (Lite)', freeUnit: '2 complete AI portraits every day',
+        planFreeDesc: 'Try the full workflow from selfie input to 300 DPI print output with Nano Banana 3 before subscribing.',
+        pf1: '2 free completed Nano Banana 3 outputs every day', pf2: 'Failed or cancelled runs never consume daily quota',
         pf3: 'Node View, 9:16 Portrait Mode &amp; 300 DPI print export', pf4: 'Free continuous updates &amp; GitHub patch sync',
-        btnTryFree: 'Download Snap Studio v1.3.0 (.zip)',
-        discountTag: '25% OFF LAUNCH', planProTitle: 'Snap Studio Pro License', proPriceOld: '$10', proPriceNew: '$7.5', priceUnit: '/ Full License (Was $10)',
-        planProDesc: 'Unlimited daily ID &amp; passport portrait generations for photo shops and creators — upgrades your badge to Gold ★ Pro immediately.',
-        pp1: 'Unlimited Nano Banana 3 / Pro / 2 AI generations daily', pp2: 'All 46 Outfits, 35 Hairstyles, 20 Glasses &amp; 8 Studio Lights',
-        pp3: 'No hardware ID lock — instant CPS key activation', pp4: 'Continuous free updates, new features &amp; Phum Digital support',
-        btnBuyTelegram: 'Subscribe ($7.5) on Telegram — Phum Digital', linkSubGuide: 'How to Subscribe &amp; Activate in Docs →',
+        btnTryFree: 'Download Free Trial v1.3.0 (.zip)',
+        plan6mSaveTag: 'SAVE 11% · 6 MONTHS', plan6mTitle: '6 Months Pro',
+        plan6mRate: 'Only $1.33/mo · Normal $1.50/mo ($9 for 6 mo)',
+        plan6mDesc: 'Unlimited daily ID &amp; passport portrait generations for 6 full months — unlocks Gold ★ Pro badge.',
+        p61: 'Unlimited Nano Banana 3 / Pro / 2 generations for 6 months', p62: 'All 46 Outfits, 35 Hairstyles, 20 Glasses &amp; 8 Studio Lights',
+        p63: 'No hardware ID lock — instant CPS key activation', p64: 'All free updates, patches &amp; Telegram support included',
+        btnBuy6m: 'Subscribe 6 Months ($8 / 32,000 ៛)',
+        discountTag: 'BEST VALUE · 33% OFF', planProTitle: '12 Months Pro (1 Year)', priceUnit: 'Only $1.00/mo · Normal $1.50/mo ($18/year)',
+        planProDesc: 'Best value for photo shops &amp; studios — full 12 months unlimited generations with Gold ★ Pro badge.',
+        pp1: 'Unlimited Nano Banana 3 / Pro / 2 generations for 12 months', pp2: 'All 46 Outfits, 35 Hairstyles, 20 Glasses &amp; 8 Studio Lights',
+        pp3: 'Save $6/year (24,000 ៛) vs normal $1.50/month rate', pp4: 'Priority continuous updates, new features &amp; Phum Digital support',
+        btnBuyTelegram: 'Subscribe 12 Months ($12 / 48,000 ៛)', linkSubGuide: 'How to Subscribe &amp; Activate in Docs →',
         aboutTitle: 'About Snap Studio v1.3.0', aboutOwner: 'Built &amp; Owned Exclusively by <strong>Chuob Piseth (Phum Digital)</strong>', btnContactTelegram: 'Contact Phum Digital',
         aboutBody: '<strong>Snap Studio</strong> is a proprietary AI ID Photo Workstation Chrome Extension crafted by <strong>Chuob Piseth (Phum Digital)</strong>. Powered directly by <strong>Google Flow &amp; Gemini Nano Banana 3</strong> with continuous free updates, Liquid Glass Kantumruy Pro UI, Node View, 9:16 Portrait Mode, and 300 DPI print layout precision. Unauthorized copying, reverse engineering, or redistribution is strictly prohibited.',
         footerCopy: 'Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.'
@@ -1858,7 +1915,7 @@
         heroSubtitle: 'កែប្រែរូប Selfie ធម្មតាឱ្យក្លាយជារូបថតអត្តសញ្ញាណ 300 DPI ដោយប្រើ <strong>Nano Banana 3</strong> ផ្ទាល់ក្នុង Google Flow — រួមមាន <strong>Node View</strong>, <strong>ទម្រង់បញ្ឈរ 9:16</strong>, <strong>សម្លៀកបំពាក់ 46 ម៉ូត</strong>, <strong>ម៉ូតសក់អាស៊ី 35 ម៉ូត</strong> និង <strong>ពន្លឺស្ទូឌីយោ 8 ម៉ូត</strong>។',
         autoUpdateBadge: 'ធ្វើបច្ចុប្បន្នភាពជាប្រចាំ — ទទួលបានមុខងារថ្មីៗ និង Patch ដោយស្វ័យប្រវត្តិពី GitHub',
         ctaDownload: 'ទាញយក Extension v1.3.0 (.zip)', ctaDocsVideo: 'ឯកសារ + វីដេអូពន្យល់',
-        trialNote: '<span class="badge-lite">Lite</span> ២ រូប/ថ្ងៃ • <span class="badge-pro">★ Pro</span> គ្មានដែនកំណត់៖ 30,000 ៛ (តម្លៃដើម 40,000 ៛)',
+        trialNote: '<span class="badge-lite">សាកល្បងឥតគិតថ្លៃ</span> ២/ថ្ងៃ • <span class="badge-pro">★ Pro</span> ៦ ខែ៖ $8 (32,000 ៛) • ១២ ខែ៖ $12 (48,000 ៛)',
         tabMotion: '▶ ចលនាផ្ទាល់ Demo', tabNode: 'Node View', tabSettings: 'ការកំណត់ Liquid', tab3d: '3D 360°', tabPrint: 'បោះពុម្ព 300 DPI',
         sim1Title: 'បញ្ចូលរូបភាពដើម', sim1Sub: 'អូស ឬជ្រើសរូប Selfie ធម្មតា',
         sim2Title: 'ជ្រើសសម្លៀកបំពាក់', sim2Sub: 'អាវធំ / សូត្រខ្មែរ / ឯកសណ្ឋាន',
@@ -1901,22 +1958,61 @@
         v2Title: 'ដំឡើងពី Lite ទៅអាជ្ញាប័ណ្ណ Pro', v2Desc: 'បញ្ចូលកូដ CPS ក្នុងការកំណត់ Liquid Glass ដើម្បីដោះសោ ★ Pro គ្មានដែនកំណត់។',
         v3Title: 'ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិជាប្រចាំ', v3Desc: 'ទទួលបានម៉ូដែល និងមុខងារថ្មីៗស្វ័យប្រវត្តិ ដោយរក្សាអាជ្ញាប័ណ្ណ Pro 100%។',
         btnOpenDocs: 'បើកទំព័រ ឯកសារ + វីដេអូពន្យល់ →',
-        priceHeading: 'កញ្ចប់តម្លៃ Snap Studio Lite &amp; Pro', priceSub: 'ដាក់ Mouse លើកាត 3D — ចាប់ផ្តើមប្រើ Lite ឥតគិតថ្លៃ ២ រូប/ថ្ងៃ ឬទិញ Pro គ្មានដែនកំណត់ រួមទាំង Update ថ្មីៗរហូត។',
-        planFreeTag: 'Lite', freeQuotaTag: '២ ដង / ថ្ងៃ', planFreeTitle: 'Snap Studio Lite', freePrice: '0 ៛', freeUnit: '/ ២ រូបជោគជ័យរៀងរាល់ថ្ងៃ',
-        planFreeDesc: 'សាកល្បងពីរូប Selfie ដល់បោះពុម្ព 300 DPI ដោយប្រើ Nano Banana 3 ឥតគិតថ្លៃ។',
+        priceHeading: 'កញ្ចប់តម្លៃ Free Trial, ៦ ខែ និង ១២ ខែ', priceSub: 'តម្លៃធម្មតា $1.50/ខែ (6,000 ៛/ខែ) — សន្សំកាន់តែច្រើនជាមួយកញ្ចប់ ៦ ខែ ($8 / 32,000 ៛) ឬ ១២ ខែ ($12 / 48,000 ៛) ឬសាកល្បងឥតគិតថ្លៃ។',
+        planFreeTag: 'សាកល្បង · Lite', freeQuotaTag: '២ ដង / ថ្ងៃ', planFreeTitle: 'សាកល្បងឥតគិតថ្លៃ (Lite)', freeUnit: '២ រូបជោគជ័យរៀងរាល់ថ្ងៃ',
+        planFreeDesc: 'សាកល្បងពីរូប Selfie ដល់បោះពុម្ព 300 DPI ដោយប្រើ Nano Banana 3 មុនពេលជាវកញ្ចប់ Pro។',
         pf1: 'បង្កើតរូប Nano Banana 3 ជោគជ័យ ២ ដង/ថ្ងៃ', pf2: 'បើបរាជ័យ ឬបោះបង់ មិនកាត់ចំនួនប្រចាំថ្ងៃទេ',
         pf3: 'ប្រើបាន Node View, 9:16 Portrait &amp; បោះពុម្ព 300 DPI', pf4: 'ទទួលបាន Update និង Patch ដោយឥតគិតថ្លៃ',
-        btnTryFree: 'ទាញយក Snap Studio v1.3.0 (.zip)',
-        discountTag: 'បញ្ចុះតម្លៃ 25%', planProTitle: 'អាជ្ញាប័ណ្ណ Snap Studio Pro', proPriceOld: '40,000 ៛', proPriceNew: '30,000 ៛', priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (ដើម 40,000 ៛)',
-        planProDesc: 'បង្កើតរូប AI គ្មានដែនកំណត់សម្រាប់ហាងថតរូប និងអ្នកជំនាញ — ប្តូរស្លាកទៅ ★ Pro ពណ៌មាសភ្លាមៗ។',
-        pp1: 'បង្កើតរូប Nano Banana 3 / Pro / 2 គ្មានដែនកំណត់', pp2: 'ប្រើគ្រប់សម្លៀកបំពាក់ 46 ម៉ូត សក់ 35 វ៉ែនតា 20 និងពន្លឺ 8',
-        pp3: 'មិនជាប់ Hardware ID — បើកប្រើកូដ CPS ភ្លាមៗ', pp4: 'Update មុខងារថ្មីៗជាប្រចាំ + ជំនួយផ្ទាល់ពី Phum Digital',
-        btnBuyTelegram: 'ទិញអាជ្ញាប័ណ្ណ (30,000 ៛) តាម Telegram — Phum Digital', linkSubGuide: 'មើលរបៀបទិញ និងដាក់កូដក្នុង ឯកសារ →',
+        btnTryFree: 'ទាញយកសាកល្បង v1.3.0 (.zip)',
+        plan6mSaveTag: 'សន្សំ 11% · ៦ ខែ', plan6mTitle: 'កញ្ចប់ Pro ៦ ខែ',
+        plan6mRate: 'ត្រឹមតែ $1.33/ខែ · តម្លៃធម្មតា $1.50/ខែ ($9 / 36,000 ៛)',
+        plan6mDesc: 'បង្កើតរូបថតអត្តសញ្ញាណ AI គ្មានដែនកំណត់រយៈពេល ៦ ខែពេញ — ដោះសោស្លាក ★ Pro ពណ៌មាស។',
+        p61: 'បង្កើតរូប Nano Banana 3 / Pro / 2 គ្មានដែនកំណត់ ៦ ខែ', p62: 'ប្រើគ្រប់សម្លៀកបំពាក់ 46 ម៉ូត សក់ 35 វ៉ែនតា 20 និងពន្លឺ 8',
+        p63: 'មិនជាប់ Hardware ID — បើកប្រើកូដ CPS ភ្លាមៗ', p64: 'ទទួលបាន Update ថ្មីៗ និងជំនួយ Telegram ឥតគិតថ្លៃ',
+        btnBuy6m: 'ជាវកញ្ចប់ ៦ ខែ ($8 / 32,000 ៛)',
+        discountTag: 'ល្អបំផុត · បញ្ចុះ 33%', planProTitle: 'កញ្ចប់ Pro ១២ ខែ (១ ឆ្នាំ)', priceUnit: 'ត្រឹមតែ $1.00/ខែ · តម្លៃធម្មតា $1.50/ខែ ($18 / 72,000 ៛)',
+        planProDesc: 'សន្សំខ្ពស់បំផុតសម្រាប់ហាងថតរូប និងអ្នកជំនាញ — ប្រើគ្មានដែនកំណត់ ១២ ខែពេញជាមួយ ★ Pro ពណ៌មាស។',
+        pp1: 'បង្កើតរូប Nano Banana 3 / Pro / 2 គ្មានដែនកំណត់ ១២ ខែ', pp2: 'ប្រើគ្រប់សម្លៀកបំពាក់ 46 ម៉ូត សក់ 35 វ៉ែនតា 20 និងពន្លឺ 8',
+        pp3: 'សន្សំ $6/ឆ្នាំ (24,000 ៛) ធៀបនឹងតម្លៃធម្មតា $1.50/ខែ', pp4: 'Update មុខងារថ្មីៗជាប្រចាំ + ជំនួយអាទិភាពពី Phum Digital',
+        btnBuyTelegram: 'ជាវកញ្ចប់ ១២ ខែ ($12 / 48,000 ៛)', linkSubGuide: 'មើលរបៀបទិញ និងដាក់កូដក្នុង ឯកសារ →',
         aboutTitle: 'អំពីកម្មវិធី Snap Studio v1.3.0', aboutOwner: 'បង្កើត និងគ្រប់គ្រងផ្តាច់មុខដោយ <strong>Chuob Piseth (Phum Digital)</strong>', btnContactTelegram: 'ទាក់ទង Phum Digital',
         aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណ AI បង្កើតដោយ <strong>Chuob Piseth (Phum Digital)</strong>។ ភ្ជាប់ផ្ទាល់ជាមួយ <strong>Google Flow &amp; Gemini Nano Banana 3</strong> មានការ Update មុខងារថ្មីៗជាប្រចាំ ផ្ទាំង Liquid Glass អក្សរ Kantumruy Pro ទម្រង់ Node View និង 9:16 Portrait។ ហាមឃាត់ការចម្លង ឬ Reverse Engineer ដោយគ្មានការអនុញ្ញាត។',
         footerCopy: 'រក្សាសិទ្ធិ © 2026 Chuob Piseth (Phum Digital)។'
       }
     };
+
+    // Currency Toggle (USD $ <-> Khmer Riel ៛) — always displays both currencies clearly
+    const btnCurrUsd = document.getElementById('btnCurrUsd');
+    const btnCurrKhr = document.getElementById('btnCurrKhr');
+    let activeCurrency = 'usd';
+
+    function applyCurrency(curr) {
+      activeCurrency = curr === 'khr' ? 'khr' : 'usd';
+      btnCurrUsd.classList.toggle('active', activeCurrency === 'usd');
+      btnCurrKhr.classList.toggle('active', activeCurrency === 'khr');
+      if (activeCurrency === 'khr') {
+        document.getElementById('priceFreeMain').textContent = '0 ៛';
+        document.getElementById('priceFreeAlt').textContent = '($0)';
+        document.getElementById('price6mOld').textContent = '36,000 ៛';
+        document.getElementById('price6mMain').textContent = '32,000 ៛';
+        document.getElementById('price6mAlt').textContent = '($8)';
+        document.getElementById('price12mOld').textContent = '72,000 ៛';
+        document.getElementById('price12mMain').textContent = '48,000 ៛';
+        document.getElementById('price12mAlt').textContent = '($12)';
+      } else {
+        document.getElementById('priceFreeMain').textContent = '$0';
+        document.getElementById('priceFreeAlt').textContent = '(0 ៛)';
+        document.getElementById('price6mOld').textContent = '$9';
+        document.getElementById('price6mMain').textContent = '$8';
+        document.getElementById('price6mAlt').textContent = '(32,000 ៛)';
+        document.getElementById('price12mOld').textContent = '$18';
+        document.getElementById('price12mMain').textContent = '$12';
+        document.getElementById('price12mAlt').textContent = '(48,000 ៛)';
+      }
+      try { localStorage.setItem('snap_landing_currency', activeCurrency); } catch {}
+    }
+    btnCurrUsd.addEventListener('click', () => applyCurrency('usd'));
+    btnCurrKhr.addEventListener('click', () => applyCurrency('khr'));
 
     const btnEn = document.getElementById('btnLangEn');
     const btnKm = document.getElementById('btnLangKm');
@@ -1928,11 +2024,17 @@
       });
       btnEn.classList.toggle('active', lang === 'en');
       btnKm.classList.toggle('active', lang === 'km');
+      applyCurrency(lang === 'km' ? 'khr' : 'usd');
       try { localStorage.setItem('snap_landing_lang', lang); } catch {}
     }
     btnEn.addEventListener('click', () => applyLang('en'));
     btnKm.addEventListener('click', () => applyLang('km'));
-    try { if (localStorage.getItem('snap_landing_lang') === 'km') applyLang('km'); } catch {}
+    try {
+      const savedLang = localStorage.getItem('snap_landing_lang');
+      const savedCurr = localStorage.getItem('snap_landing_currency');
+      if (savedLang === 'km') applyLang('km');
+      if (savedCurr === 'khr' || savedCurr === 'usd') applyCurrency(savedCurr);
+    } catch {}
 
     // Live version sync
     fetch('./version.json').then(r => r.ok ? r.json() : null).then(v => {
