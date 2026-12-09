@@ -4,19 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snap Studio — AI ID Photo Workstation | Phum Digital</title>
+  <title>Snap Studio v1.3.0 — AI ID Photo Workstation | Phum Digital</title>
   <link rel="canonical" href="https://snap-studio.phumdigital.org/" />
   <link rel="icon" type="image/svg+xml" href="./assets/snap-studio-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@300;400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <style>
-    /*
-     * From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
-     * MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad)
-     */
+    /* Uiverse.io by Galahhad - Light/Dark Animated Toggle */
     .pf-theme-switch {
       --pf-toggle-size: 8.5px;
       --pf-container-width: 5.625em;
@@ -183,63 +180,62 @@
     }
 
     :root {
-      --bg: #03040A;
-      --nav-bg: rgba(6, 8, 18, 0.82);
-      --surface: rgba(14, 17, 34, 0.80);
-      --surface-soft: rgba(255, 255, 255, 0.045);
-      --border: rgba(255, 255, 255, 0.11);
+      --bg: #050712;
+      --nav-bg: rgba(8, 11, 24, 0.78);
+      --surface: linear-gradient(145deg, rgba(22, 27, 50, 0.72), rgba(11, 15, 32, 0.64));
+      --surface-solid: #0D1124;
+      --surface-soft: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.14);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.18);
       --text: #F8FAFC;
       --muted: #94A3B8;
       --cyan: #22D3EE;
       --indigo: #818CF8;
       --emerald: #34D399;
-      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
-      --pill-bg: rgba(34, 211, 238, 0.12);
+      --card-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+      --pill-bg: rgba(34, 211, 238, 0.14);
       --pill-text: #22D3EE;
-      --pill-border: rgba(34, 211, 238, 0.34);
-      --pro-grad: linear-gradient(145deg, rgba(67, 56, 202, 0.45), rgba(14, 17, 36, 0.94), rgba(6, 182, 212, 0.25));
-      --hero-glow-1: rgba(99, 102, 241, 0.28);
-      --hero-glow-2: rgba(6, 182, 212, 0.24);
-      --hero-glow-3: rgba(168, 85, 247, 0.18);
+      --pill-border: rgba(34, 211, 238, 0.38);
+      --pro-grad: linear-gradient(145deg, rgba(67, 56, 202, 0.45), rgba(14, 18, 38, 0.92), rgba(6, 182, 212, 0.28));
+      --hero-glow-1: rgba(99, 102, 241, 0.30);
+      --hero-glow-2: rgba(6, 182, 212, 0.26);
+      --hero-glow-3: rgba(168, 85, 247, 0.20);
     }
 
     html[data-theme="light"] {
-      --bg: #F1F5F9;
-      --nav-bg: rgba(255, 255, 255, 0.90);
-      --surface: rgba(255, 255, 255, 0.94);
+      --bg: #EEF4FB;
+      --nav-bg: rgba(255, 255, 255, 0.80);
+      --surface: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(245, 250, 255, 0.72));
+      --surface-solid: #FFFFFF;
       --surface-soft: rgba(15, 23, 42, 0.045);
-      --border: rgba(15, 23, 42, 0.11);
+      --border: rgba(255, 255, 255, 0.92);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), 0 0 0 1px rgba(148, 163, 184, 0.24);
       --text: #0F172A;
       --muted: #475569;
       --cyan: #0284C7;
       --indigo: #4F46E5;
       --emerald: #059669;
-      --card-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-      --pill-bg: rgba(2, 132, 199, 0.1);
+      --card-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+      --pill-bg: rgba(2, 132, 199, 0.10);
       --pill-text: #0369A1;
       --pill-border: rgba(2, 132, 199, 0.28);
-      --pro-grad: linear-gradient(145deg, #EEF2FF, #FFFFFF 55%, #ECFEFF);
-      --hero-glow-1: rgba(99, 102, 241, 0.13);
-      --hero-glow-2: rgba(6, 182, 212, 0.13);
-      --hero-glow-3: rgba(139, 92, 246, 0.09);
+      --pro-grad: linear-gradient(145deg, rgba(238, 242, 255, 0.92), rgba(255, 255, 255, 0.88) 52%, rgba(236, 254, 255, 0.92));
+      --hero-glow-1: rgba(56, 189, 248, 0.22);
+      --hero-glow-2: rgba(99, 102, 241, 0.18);
+      --hero-glow-3: rgba(52, 211, 153, 0.16);
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Kanit', 'Kantumruy Pro', system-ui, sans-serif;
+      font-family: 'Kantumruy Pro', 'Kanit', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.45s ease, color 0.45s ease;
     }
 
     .ambient-bg {
@@ -252,156 +248,86 @@
         radial-gradient(circle at 12% 14%, var(--hero-glow-1) 0%, transparent 45%),
         radial-gradient(circle at 86% 18%, var(--hero-glow-2) 0%, transparent 42%),
         radial-gradient(circle at 52% 88%, var(--hero-glow-3) 0%, transparent 48%);
+      transition: background 0.45s ease;
     }
 
     .orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(80px);
-      opacity: 0.55;
-      animation: floatOrb 12s ease-in-out infinite alternate;
+      filter: blur(85px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
     }
 
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      top: -60px;
-      left: -60px;
-      background: radial-gradient(circle, #4F46E5, transparent 70%);
-    }
-
-    .orb-2 {
-      width: 380px;
-      height: 380px;
-      top: 140px;
-      right: -80px;
-      background: radial-gradient(circle, #06B6D4, transparent 70%);
-      animation-delay: -5s;
-    }
+    .orb-1 { width: 420px; height: 420px; background: #4F46E5; top: -120px; left: -120px; }
+    .orb-2 { width: 380px; height: 380px; background: #06B6D4; bottom: -100px; right: -80px; animation-delay: -6s; }
 
     @keyframes floatOrb {
-      from {
-        transform: translate(0, 0) scale(1);
-      }
-
-      to {
-        transform: translate(28px, 24px) scale(1.1);
-      }
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(45px, 35px) scale(1.12); }
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 22px; }
 
-    .nav .container {
-      max-width: 1280px;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
+    /* Liquid Glass Navbar */
     .nav {
       position: sticky;
       top: 0;
-      z-index: 40;
-      backdrop-filter: blur(20px);
+      z-index: 60;
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
       background: var(--nav-bg);
       border-bottom: 1px solid var(--border);
+      transition: background 0.4s ease;
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 66px;
-      gap: 10px;
-      flex-wrap: nowrap;
+      min-height: 68px;
+      gap: 12px;
+      flex-wrap: wrap;
       padding: 8px 0;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-weight: 700;
-      font-size: 17px;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.3);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav-links::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-links a {
-      padding: 5px 8px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .nav-links a:hover {
+      gap: 10px;
+      text-decoration: none;
       color: var(--text);
-      background: var(--surface-soft);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
     }
+
+    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3); }
 
     .pill-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      white-space: nowrap;
       background: var(--pill-bg);
       color: var(--pill-text);
       border: 1px solid var(--pill-border);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: nowrap;
-      flex-shrink: 0;
+    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 600; transition: color 0.18s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-docs-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(6, 182, 212, 0.14));
+      border: 1px solid rgba(99, 102, 241, 0.34);
+      color: var(--indigo) !important;
+      font-weight: 700 !important;
     }
 
-    @media (max-width: 1120px) {
-      .nav-inner {
-        flex-wrap: wrap;
-      }
-
-      .nav-links {
-        order: 3;
-        width: 100%;
-        padding-top: 4px;
-      }
-    }
+    .nav-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 
     .lang-group {
       display: inline-flex;
@@ -415,23 +341,23 @@
     .lang-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
+      gap: 5px;
+      padding: 4px 9px;
       border-radius: 9px;
-      border: none;
+      border: 0;
       background: transparent;
       color: var(--muted);
       font-family: inherit;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .lang-btn.active {
       background: linear-gradient(135deg, #4F46E5, #06B6D4);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
     }
 
     .btn {
@@ -439,562 +365,605 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 22px;
-      border-radius: 14px;
+      padding: 12px 22px;
+      border-radius: 15px;
       font-weight: 700;
       font-size: 14px;
-      border: 1px solid transparent;
+      text-decoration: none;
       cursor: pointer;
+      border: 1px solid transparent;
       font-family: inherit;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, #4F46E5, #0EA5E9); color: #FFF; box-shadow: 0 12px 30px rgba(79, 70, 229, 0.36); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: var(--glass-rim); backdrop-filter: blur(18px); }
+    .btn-telegram { background: rgba(34, 158, 217, 0.14); color: #0284C7; border-color: rgba(34, 158, 217, 0.35); }
+    html[data-theme="dark"] .btn-telegram { color: #38BDF8; }
+
+    .badge-lite {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, #FACC15, #EAB308); color: #422006; font-weight: 800; font-size: 11px;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 55%, #06B6D4 100%);
-      color: #FFFFFF;
-      box-shadow: 0 12px 30px rgba(6, 182, 212, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+    .badge-pro {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, #FDE047, #F59E0B, #B45309); color: #1C1917; font-weight: 800; font-size: 11px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
     }
 
-    .btn-primary:hover {
-      box-shadow: 0 16px 38px rgba(6, 182, 212, 0.5);
+    .gradient-text {
+      background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 55%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .btn-secondary {
-      background: var(--surface-soft);
-      border-color: var(--border);
-      color: var(--text);
+    html[data-theme="dark"] .gradient-text {
+      background: linear-gradient(135deg, #818CF8 0%, #22D3EE 55%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .btn-telegram {
-      background: rgba(34, 158, 217, 0.14);
-      border-color: rgba(34, 158, 217, 0.4);
-      color: #0284C7;
+    /* Liquid Glass Card Base */
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow), var(--glass-rim);
+      border-radius: 26px;
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    html[data-theme="dark"] .btn-telegram {
-      color: #7DD3FC;
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.48);
     }
 
-    /* Split 2-column Hero */
+    /* Hero Split */
     .hero-split {
-      padding: 52px 0 40px;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 34px;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 36px;
       align-items: center;
+      padding: 46px 0 36px;
     }
 
-    @media (min-width: 960px) {
-      .hero-split {
-        grid-template-columns: 0.92fr 1.08fr;
-      }
+    @media (max-width: 980px) {
+      .hero-split { grid-template-columns: 1fr; padding-top: 28px; }
     }
 
     .powered-row {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--glass-rim);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
     .hero-left h1 {
-      font-size: clamp(32px, 4.4vw, 52px);
-      line-height: 1.08;
-      margin: 16px 0 14px;
+      font-size: clamp(31px, 4.1vw, 48px);
+      line-height: 1.12;
       font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .gradient-text {
-      background: linear-gradient(95deg, #22D3EE 0%, #6366F1 52%, #06B6D4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin: 0 0 16px;
+      letter-spacing: -0.025em;
     }
 
     .hero-left p {
-      color: var(--muted);
       font-size: 15.5px;
-      margin: 0 0 24px;
-      max-width: 520px;
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 540px;
     }
 
-    .hero-cta {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+
+    .update-live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 12px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #10B981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     .trial-banner {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
       padding: 8px 14px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.14));
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--emerald);
-      font-size: 13px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--glass-rim);
+      font-size: 12.5px;
       font-weight: 600;
     }
 
-    /* Right Hero Screenshot Window */
-    .preview-frame {
-      border-radius: 22px;
-      padding: 10px;
-      background: linear-gradient(145deg, rgba(34, 211, 238, 0.35), rgba(99, 102, 241, 0.28), rgba(255, 255, 255, 0.08));
-      box-shadow: 0 24px 65px rgba(6, 182, 212, 0.22), var(--card-shadow);
-    }
-
-    .preview-inner {
-      border-radius: 15px;
+    /* Interactive Hero Extension Motion Showcase */
+    .hero-stage {
+      padding: 14px;
+      position: relative;
       overflow: hidden;
-      background: #070912;
-      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    html[data-theme="light"] .preview-inner {
-      background: #FFFFFF;
-      border-color: rgba(15, 23, 42, 0.12);
-    }
-
-    .preview-tabs {
+    .stage-mode-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 12px;
-      overflow-x: auto;
-      background: rgba(10, 12, 24, 0.96);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    html[data-theme="light"] .preview-tabs {
-      background: #F8FAFC;
-      border-bottom-color: rgba(15, 23, 42, 0.1);
+    .stage-tabs {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .shot-tab {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      color: #94A3B8;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    html[data-theme="light"] .shot-tab {
-      border-color: rgba(15, 23, 42, 0.12);
-      background: #FFFFFF;
-      color: #475569;
-    }
-
-    .badge-lite {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #FEF08A 0%, #FACC15 100%);
-      color: #713F12;
-      border: 1px solid #CA8A04;
-      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.28);
-      white-space: nowrap;
-    }
-
-    .badge-pro {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #FEF3C7 0%, #F59E0B 52%, #B45309 100%);
-      color: #451A03;
-      border: 1px solid #D97706;
-      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.36);
-      white-space: nowrap;
-    }
-
-    .nav-docs-pill {
-      color: var(--indigo) !important;
-      background: rgba(79, 70, 229, 0.1) !important;
-      border: 1px solid rgba(79, 70, 229, 0.25);
-      font-weight: 700 !important;
-    }
-
-    .nav-docs-pill:hover {
-      background: rgba(79, 70, 229, 0.18) !important;
-    }
-
-    .video-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .video-mini-card {
-      background: var(--surface);
+      padding: 6px 11px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--card-shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .video-mini-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--cyan);
-    }
-
-    .video-mini-thumb {
-      position: relative;
-      aspect-ratio: 16/9;
-      background: #0F172A;
-      overflow: hidden;
-    }
-
-    .video-mini-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .video-mini-play {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(15, 23, 42, 0.28);
-    }
-
-    .video-mini-play span {
-      width: 52px;
-      height: 52px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #4F46E5, #06B6D4);
-      color: #FFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.45);
-    }
-
-    .video-mini-body {
-      padding: 16px 18px 18px;
-    }
-
-    .video-mini-body h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .video-mini-body p {
-      margin: 0;
-      font-size: 13px;
+      background: var(--surface-soft);
       color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
     .shot-tab.active {
       background: linear-gradient(135deg, #4F46E5, #06B6D4);
       color: #FFF;
       border-color: transparent;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
     }
 
-    .preview-img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .section {
-      padding: 52px 0;
-    }
-
-    .section-title {
-      font-size: 28px;
-      font-weight: 800;
-      margin: 0 0 8px;
-      text-align: center;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      text-align: center;
-      margin: 0 auto 32px;
-      max-width: 650px;
-      font-size: 14.5px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 16px;
-    }
-
-    .grid-4x2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .grid-4x2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .grid-4x2 {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--surface);
+    /* Simulated Chrome Extension Interactive Motion Box */
+    .ext-sim {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(18px);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: var(--surface-solid);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(34, 211, 238, 0.42);
-    }
-
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 16.5px;
+    .ext-chrome-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12px;
       font-weight: 700;
     }
 
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
+    .ext-dots { display: flex; gap: 6px; align-items: center; }
+    .ext-dots i { width: 9px; height: 9px; border-radius: 99px; display: inline-block; }
 
-    .feat-icon {
-      margin-bottom: 12px;
-      display: inline-flex;
-    }
-
-    /* Before & After Demo Cards */
-    .demo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .demo-media {
+    .ext-body {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+      padding: 14px;
+      min-height: 335px;
       position: relative;
-      background: #070912;
-      aspect-ratio: 16 / 9;
+    }
+
+    @media (max-width: 620px) {
+      .ext-body { grid-template-columns: 1fr; }
+    }
+
+    .sim-canvas {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #E0F2FE, #EEF2FF);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+
+    html[data-theme="dark"] .sim-canvas {
+      background: linear-gradient(145deg, #0F172A, #1E1B4B);
+    }
+
+    .sim-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
       overflow: hidden;
     }
 
-    .demo-media img {
-      display: block;
+    .sim-photo-before,
+    .sim-photo-after {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
+      transition: opacity 0.6s ease, clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s ease;
     }
 
-    .demo-labels {
+    .sim-photo-before { object-position: left top; transform: scale(1.06); }
+    .sim-photo-after { object-position: right top; clip-path: inset(0 100% 0 0); opacity: 0; }
+    .sim-photo-wrap.revealed .sim-photo-after { clip-path: inset(0 0 0 0); opacity: 1; }
+
+    .sim-scan-layer {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      inset: 0;
+      background: rgba(6, 10, 26, 0.45);
+      backdrop-filter: blur(2px);
       display: flex;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-
-    .badge-before,
-    .badge-after {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-    }
-
-    .badge-before {
-      background: rgba(15, 23, 42, 0.78);
-      color: #E2E8F0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .badge-after {
-      background: linear-gradient(135deg, #4F46E5, #06B6D4);
-      color: #FFF;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
-
-    .demo-body {
-      padding: 18px 20px;
-    }
-
-    .demo-body h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .demo-body p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Pricing Cards */
-    .price-card-pro {
-      position: relative;
-      background: var(--pro-grad);
-      border: 1.5px solid rgba(34, 211, 238, 0.55);
-      box-shadow: 0 22px 60px rgba(6, 182, 212, 0.22), var(--card-shadow);
-    }
-
-    .discount-ribbon {
-      display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .sim-scan-layer.active { opacity: 1; }
+
+    .sim-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: linear-gradient(to bottom, transparent, rgba(34, 211, 238, 0.8), transparent);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.85);
+      animation: heroLaser 1.6s ease-in-out infinite;
+    }
+
+    @keyframes heroLaser {
+      0% { top: -15%; }
+      100% { top: 105%; }
+    }
+
+    .sim-ring {
+      width: 56px;
+      height: 56px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #F59E0B, #EF4444);
+      border: 3px solid rgba(34, 211, 238, 0.25);
+      border-top-color: #22D3EE;
+      border-right-color: #818CF8;
+      animation: spin360 1s linear infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes spin360 { to { transform: rotate(360deg); } }
+
+    .sim-status-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
       color: #FFF;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 4;
     }
 
-    .price-row {
+    .sim-sidebar {
       display: flex;
-      align-items: baseline;
-      gap: 12px;
-      margin: 14px 0 8px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sim-step-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sim-step-card.active {
+      border-color: #0EA5E9;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(6, 182, 212, 0.16));
+      transform: translateX(4px);
+      box-shadow: 0 8px 22px rgba(6, 182, 212, 0.16);
+    }
+
+    .sim-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .sim-step-card.active .sim-step-num {
+      background: linear-gradient(135deg, #4F46E5, #06B6D4);
+      color: #FFF;
+      border-color: transparent;
+    }
+
+    .sim-step-title { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+    .sim-step-sub { font-size: 11px; color: var(--muted); }
+
+    .sim-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .sim-progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #4F46E5, #06B6D4, #10B981);
+      transition: width 0.55s ease;
+    }
+
+    /* Animated Virtual Pointer inside Hero */
+    .sim-pointer {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      z-index: 10;
+      pointer-events: none;
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), top 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .sim-pointer::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid #22D3EE;
+      opacity: 0;
+      animation: pointerTap 2.2s ease-out infinite;
+    }
+
+    @keyframes pointerTap {
+      0%, 60% { transform: scale(0.4); opacity: 0; }
+      70% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* Auto Theme Scroll Showcase Band */
+    .theme-auto-band {
+      margin: 24px 0 12px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
-    .price-old {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--muted);
-      text-decoration: line-through;
-      opacity: 0.8;
-    }
+    /* Sections & Grids */
+    .section { padding: 54px 0; }
+    .section-title { font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin: 0 0 8px; text-align: center; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); text-align: center; margin: 0 auto 30px; max-width: 700px; font-size: 14.5px; }
 
-    .price-new {
-      font-size: 42px;
-      font-weight: 800;
-      line-height: 1;
-    }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .grid-4x2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .grid-4x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .grid-4x2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-    .price-unit {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--muted);
-    }
+    .card { padding: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 700; }
+    .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
 
-    .list {
-      list-style: none;
-      padding: 0;
-      margin: 18px 0 24px;
+    /* Three.js Interactive 3D Stage */
+    .three-grid {
       display: grid;
-      gap: 10px;
-      font-size: 14px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
     }
+    @media (max-width: 900px) { .three-grid { grid-template-columns: 1fr; } }
 
-    .list li::before {
-      content: "✓ ";
-      color: var(--emerald);
-      font-weight: 800;
+    #threeStudioMount {
+      width: 100%;
+      height: 360px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #E2E8F0 100%);
     }
+    #threeStudioMount:active { cursor: grabbing; }
 
-    .step-badge {
-      display: inline-flex;
+    .three-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
       align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #4F46E5, #06B6D4);
-      color: #FFF;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 12px;
+      justify-content: space-between;
     }
 
-    code.inline {
-      font-family: 'JetBrains Mono', monospace;
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid rgba(148, 163, 184, 0.5);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .swatch-dot:hover { transform: scale(1.15); }
+
+    /* Clothes Catalog Grid */
+    .clothes-wrap {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .clothes-wrap { grid-template-columns: 1fr; } }
+
+    .clothes-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .clothes-chip {
+      padding: 5px 10px;
+      border-radius: 10px;
       font-size: 12px;
-      padding: 2px 7px;
-      border-radius: 6px;
+      font-weight: 600;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      color: var(--cyan);
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-      margin-top: 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
+    /* Before & After Demo Cards */
+    .demo-card { overflow: hidden; display: flex; flex-direction: column; }
+    .demo-media { position: relative; background: #070912; aspect-ratio: 16 / 9; overflow: hidden; }
+    .demo-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .demo-labels { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; pointer-events: none; }
+    .badge-before, .badge-after { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; backdrop-filter: blur(8px); }
+    .badge-before { background: rgba(15, 23, 42, 0.78); color: #E2E8F0; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .badge-after { background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFF; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .demo-body { padding: 16px 18px; }
+    .demo-body h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; }
+    .demo-body p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Videos Strip */
+    .video-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .video-mini-card { overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+    .video-mini-thumb { position: relative; aspect-ratio: 16 / 9; background: #070B18; overflow: hidden; }
+    .video-mini-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .video-mini-card:hover .video-mini-thumb img { transform: scale(1.04); }
+    .video-mini-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(6, 10, 26, 0.28); }
+    .video-mini-play span { width: 52px; height: 52px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: #4F46E5; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); }
+    .video-mini-body { padding: 16px 18px; }
+
+    /* 3D Cursor-Interactive Pricing Cards */
+    .pricing-stage { perspective: 1200px; }
+
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.14s ease-out, box-shadow 0.25s ease;
+      overflow: hidden;
     }
+
+    .tilt-card .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 2;
+    }
+
+    .tilt-card:hover .tilt-glare { opacity: 1; }
+    .tilt-card .tilt-content { position: relative; z-index: 3; transform: translateZ(24px); }
+
+    .price-card-pro {
+      background: var(--pro-grad);
+      border: 1.5px solid rgba(34, 211, 238, 0.58);
+      box-shadow: 0 24px 64px rgba(6, 182, 212, 0.22), var(--card-shadow);
+    }
+
+    .discount-ribbon {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      background: linear-gradient(90deg, #F59E0B, #EF4444); color: #FFF; font-size: 11px; font-weight: 800;
+    }
+
+    .price-row { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 8px; flex-wrap: wrap; }
+    .price-old { font-size: 22px; font-weight: 600; color: var(--muted); text-decoration: line-through; opacity: 0.78; }
+    .price-new { font-size: 44px; font-weight: 800; line-height: 1; }
+    .price-unit { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+
+    .list { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 9px; font-size: 14px; }
+    .list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+
+    /* Protection Toast */
+    .guard-toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #F8FAFC;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .guard-toast.show { opacity: 1; transform: translateY(0); }
+
+    footer { border-top: 1px solid var(--border); padding: 34px 0; margin-top: 26px; text-align: center; color: var(--muted); font-size: 13px; }
   </style>
 </head>
 
@@ -1004,16 +973,19 @@
     <div class="orb orb-2"></div>
   </div>
 
+  <!-- Top Liquid Glass Navigation Bar -->
   <nav class="nav">
     <div class="container nav-inner">
       <a href="#home" class="brand">
         <img src="./assets/snap-studio-logo.svg" alt="Snap Studio Logo" />
         <span>Snap Studio</span>
-        <span class="pill-tag" id="versionPill">v1.2.0</span>
+        <span class="pill-tag" id="versionPill">v1.3.0</span>
       </a>
 
       <div class="nav-links">
         <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#studio3d" data-i18n="nav3d">3D &amp; UI</a>
+        <a href="#clothes" data-i18n="navClothes">Clothes</a>
         <a href="#features" data-i18n="navFeatures">Features</a>
         <a href="#demos" data-i18n="navDemos">Before &amp; After</a>
         <a href="#pricing" data-i18n="navPricing">Pricing</a>
@@ -1024,41 +996,21 @@
       <div class="nav-actions">
         <div class="lang-group" role="group" aria-label="Language Switcher">
           <button class="lang-btn active" id="btnLangEn" type="button">
-            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px">
-              <rect width="36" height="24" fill="#fff" />
-              <g fill="#B22234">
-                <rect y="0" width="36" height="2" />
-                <rect y="4" width="36" height="2" />
-                <rect y="8" width="36" height="2" />
-                <rect y="12" width="36" height="2" />
-                <rect y="16" width="36" height="2" />
-                <rect y="20" width="36" height="2" />
-              </g>
-              <rect width="16" height="13" fill="#3C3B6E" />
-            </svg>
+            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px"><rect width="36" height="24" fill="#fff"/><g fill="#B22234"><rect y="0" width="36" height="2"/><rect y="4" width="36" height="2"/><rect y="8" width="36" height="2"/><rect y="12" width="36" height="2"/><rect y="16" width="36" height="2"/><rect y="20" width="36" height="2"/></g><rect width="16" height="13" fill="#3C3B6E"/></svg>
             <span>EN</span>
           </button>
           <button class="lang-btn" id="btnLangKm" type="button">
-            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px">
-              <rect width="36" height="24" fill="#032EA1" />
-              <rect y="6" width="36" height="12" fill="#E00025" />
-              <path d="M11 16h14v1.5H11zm1.5-4.5h11V16h-11zm4.5-3.5 1-2 1 2v3.5h-2z" fill="#fff" />
-            </svg>
+            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px"><rect width="36" height="24" fill="#032EA1"/><rect y="6" width="36" height="12" fill="#E00025"/><path d="M11 16h14v1.5H11zm1.5-4.5h11V16h-11zm4.5-3.5 1-2 1 2v3.5h-2z" fill="#fff"/></svg>
             <span>ខ្មែរ</span>
           </button>
         </div>
 
-        <!-- From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82 -->
         <label class="pf-theme-switch" title="Toggle Dark / Light Mode">
           <input type="checkbox" class="pf-theme-switch__checkbox" id="themeToggle" />
           <div class="pf-theme-switch__container">
             <div class="pf-theme-switch__clouds"></div>
             <div class="pf-theme-switch__stars-container">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
-                <path fill-rule="evenodd" clip-rule="evenodd"
-                  d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z"
-                  fill="currentColor"></path>
-              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545Z" fill="currentColor"/></svg>
             </div>
             <div class="pf-theme-switch__circle-container">
               <div class="pf-theme-switch__sun-moon-container">
@@ -1072,60 +1024,63 @@
           </div>
         </label>
 
+        <!-- Official SVGL Telegram SVG -->
         <a class="btn btn-telegram" href="https://t.me/phum_digital" target="_blank" rel="noreferrer"
-          style="padding:8px 13px;font-size:13px;" title="Contact Phum Digital on Telegram">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-            <path
-              d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0Zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635Z" />
-          </svg>
+          style="padding:7px 12px;font-size:13px;" title="Contact Phum Digital on Telegram">
+          <svg viewBox="0 0 256 256" width="17" height="17" aria-hidden="true"><defs><linearGradient id="tgNav" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#tgNav)" d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0Z"/><path fill="#FFF" d="M57.9 126.6c37.3-16.2 62.2-27 74.6-32.1 35.6-14.8 43-17.4 47.8-17.4 1.1 0 3.4.2 5 1.5 1.3 1 1.6 2.5 1.8 3.5.2 1 .4 3.3.2 5-1.9 20.2-10.3 69.4-14.5 92-1.8 9.6-5.3 12.8-8.7 13.1-7.4.7-13.1-4.9-20.3-9.6-11.3-7.4-17.6-12-28.6-19.2-12.6-8.3-4.4-12.9 2.8-20.4 1.9-2 34.6-31.7 35.3-34.5.1-.3.2-1.6-.6-2.3-.7-.7-1.8-.4-2.6-.3-1.1.3-19.1 12.2-54 35.7-5.1 3.5-9.7 5.2-13.9 5.1-4.6-.1-13.4-2.6-19.9-4.7-8-2.6-14.4-4-13.8-8.4.3-2.3 3.5-4.7 9.5-7.1Z"/></svg>
           <span data-i18n="navTelegram">Telegram</span>
         </a>
 
-        <a class="btn btn-primary" id="navDownloadBtn" href="./downloads/snap-studio-v1.2.0.zip"
-          download="snap-studio-v1.2.0.zip" style="padding:8px 15px;font-size:13px;" data-i18n="navDownload">
-          Download
+        <!-- Official SVGL Chrome SVG on Download CTA -->
+        <a class="btn btn-primary" id="navDownloadBtn" href="./downloads/snap-studio-v1.3.0.zip"
+          download="snap-studio-v1.3.0.zip" style="padding:7px 14px;font-size:13px;">
+          <svg viewBox="0 0 190.5 190.5" width="16" height="16" aria-hidden="true"><path fill="#fff" d="M95.25 142.87a47.63 47.63 0 1 0 0-95.25 47.63 47.63 0 0 0 0 95.25z"/><path fill="#229342" d="m54 119.07-41.24-71.43a95.23 95.23 0 0 0 82.49 142.86l41.24-71.43a47.62 47.62 0 0 1-82.49 0z"/><path fill="#fbc116" d="m136.5 119.07-41.24 71.43a95.24 95.24 0 0 0 82.48-142.88H95.25a47.62 47.62 0 0 1 41.25 71.45z"/><path fill="#1a73e8" d="M95.25 132.96a37.7 37.7 0 1 0 0-75.41 37.7 37.7 0 0 0 0 75.41z"/><path fill="#e33b2e" d="M95.25 47.63h82.48A95.23 95.23 0 0 0 12.76 47.64L54 119.07a47.62 47.62 0 0 1 41.25-71.44z"/></svg>
+          <span data-i18n="navDownload">Download</span>
         </a>
       </div>
     </div>
   </nav>
 
   <main class="container">
-    <!-- Split Hero: Left (Name + Slogan + CTA) / Right (Real Extension UI Screenshots) -->
+    <!-- 1. HERO SECTION: Left Value Prop (Nano Banana 3 + Auto-Updates) / Right Interactive Animated Extension Demo -->
     <section class="hero-split" id="home">
       <div class="hero-left">
         <div class="powered-row">
-          <!-- Gemini Sparkle SVG -->
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <!-- Official Google Flow Prism SVG -->
+          <svg viewBox="0 0 192 192" width="22" height="22" style="border-radius:6px;flex-shrink:0;" aria-hidden="true">
             <defs>
-              <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#38BDF8" />
-                <stop offset="0.5" stop-color="#818CF8" />
-                <stop offset="1" stop-color="#22D3EE" />
+              <clipPath id="gfHeroClip"><rect width="192" height="192" rx="42"/></clipPath>
+              <filter id="gfHeroBlur" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="11.5"/></filter>
+              <linearGradient id="gfHeroSpec" x1="148" y1="42" x2="148" y2="152" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3B82F6"/><stop offset="30%" stop-color="#38BDF8"/><stop offset="56%" stop-color="#34D399"/><stop offset="80%" stop-color="#FACC15"/><stop offset="100%" stop-color="#EF5335"/>
               </linearGradient>
             </defs>
-            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="url(#geminiGrad)" />
+            <g clip-path="url(#gfHeroClip)">
+              <rect width="192" height="192" fill="#050507"/>
+              <g filter="url(#gfHeroBlur)"><path d="M46 47 L146 42 C156 42 162 49 162 59 L162 133 C162 143 156 150 146 150 L46 145 Z" fill="url(#gfHeroSpec)"/></g>
+              <path d="M31 58 C31 48.2 40.3 41.2 49.8 43.9 L136.5 68.5 C140.4 69.6 143 73.1 143 77.2 L143 114.8 C143 118.9 140.4 122.4 136.5 123.5 L49.8 148.1 C40.3 150.8 31 143.8 31 134 Z" fill="#FFFFFF"/>
+            </g>
           </svg>
-          <span data-i18n="heroBadge">Powered by Google Flow &amp; Gemini AI</span>
-          <!-- Flow Nodes SVG -->
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
-            <circle cx="6" cy="7" r="2.5" stroke="#22D3EE" stroke-width="2" />
-            <circle cx="18" cy="17" r="2.5" stroke="#818CF8" stroke-width="2" />
-            <path d="M8.5 7H12C14.2 7 15.5 8.3 15.5 10.5V17H15.5" stroke="#38BDF8" stroke-width="2"
-              stroke-linecap="round" />
-          </svg>
+          <!-- Official SVGL Gemini SVG -->
+          <svg viewBox="0 0 296 298" width="18" height="18" aria-hidden="true"><defs><linearGradient id="gemHero" x1="0" y1="0" x2="296" y2="298" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FA4340"/><stop offset="38%" stop-color="#F6C013"/><stop offset="68%" stop-color="#14BB69"/><stop offset="100%" stop-color="#3689FF"/></linearGradient></defs><path fill="url(#gemHero)" d="M141.2 4.9c2.3-6.2 11-6.1 13.2.1l6 17.4a184 184 0 0 0 111.3 113l19.3 7c6.1 2.2 6.2 10.9 0 13.2l-19.4 7.1a184 184 0 0 0-109.5 109.4l-7.6 20.6c-2.2 6.1-10.9 6.1-13.1 0l-7.9-21.3a184 184 0 0 0-109-108.7l-19.7-7.2c-6.1-2.2-6.1-10.9 0-13.1l20.1-7.5A184 184 0 0 0 133.3 26.3l7.9-21.4Z"/></svg>
+          <!-- Nano Banana 3 (3-Banana SVG) -->
+          <svg viewBox="0 0 46 32" width="28" height="19" aria-hidden="true"><defs><linearGradient id="nbHero" x1="4" y1="4" x2="18" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#FACC15"/><stop offset="100%" stop-color="#EAB308"/></linearGradient></defs><g transform="translate(0,1) rotate(-12 12 16) scale(0.9)"><path d="M16.1 5.6C18.8 11.4 17.8 20.6 11.2 26.2 8.5 28.5 5.2 29.2 3.6 28.4 2.7 27.9 2.9 26.6 4 25.9 9.6 22.8 12.6 16.4 13 8.5 13.1 6.7 14.7 5.1 16.1 5.6Z" fill="url(#nbHero)" stroke="#B45309" stroke-width="1.1"/></g><g transform="translate(12.5,0) scale(0.93)"><path d="M16.1 5.6C18.8 11.4 17.8 20.6 11.2 26.2 8.5 28.5 5.2 29.2 3.6 28.4 2.7 27.9 2.9 26.6 4 25.9 9.6 22.8 12.6 16.4 13 8.5 13.1 6.7 14.7 5.1 16.1 5.6Z" fill="url(#nbHero)" stroke="#B45309" stroke-width="1.1"/></g><g transform="translate(24.5,1) rotate(10 12 16) scale(0.9)"><path d="M16.1 5.6C18.8 11.4 17.8 20.6 11.2 26.2 8.5 28.5 5.2 29.2 3.6 28.4 2.7 27.9 2.9 26.6 4 25.9 9.6 22.8 12.6 16.4 13 8.5 13.1 6.7 14.7 5.1 16.1 5.6Z" fill="url(#nbHero)" stroke="#B45309" stroke-width="1.1"/></g></svg>
+          <span data-i18n="heroBadge">Direct Google Flow · Nano Banana 3 (Latest Gemini AI)</span>
         </div>
 
-        <h1 data-i18n="heroTitle">Snap Studio — <span class="gradient-text">Studio-Grade ID &amp; Passport Photos</span>
-          from Any Selfie</h1>
+        <h1 data-i18n="heroTitle">Snap Studio <span class="gradient-text">v1.3.0</span> — Liquid Glass AI ID Photo Studio</h1>
         <p data-i18n="heroSubtitle">
-          Turn casual or angled selfies into straight, official ID portraits with formal suits, school &amp; police
-          uniforms,
-          clean hairstyles, glasses, and 300 DPI print sheets — automated directly inside Google Chrome.
+          Turn any casual selfie into a 300 DPI official ID or passport portrait using <strong>Nano Banana 3</strong> directly inside Google Flow — now with interactive <strong>Node View</strong>, <strong>9:16 Portrait Mode</strong>, <strong>46 Khmer &amp; formal outfits</strong>, <strong>35 single-model Asian hairstyles</strong>, and <strong>8 real studio lights</strong>.
         </p>
+
+        <div class="update-live-chip">
+          <span class="live-dot"></span>
+          <span data-i18n="autoUpdateBadge">Always Up-to-Date — Continuous Free Feature Updates &amp; Auto GitHub Patch Sync</span>
+        </div>
 
         <div class="hero-cta">
           <button class="btn btn-primary" id="heroDownloadBtn" type="button" data-i18n="ctaDownload">
-            Download Extension v1.2.0 (.zip)
+            Download Full Extension v1.3.0 (.zip)
           </button>
           <a class="btn btn-secondary" href="./docs.html" data-i18n="ctaDocsVideo">
             Docs &amp; Video Guide
@@ -1137,472 +1092,476 @@
         </div>
       </div>
 
+      <!-- RIGHT: Interactive Animated Extension Popup Motion Demo + Screenshot Tabs -->
       <div class="hero-right">
-        <div class="preview-frame">
-          <div class="preview-inner">
-            <div class="preview-tabs">
-              <button class="shot-tab active" type="button" data-shot="./assets/screen-studio.png" data-i18n="tabStudio">Glasses &amp; Light Mode</button>
-              <button class="shot-tab" type="button" data-shot="./assets/screen-clothes.png" data-i18n="tabClothes">Clothes &amp; Suits</button>
-              <button class="shot-tab" type="button" data-shot="./assets/screen-3d.png" data-i18n="tab3d">3D 360° Camera</button>
-              <button class="shot-tab" type="button" data-shot="./assets/screen-crop.png" data-i18n="tabCrop">Biometric Crop HUD</button>
-              <button class="shot-tab" type="button" data-shot="./assets/screen-print.png" data-i18n="tabPrint">300 DPI Print Sheet</button>
+        <div class="glass-card hero-stage">
+          <div class="stage-mode-bar">
+            <div class="stage-tabs">
+              <button class="shot-tab active" type="button" data-mode="motion" data-i18n="tabMotion">▶ Live Motion Demo</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-node-view.png" data-i18n="tabNode">Node View</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-settings.png" data-i18n="tabSettings">Liquid Settings</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-3d.png" data-i18n="tab3d">3D 360°</button>
+              <button class="shot-tab" type="button" data-shot="./assets/screen-print.png" data-i18n="tabPrint">300 DPI Print</button>
             </div>
-            <img id="heroShotImg" src="./assets/screen-studio.png" alt="Snap Studio v1.2.0 Light Mode Extension UI Screenshot"
-              class="preview-img" />
+            <button class="shot-tab" type="button" id="simGenderBtn" style="font-size:11px;">👨 / 👩</button>
+          </div>
+
+          <!-- Interactive Motion Extension Container -->
+          <div id="heroMotionPanel" class="ext-sim">
+            <div class="ext-chrome-bar">
+              <div class="ext-dots">
+                <i style="background:#FB7185"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i>
+                <img src="./assets/snap-studio-logo.svg" width="18" height="18" style="border-radius:5px;margin-left:6px;" alt="" />
+                <span>Snap Studio</span>
+                <span class="badge-pro" style="font-size:9px;padding:1px 7px;">★ Pro</span>
+              </div>
+              <span class="pill-tag" style="font-size:10px;">Nano Banana 3</span>
+            </div>
+
+            <div class="ext-body" id="simStageBox">
+              <!-- Animated Virtual Cursor -->
+              <svg class="sim-pointer" id="simPointer" viewBox="0 0 24 24" style="left:64%;top:18%;">
+                <path d="M5 3l14 9-6.2 1.4L10.5 20 5 3Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+
+              <!-- Live Visual Preview Canvas -->
+              <div class="sim-canvas">
+                <div class="sim-photo-wrap" id="simPhotoWrap">
+                  <img id="simBeforeImg" class="sim-photo-before" src="./assets/demo-man-pro.jpg" alt="Original selfie input" />
+                  <img id="simAfterImg" class="sim-photo-after" src="./assets/demo-man-pro.jpg" alt="AI Studio generated output" />
+                  <div class="sim-scan-layer" id="simScanLayer">
+                    <div class="sim-laser"></div>
+                    <div class="sim-ring"></div>
+                    <span style="color:#E0F2FE;font-size:11.5px;font-weight:800;font-family:'JetBrains Mono',monospace;" id="simGenPct">Nano Banana 3 · 68%</span>
+                  </div>
+                  <div class="sim-status-badge" id="simStatusBadge">1 · Importing Portrait…</div>
+                </div>
+              </div>
+
+              <!-- Interactive 5-Step Workflow Controls -->
+              <div class="sim-sidebar">
+                <div class="sim-step-card active" data-sim-step="0">
+                  <span class="sim-step-num">1</span>
+                  <div>
+                    <div class="sim-step-title" data-i18n="sim1Title">Import Portrait</div>
+                    <div class="sim-step-sub" data-i18n="sim1Sub">Drop or paste any raw selfie</div>
+                  </div>
+                </div>
+                <div class="sim-step-card" data-sim-step="1">
+                  <span class="sim-step-num">2</span>
+                  <div>
+                    <div class="sim-step-title" data-i18n="sim2Title">Choose Clothes</div>
+                    <div class="sim-step-sub" data-i18n="sim2Sub">Navy Suit / Khmer Silk / Uniforms</div>
+                  </div>
+                </div>
+                <div class="sim-step-card" data-sim-step="2">
+                  <span class="sim-step-num">3</span>
+                  <div>
+                    <div class="sim-step-title" data-i18n="sim3Title">Choose Hairstyle</div>
+                    <div class="sim-step-sub" data-i18n="sim3Sub">35 single-model Asian cuts</div>
+                  </div>
+                </div>
+                <div class="sim-step-card" data-sim-step="3">
+                  <span class="sim-step-num">4</span>
+                  <div>
+                    <div class="sim-step-title" data-i18n="sim4Title">Generate in Google Flow</div>
+                    <div class="sim-step-sub" data-i18n="sim4Sub">Live Nano Banana 3 AI motion</div>
+                  </div>
+                </div>
+                <div class="sim-step-card" data-sim-step="4">
+                  <span class="sim-step-num">5</span>
+                  <div>
+                    <div class="sim-step-title" data-i18n="sim5Title">Studio Result Ready</div>
+                    <div class="sim-step-sub" data-i18n="sim5Sub">300 DPI · Auto-Crop · Print PDF</div>
+                  </div>
+                </div>
+                <div class="sim-progress-track">
+                  <div class="sim-progress-fill" id="simProgressFill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Screenshot Panel (when user clicks a screenshot tab) -->
+          <div id="heroShotPanel" style="display:none;border-radius:18px;overflow:hidden;border:1px solid var(--border);">
+            <img id="heroShotImg" src="./assets/screen-node-view.png" alt="Snap Studio v1.3.0 UI Screenshot" style="width:100%;display:block;height:auto;" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- All Features List with Custom SVG Icons (Hairstyle, Glasses, Clothes, Backdrop, Crop, Print, Google Flow + Gemini) -->
+    <!-- 2. AUTO LIGHT / DARK MODE SCROLL SHOWCASE BAND -->
+    <section id="autoThemeBand" class="glass-card theme-auto-band">
+      <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px;">
+        <span class="pill-tag" id="autoThemePill" data-i18n="autoThemePill">AUTO THEME DEMO</span>
+        <div>
+          <strong style="font-size:15.5px;display:block;" data-i18n="autoThemeTitle">Adaptive Liquid Glass — Auto Light &amp; Dark Mode Preview</strong>
+          <span style="font-size:13px;color:var(--muted);" data-i18n="autoThemeSub">Watch the interface transition smoothly between crisp studio Light Mode and deep OLED Dark Mode as you explore.</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:var(--cyan);" id="autoThemeStateText">Light Mode</span>
+        <label class="pf-theme-switch" title="Synced Light / Dark Switch">
+          <input type="checkbox" class="pf-theme-switch__checkbox" id="bandThemeToggle" />
+          <div class="pf-theme-switch__container">
+            <div class="pf-theme-switch__clouds"></div>
+            <div class="pf-theme-switch__stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M135.8 3c-.8.8-1.7 1.3-2.8 1.4 1.1.1 2.1.5 2.8 1.4.8.8 1.2 1.8 1.2 3 0-.8.2-1.5.5-2.1.4-.7.9-1.2 1.5-1.6.6-.4 1.3-.6 2-.6-1.1-.1-2.1-.5-2.8-1.4-.8-.8-1.2-1.8-1.2-3 0 1.2-.4 2.2-1.2 3ZM31 23.4c1.1-.1 2.1-.5 2.8-1.3.8-.8 1.2-1.8 1.2-3 0 1.2.4 2.2 1.2 3 .8.8 1.7 1.3 2.8 1.3-.7 0-1.4.2-2 .6-.6.4-1.1.9-1.5 1.6-.4.7-.5 1.4-.5 2.1 0-1.2-.4-2.2-1.2-3-.8-.8-1.7-1.3-2.8-1.3ZM81 25.4c1.1-.1 2.1-.5 2.8-1.3.8-.8 1.2-1.8 1.2-3 0 1.2.4 2.2 1.2 3 .8.8 1.7 1.3 2.8 1.3-.7 0-1.4.2-2 .6-.6.4-1.1.9-1.5 1.6-.4.7-.5 1.4-.5 2.1 0-1.2-.4-2.2-1.2-3-.8-.8-1.7-1.3-2.8-1.3Z" fill="currentColor"/></svg>
+            </div>
+            <div class="pf-theme-switch__circle-container">
+              <div class="pf-theme-switch__sun-moon-container">
+                <div class="pf-theme-switch__moon">
+                  <div class="pf-theme-switch__spot"></div><div class="pf-theme-switch__spot"></div><div class="pf-theme-switch__spot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE THREE.JS 3D STUDIO & v1.3.0 NEW WORKSPACES -->
+    <section class="section" id="studio3d">
+      <h2 class="section-title" data-i18n="s3dHeading">Interactive Three.js 3D Studio &amp; New v1.3.0 Views</h2>
+      <p class="section-sub" data-i18n="s3dSub">Drag the live 3D studio bust below to preview camera angles and dynamic lighting in real time — plus explore Node View, 9:16 Portrait Mode, and our brand new studio assets.</p>
+
+      <div class="three-grid">
+        <div class="glass-card card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+            <strong style="font-size:15px;" data-i18n="threeCardTitle">Interactive Three.js 360° Camera &amp; Lighting Rig</strong>
+            <span class="pill-tag">WebGL 3D · Drag</span>
+          </div>
+          <div id="threeStudioMount" aria-label="Interactive Three.js 3D Portrait Camera Preview"></div>
+          <div class="three-controls">
+            <div class="stage-tabs">
+              <button class="shot-tab active" type="button" data-3d-angle="0">Front 0°</button>
+              <button class="shot-tab" type="button" data-3d-angle="-0.55">Left 3/4</button>
+              <button class="shot-tab" type="button" data-3d-angle="0.55">Right 3/4</button>
+              <button class="shot-tab" type="button" data-3d-light="rembrandt">Rembrandt</button>
+              <button class="shot-tab" type="button" data-3d-light="rim">Rim Glow</button>
+            </div>
+            <div style="display:flex;gap:7px;align-items:center;">
+              <button class="swatch-dot" type="button" style="background:#FFFFFF;" data-3d-bg="#F8FAFC" title="Studio White"></button>
+              <button class="swatch-dot" type="button" style="background:#0066CC;" data-3d-bg="#0066CC" title="Passport Blue"></button>
+              <button class="swatch-dot" type="button" style="background:#C8102E;" data-3d-bg="#B91C1C" title="Studio Red"></button>
+              <button class="swatch-dot" type="button" style="background:#0F172A;" data-3d-bg="#0F172A" title="Dark Studio"></button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:16px;">
+          <article class="glass-card card" style="display:grid;grid-template-columns:135px 1fr;gap:14px;align-items:center;">
+            <img src="./assets/lighting-8styles-v130.jpg" alt="8 Real Studio Lighting Styles" style="width:100%;border-radius:14px;border:1px solid var(--border);" />
+            <div>
+              <span class="pill-tag" style="margin-bottom:6px;display:inline-block;">NEW v1.3.0</span>
+              <h3 data-i18n="newLightTitle">8 Real Studio Lighting Styles</h3>
+              <p data-i18n="newLightDesc">Soft Studio Even, High-Key Bright ID, Butterfly Beauty, Rembrandt Classic, Natural Daylight, Warm Golden 4000K, Crisp Cool 6000K, and Editorial Rim Glow.</p>
+            </div>
+          </article>
+
+          <article class="glass-card card" style="display:grid;grid-template-columns:135px 1fr;gap:14px;align-items:center;">
+            <img src="./assets/hairstyles-male-v130.jpg" alt="Single-model fair-skinned Asian hairstyles" style="width:100%;border-radius:14px;border:1px solid var(--border);" />
+            <div>
+              <span class="pill-tag" style="margin-bottom:6px;display:inline-block;">35 STYLES</span>
+              <h3 data-i18n="newHairTitle">Single-Model Fair-Skinned Asian Hairstyles</h3>
+              <p data-i18n="newHairDesc">15 Male + 20 Female hairstyles photographed on one consistent fair-skinned young Asian model each — clean, accurate visual references.</p>
+            </div>
+          </article>
+
+          <article class="glass-card card" style="display:grid;grid-template-columns:135px 1fr;gap:14px;align-items:center;">
+            <img src="./assets/backdrop-3d-v130.jpg" alt="3D Cartoon Dynamic Backdrop Models" style="width:100%;border-radius:14px;border:1px solid var(--border);" />
+            <div>
+              <span class="pill-tag" style="margin-bottom:6px;display:inline-block;">NODE + 9:16</span>
+              <h3 data-i18n="newViewsTitle">Node View, 9:16 Portrait &amp; 3D Backdrops</h3>
+              <p data-i18n="newViewsDesc">Switch Classic ↔ Node View with in-node Flow motion, switch Window ↔ 9:16 Vertical View with bottom slide-up sheets, and preview 3D cartoon backdrops live.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COMPLETE CLOTHES & UNIFORMS LIST + VISUAL CATALOG -->
+    <section class="section" id="clothes">
+      <h2 class="section-title" data-i18n="clothesHeading">Complete Clothes, Suits &amp; Uniforms Catalog (46 Styles)</h2>
+      <p class="section-sub" data-i18n="clothesSub">Every outfit uses clean headless tailor-mannequin references so your real face stays 100% untouched — plus upload any custom outfit image.</p>
+
+      <div class="glass-card card">
+        <div class="stage-mode-bar" style="margin-bottom:16px;">
+          <div class="stage-tabs">
+            <button class="shot-tab active" type="button" data-clothes-tab="male" data-i18n="clTabMale">Male Collection (23)</button>
+            <button class="shot-tab" type="button" data-clothes-tab="female" data-i18n="clTabFemale">Female Collection (23)</button>
+            <button class="shot-tab" type="button" data-clothes-tab="student" data-i18n="clTabStudent">Age-Graded Students (7y · 12y · 18y)</button>
+          </div>
+          <span class="pill-tag">46 Built-in + Custom Upload</span>
+        </div>
+
+        <div class="clothes-wrap">
+          <div style="border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#FFF;">
+            <img id="clothesAtlasImg" src="./assets/attire-male-v130.jpg" alt="Snap Studio Clothes & Uniforms Catalog" style="width:100%;display:block;height:auto;" />
+          </div>
+
+          <div style="display:grid;gap:14px;">
+            <div>
+              <h3 style="font-size:14.5px;color:var(--indigo);margin:0;" data-i18n="clCat1">Khmer Ceremonial &amp; Traditional Silk</h3>
+              <div class="clothes-chip-grid">
+                <span class="clothes-chip">Khmer Groom Gold</span>
+                <span class="clothes-chip">Khmer Bride Gold Sbai</span>
+                <span class="clothes-chip">Cream Rajpattern</span>
+                <span class="clothes-chip">Burgundy Rajpattern</span>
+                <span class="clothes-chip">Gold Khmer Silk Blouse</span>
+                <span class="clothes-chip">Pink Khmer Silk Blouse</span>
+                <span class="clothes-chip">Blue Khmer Silk Blouse</span>
+                <span class="clothes-chip">Khmer Cream Silk Formal</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size:14.5px;color:var(--cyan);margin:0;" data-i18n="clCat2">Government, Police, Military &amp; Medical</h3>
+              <div class="clothes-chip-grid">
+                <span class="clothes-chip">Cambodian Civil Servant (M/F)</span>
+                <span class="clothes-chip">Cambodian Police (M/F)</span>
+                <span class="clothes-chip">Ceremonial Military (M/F)</span>
+                <span class="clothes-chip">Khmer Doctor Coat (M/F)</span>
+                <span class="clothes-chip">Khmer Nurse / Health Worker</span>
+                <span class="clothes-chip">Cambodian Teacher (M/F)</span>
+                <span class="clothes-chip">Cambodian Hotel Staff (M/F)</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size:14.5px;color:var(--emerald);margin:0;" data-i18n="clCat3">Students (Kids 7y, 12y, 18y &amp; University)</h3>
+              <div class="clothes-chip-grid">
+                <span class="clothes-chip">Boy / Girl Student (7 yrs Primary)</span>
+                <span class="clothes-chip">Boy / Girl Student (12 yrs Middle)</span>
+                <span class="clothes-chip">Boy / Girl Student (18 yrs Blazer)</span>
+                <span class="clothes-chip">Khmer High School Student</span>
+                <span class="clothes-chip">Khmer University Student</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size:14.5px;color:#F59E0B;margin:0;" data-i18n="clCat4">Executive Business, Bank &amp; Formal Wear</h3>
+              <div class="clothes-chip-grid">
+                <span class="clothes-chip">Navy Business Suit (M/F)</span>
+                <span class="clothes-chip">Charcoal Business Suit</span>
+                <span class="clothes-chip">Cambodian Bank Officer (M/F)</span>
+                <span class="clothes-chip">Cambodian Office Worker (M/F)</span>
+                <span class="clothes-chip">Black Tuxedo</span>
+                <span class="clothes-chip">Cream &amp; Black Formal Blazers</span>
+                <span class="clothes-chip">Smart Casual Blazer</span>
+                <span class="clothes-chip">White Formal Shirt / Blouse</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMPLETE FEATURE TOOLKIT -->
     <section class="section" id="features">
       <h2 class="section-title" data-i18n="featHeading">Complete Studio Feature Toolkit</h2>
-      <p class="section-sub" data-i18n="featSub">
-        Every tool needed by photo shops, students, office staff, and everyday creators — powered by crisp SVG presets
-        and Google Flow AI.
-      </p>
+      <p class="section-sub" data-i18n="featSub">Built with high-end Liquid Glass UI, direct Nano Banana 3 automation in Google Flow, and automatic GitHub updates.</p>
 
       <div class="grid-4">
-        <article class="card">
-          <span class="feat-icon">
-            <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
-              <rect width="36" height="36" rx="10" fill="#6366F1" fill-opacity="0.16" stroke="#818CF8" />
-              <path
-                d="M12 10c0-3 3-4.5 6-4.5s6 1.5 6 4.5c2 1.2 2.5 4.2 1.2 6.5-1-1.8-2.5-3-4.5-3.4-1.5 1-3.9 1-5.4 0-2 .4-3.5 1.6-4.5 3.4C9.5 14.2 10 11.2 12 10Z"
-                fill="#818CF8" />
-              <path d="M13 24l10-10m-10 0l10 10" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-          </span>
-          <h3 data-i18n="ftHairTitle">Hairstyle Studio</h3>
-          <p data-i18n="ftHairDesc">Classic short cut, neat side part, executive updo, or keep natural hair — keeps ears
-            visible and forehead tidy.</p>
+        <article class="glass-card card">
+          <h3 data-i18n="ftNodeTitle">Interactive Node View</h3>
+          <p data-i18n="ftNodeDesc">Visualize Original → Clothes/Hair/Glasses → Backdrop &amp; Light → Google Flow → Output with live in-node generating motion and double-click zoom.</p>
         </article>
-
-        <article class="card">
-          <span class="feat-icon">
-            <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
-              <rect width="36" height="36" rx="10" fill="#06B6D4" fill-opacity="0.16" stroke="#22D3EE" />
-              <rect x="7" y="14" width="9" height="7" rx="2.5" stroke="#22D3EE" stroke-width="2" />
-              <rect x="20" y="14" width="9" height="7" rx="2.5" stroke="#22D3EE" stroke-width="2" />
-              <path d="M16 17h4" stroke="#818CF8" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </span>
-          <h3 data-i18n="ftGlassesTitle">Eyewear &amp; Glasses Control</h3>
-          <p data-i18n="ftGlassesDesc">Keep existing glasses, remove glare/frames cleanly for strict passport rules, or
-            try professional clear-lens frames.</p>
+        <article class="glass-card card">
+          <h3 data-i18n="ftPortraitTitle">9:16 Portrait Smartphone View</h3>
+          <p data-i18n="ftPortraitDesc">Switch Window ↔ 9:16 Vertical View anytime with a compact bottom menu dock, full-screen bottom-to-up slide sheet, and bottom zoom HUD.</p>
         </article>
-
-        <article class="card">
-          <span class="feat-icon">
-            <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
-              <rect width="36" height="36" rx="10" fill="#3B82F6" fill-opacity="0.16" stroke="#60A5FA" />
-              <path d="M13 9l5 3 5-3 5 4-2.5 5-2.5-1.5V27H13V16.5L10.5 18 8 13l5-4Z" fill="#60A5FA" fill-opacity="0.3"
-                stroke="#93C5FD" stroke-width="1.7" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <h3 data-i18n="ftClothesTitle">Suits, Student &amp; Official Uniforms</h3>
-          <p data-i18n="ftClothesDesc">Business suits, white student uniforms, Cambodian civil/police uniforms, or
-            upload any custom attire reference.</p>
+        <article class="glass-card card">
+          <h3 data-i18n="ftFlowTitle">Nano Banana 3 Direct Flow</h3>
+          <p data-i18n="ftFlowDesc">Works directly with Google Flow's latest Gemini Nano Banana 3, Pro, and 2 models — zero external API keys required, 100% face consistency.</p>
         </article>
-
-        <article class="card">
-          <span class="feat-icon">
-            <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
-              <rect width="36" height="36" rx="10" fill="#0EA5E9" fill-opacity="0.16" stroke="#38BDF8" />
-              <rect x="9" y="8" width="18" height="20" rx="4" fill="#0066CC" stroke="#E2E8F0" stroke-width="1.6" />
-              <circle cx="18" cy="15" r="3" fill="#FFF" />
-              <path d="M12.5 25c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5" fill="#FFF" />
-            </svg>
-          </span>
-          <h3 data-i18n="ftBgTitle">Blue &amp; White Backdrops</h3>
-          <p data-i18n="ftBgDesc">One-click Official Passport Blue (#0066CC), Pure Studio White (#FFFFFF), or any custom
-            backdrop color + studio lighting.</p>
+        <article class="glass-card card">
+          <h3 data-i18n="ftAutoUpdTitle">Continuous Auto-Updates</h3>
+          <p data-i18n="ftAutoUpdDesc">Automatically checks GitHub &amp; Phum Digital for new features, models, and Flow selector patches with safe one-click extension reload.</p>
         </article>
-
-        <article class="card">
-          <span class="feat-icon">
-            <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
-              <rect width="36" height="36" rx="10" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE" />
-              <path d="M9 13V9h4M23 9h4v4M9 23v4h4M23 27h4v-4" stroke="#22D3EE" stroke-width="2"
-                stroke-linecap="round" />
-              <ellipse cx="18" cy="18" rx="4.5" ry="6" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="2.5 2" />
-            </svg>
-          </span>
-          <h3 data-i18n="ftCropTitle">Biometric Crop HUD</h3>
-          <p data-i18n="ftCropDesc">Exact presets for Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm, or custom cm/mm/inch
-            with Auto-Fit centering.</p>
+        <article class="glass-card card">
+          <h3 data-i18n="ftHairTitle">35 Single-Model Asian Hairstyles</h3>
+          <p data-i18n="ftHairDesc">15 Male + 20 Female hairstyles on consistent fair-skinned young Asian models, plus custom hairstyle image upload.</p>
         </article>
-
-        <article class="card">
-          <span class="feat-icon">
-            <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
-              <rect width="36" height="36" rx="10" fill="#10B981" fill-opacity="0.14" stroke="#34D399" />
-              <rect x="9" y="8" width="8" height="9" rx="1.5" fill="#34D399" fill-opacity="0.45" stroke="#34D399" />
-              <rect x="19" y="8" width="8" height="9" rx="1.5" fill="#34D399" fill-opacity="0.45" stroke="#34D399" />
-              <rect x="9" y="19" width="8" height="9" rx="1.5" fill="#34D399" fill-opacity="0.45" stroke="#34D399" />
-              <rect x="19" y="19" width="8" height="9" rx="1.5" fill="#34D399" fill-opacity="0.45" stroke="#34D399" />
-            </svg>
-          </span>
-          <h3 data-i18n="ftPrintTitle">300 DPI Print Sheets</h3>
-          <p data-i18n="ftPrintDesc">Auto-arrange photos on 10×15 cm or A4 paper with trim/cut guides and export
-            ultra-crisp PNG or printable PDF.</p>
+        <article class="glass-card card">
+          <h3 data-i18n="ftGlassesTitle">20 Showroom Eyewear Styles</h3>
+          <p data-i18n="ftGlassesDesc">Keep original glasses, remove glare/frames cleanly for passport rules, or try 20 luxury tabletop showroom optical frames.</p>
         </article>
-
-        <article class="card">
-          <span class="feat-icon">
-            <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
-              <rect width="36" height="36" rx="10" fill="#8B5CF6" fill-opacity="0.16" stroke="#A78BFA" />
-              <path d="M18 7l2.2 6.8L27 16l-6.8 2.2L18 25l-2.2-6.8L9 16l6.8-2.2L18 7Z" fill="#22D3EE" />
-              <circle cx="27" cy="25" r="2.2" fill="#A78BFA" />
-            </svg>
-          </span>
-          <h3 data-i18n="ftFlowTitle">Google Flow &amp; Gemini Auto-Pilot</h3>
-          <p data-i18n="ftFlowDesc">Runs in Chrome using your Google Flow session with zero paid API keys — keeping the
-            person's real face 100% consistent.</p>
+        <article class="glass-card card">
+          <h3 data-i18n="ftCropTitle">Biometric Crop &amp; 300 DPI Print</h3>
+          <p data-i18n="ftCropDesc">Exact 3.5×4.5 cm, 4×6 cm, 3×4 cm presets, Auto-Fit centering, and 10×15 cm / A4 print sheets with 2mm cut gaps at true 300 DPI.</p>
         </article>
-
-        <article class="card">
-          <span class="feat-icon">
-            <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
-              <rect width="36" height="36" rx="10" fill="#F59E0B" fill-opacity="0.14" stroke="#FBBF24" />
-              <circle cx="18" cy="18" r="7" stroke="#FBBF24" stroke-width="1.8" />
-              <path d="M11 18h14M18 11c2.2 2 2.2 12 0 14M18 11c-2.2 2-2.2 12 0 14" stroke="#FCD34D"
-                stroke-width="1.4" />
-            </svg>
-          </span>
-          <h3 data-i18n="ftUiTitle">Bilingual &amp; Light/Dark UI</h3>
-          <p data-i18n="ftUiDesc">Full Khmer (ខ្មែរ) and English workspace with Kanit typography, Side Panel or App
-            Window mode, and Light/Dark switch.</p>
+        <article class="glass-card card">
+          <h3 data-i18n="ftLogTitle">Liquid Glass Settings &amp; .log Support</h3>
+          <p data-i18n="ftLogDesc">Clean Kantumruy Pro Liquid Glass settings, 1-click Connect Flow, Light/Dark mode, and instant .log diagnostic export for Telegram support.</p>
         </article>
       </div>
     </section>
 
-    <!-- Before & After Real Transformations Showcase -->
+    <!-- 6. BEFORE & AFTER REAL TRANSFORMATIONS -->
     <section class="section" id="demos">
       <h2 class="section-title" data-i18n="demoHeading">Before &amp; After AI Transformations</h2>
-      <p class="section-sub" data-i18n="demoSub">
-        Real examples from angled smartphone selfies straight to front-facing official ID portraits with studio uniforms
-        and backdrops.
-      </p>
+      <p class="section-sub" data-i18n="demoSub">Real examples from angled smartphone selfies straight to front-facing official ID portraits with studio uniforms and backdrops.</p>
 
       <div class="grid-4x2">
-        <!-- 1: 7-Year-Old Boy + School Uniform + Blue -->
-        <article class="demo-card">
-          <div class="demo-media">
-            <div class="demo-labels">
-              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
-              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
-            </div>
-            <img src="./assets/demo-kid-7yo.jpg"
-              alt="7-year-old Cambodian boy outdoor selfie to straight school uniform ID portrait on blue background" />
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="d7Title">Kid (7yo) • School Uniform + Blue</h3>
-            <p data-i18n="d7Desc">Casual outdoor t-shirt selfie straightened into a crisp white Cambodian primary
-              school uniform with neat hair on Passport Blue.</p>
-          </div>
+        <article class="glass-card demo-card">
+          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-kid-7yo.jpg" alt="7yo Kid School Uniform" /></div>
+          <div class="demo-body"><h3 data-i18n="d7Title">Kid (7yo) • School Uniform + Blue</h3><p data-i18n="d7Desc">Casual outdoor t-shirt selfie straightened into a crisp white Cambodian primary school uniform on Passport Blue.</p></div>
         </article>
-
-        <!-- 2: Male Hair + Clear Glasses + Suit + Blue -->
-        <article class="demo-card">
-          <div class="demo-media">
-            <div class="demo-labels">
-              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
-              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
-            </div>
-            <img src="./assets/demo-man-glasses-hair.jpg"
-              alt="Adult male selfie transformed with executive haircut, clear rimless glasses, and suit on blue background" />
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="d5Title">Adult • Haircut + Clear Glasses + Blue</h3>
-            <p data-i18n="d5Desc">Messy hair cafe selfie transformed with a crisp side-part haircut, zero-glare rimless
-              glasses, black suit, and Blue backdrop.</p>
-          </div>
+        <article class="glass-card demo-card">
+          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-man-glasses-hair.jpg" alt="Male Haircut and Glasses" /></div>
+          <div class="demo-body"><h3 data-i18n="d5Title">Adult • Haircut + Clear Glasses + Blue</h3><p data-i18n="d5Desc">Messy hair selfie transformed with crisp side-part haircut, zero-glare rimless glasses, black suit, and Blue backdrop.</p></div>
         </article>
-
-        <!-- 3: Elder Woman Khmer Silk + Changed Updo + Blue -->
-        <article class="demo-card">
-          <div class="demo-media">
-            <div class="demo-labels">
-              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
-              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
-            </div>
-            <img src="./assets/demo-elder-woman.jpg"
-              alt="Cambodian elder woman casual selfie to formal Khmer silk ID photo with neat updo on blue background" />
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="d4Title">Elder Woman • Khmer Silk + Updo + Blue</h3>
-            <p data-i18n="d4Desc">Outdoor casual selfie straightened into a formal Cambodian silk blouse with tidy
-              pulled-back hair on solid Passport Blue.</p>
-          </div>
+        <article class="glass-card demo-card">
+          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-elder-woman.jpg" alt="Elder Woman Khmer Silk" /></div>
+          <div class="demo-body"><h3 data-i18n="d4Title">Elder Woman • Khmer Silk + Updo + Blue</h3><p data-i18n="d4Desc">Outdoor selfie straightened into a formal Cambodian silk blouse with tidy pulled-back hair on Passport Blue.</p></div>
         </article>
-
-        <!-- 4: 17-Year-Old Student + Glasses Removed + Neat Hair + White -->
-        <article class="demo-card">
-          <div class="demo-media">
-            <div class="demo-labels">
-              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
-              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
-            </div>
-            <img src="./assets/demo-teen-17yo.jpg"
-              alt="17-year-old Cambodian student with glasses and messy hair to straight ID portrait with glasses removed on white" />
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="d8Title">Teen (17yo) • Glasses Off + Hair + White</h3>
-            <p data-i18n="d8Desc">Thick glasses cleanly removed and messy bangs styled into a crisp school ID haircut on
-              a Pure White studio backdrop.</p>
-          </div>
+        <article class="glass-card demo-card">
+          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-teen-17yo.jpg" alt="17yo Teen Glasses Removed" /></div>
+          <div class="demo-body"><h3 data-i18n="d8Title">Teen (17yo) • Glasses Off + Hair + White</h3><p data-i18n="d8Desc">Thick glasses cleanly removed and styled into a crisp school ID haircut on Pure Studio White.</p></div>
         </article>
-
-        <!-- 5: Adult Woman Khmer Style + Glasses Removed + White -->
-        <article class="demo-card">
-          <div class="demo-media">
-            <div class="demo-labels">
-              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
-              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
-            </div>
-            <img src="./assets/demo-woman-khmer.jpg"
-              alt="Cambodian woman with glasses and bangs transformed into formal Khmer silk attire with glasses removed and sleek hair on white" />
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="d6Title">Khmer Style • Glasses Off + Tied Hair + White</h3>
-            <p data-i18n="d6Desc">Eyeglasses cleanly removed, bangs pulled into a sleek bun showing ears clearly, in
-              cream-gold Khmer silk on Pure White.</p>
-          </div>
+        <article class="glass-card demo-card">
+          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-woman-khmer.jpg" alt="Khmer Silk Woman" /></div>
+          <div class="demo-body"><h3 data-i18n="d6Title">Khmer Style • Glasses Off + Bun + White</h3><p data-i18n="d6Desc">Eyeglasses cleanly removed, sleek bun showing ears clearly, in cream-gold Khmer silk on Pure White.</p></div>
         </article>
-
-        <!-- 6: Adult Female Cambodia Police + Blue -->
-        <article class="demo-card">
-          <div class="demo-media">
-            <div class="demo-labels">
-              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
-              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
-            </div>
-            <img src="./assets/demo-female-police.jpg"
-              alt="Female selfie to straight Cambodian Police official ID portrait on blue background" />
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="d2Title">Adult • Cambodia Police Uniform + Blue</h3>
-            <p data-i18n="d2Desc">Casual selfie converted into a straight Cambodia Police official ID portrait with neat
-              tied hair and solid Blue backdrop.</p>
-          </div>
+        <article class="glass-card demo-card">
+          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-female-police.jpg" alt="Cambodia Police Female" /></div>
+          <div class="demo-body"><h3 data-i18n="d2Title">Adult • Cambodia Police Uniform + Blue</h3><p data-i18n="d2Desc">Casual selfie converted into a straight Cambodia Police official ID portrait on solid Passport Blue.</p></div>
         </article>
-
-        <!-- 7: College Student + Uniform + Blue -->
-        <article class="demo-card">
-          <div class="demo-media">
-            <div class="demo-labels">
-              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
-              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
-            </div>
-            <img src="./assets/demo-kid-student.jpg"
-              alt="Student casual selfie to straight white student uniform ID photo on blue background" />
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="d1Title">Student • School Uniform + Blue Backdrop</h3>
-            <p data-i18n="d1Desc">Angled outdoor selfie automatically straightened into a crisp white Cambodian student
-              uniform on official Passport Blue.</p>
-          </div>
+        <article class="glass-card demo-card">
+          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-kid-student.jpg" alt="Student Uniform Blue" /></div>
+          <div class="demo-body"><h3 data-i18n="d1Title">Student • School Uniform + Blue</h3><p data-i18n="d1Desc">Angled outdoor selfie automatically straightened into a crisp Cambodian student uniform on Blue.</p></div>
         </article>
-
-        <!-- 8: Adult Male Professional Suit + White -->
-        <article class="demo-card">
-          <div class="demo-media">
-            <div class="demo-labels">
-              <span class="badge-before" data-i18n="lblBefore">BEFORE (Selfie)</span>
-              <span class="badge-after" data-i18n="lblAfter">AFTER (Studio AI)</span>
-            </div>
-            <img src="./assets/demo-man-pro.jpg"
-              alt="Male t-shirt selfie to straight professional suit passport photo on white background" />
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="d3Title">Adult • Business Suit + White Backdrop</h3>
-            <p data-i18n="d3Desc">Casual t-shirt selfie upgraded to a sharp navy business suit, white dress shirt, tie,
-              and Pure White Studio backdrop.</p>
-          </div>
+        <article class="glass-card demo-card">
+          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-man-pro.jpg" alt="Business Suit White" /></div>
+          <div class="demo-body"><h3 data-i18n="d3Title">Adult • Business Suit + White Backdrop</h3><p data-i18n="d3Desc">Casual t-shirt selfie upgraded to a sharp navy business suit, dress shirt, tie, and Pure White Studio backdrop.</p></div>
         </article>
       </div>
     </section>
 
-    <!-- Documentary + Video Explain Preview Section -->
+    <!-- 7. PLAYABLE VIDEO GUIDES -->
     <section class="section" id="video-guides">
-      <h2 class="section-title" data-i18n="vidHeading">Documentary &amp; Video Walkthroughs</h2>
-      <p class="section-sub" data-i18n="vidSub">
-        Watch ultra-fast web-optimized video guides (&lt; 8 MB each) and read the full step-by-step documentation — from download and Google Flow login to Pro activation and seamless updates.
-      </p>
+      <h2 class="section-title" data-i18n="vidHeading">Docs &amp; Playable Video Walkthroughs</h2>
+      <p class="section-sub" data-i18n="vidSub">Watch web-optimized HD video guides (&lt; 8 MB each) and read the complete illustrated documentation.</p>
 
       <div class="video-strip">
-        <a class="video-mini-card" href="./docs.html?v=install">
-          <div class="video-mini-thumb">
-            <img src="./videos/download-and-connect-poster.jpg" alt="Download, Install & Connect Google Flow Video" />
-            <div class="video-mini-play"><span>▶</span></div>
-          </div>
+        <a class="glass-card video-mini-card" href="./docs.html?v=install">
+          <div class="video-mini-thumb"><img src="./videos/download-and-connect-poster.jpg" alt="Install & Connect Flow" /><div class="video-mini-play"><span>▶</span></div></div>
           <div class="video-mini-body">
             <span class="pill-tag" style="margin-bottom:8px;display:inline-block;">01 • 7.7 MB HD</span>
             <h3 data-i18n="v1Title">Download, Install &amp; Connect Google Flow</h3>
-            <p data-i18n="v1Desc">Unzip Snap Studio v1.2.0, load unpacked into Chrome, sign in to Google Flow, and generate your first ID photo.</p>
+            <p data-i18n="v1Desc">Unzip Snap Studio v1.3.0, load unpacked into Chrome, sign in to Google Flow, and generate with Nano Banana 3.</p>
           </div>
         </a>
-
-        <a class="video-mini-card" href="./docs.html?v=license">
-          <div class="video-mini-thumb">
-            <img src="./videos/activate-license-poster.jpg" alt="Activate Snap Studio Pro License Video" />
-            <div class="video-mini-play"><span>▶</span></div>
-          </div>
+        <a class="glass-card video-mini-card" href="./docs.html?v=license">
+          <div class="video-mini-thumb"><img src="./videos/activate-license-poster.jpg" alt="Activate Pro License" /><div class="video-mini-play"><span>▶</span></div></div>
           <div class="video-mini-body">
             <span class="pill-tag" style="margin-bottom:8px;display:inline-block;">02 • 7.5 MB HD</span>
             <h3 data-i18n="v2Title">Upgrade Lite → Pro License Activation</h3>
-            <p data-i18n="v2Desc">Enter your CPS License Key in Settings to switch your badge from Yellow Lite to Gold ★ Pro with unlimited outputs.</p>
+            <p data-i18n="v2Desc">Enter your CPS License Key in Liquid Glass Settings to unlock Gold ★ Pro unlimited generations.</p>
           </div>
         </a>
-
-        <a class="video-mini-card" href="./docs.html?v=update">
-          <div class="video-mini-thumb">
-            <img src="./videos/update-snap-studio-poster.jpg" alt="How to Update Snap Studio Video" />
-            <div class="video-mini-play"><span>▶</span></div>
-          </div>
+        <a class="glass-card video-mini-card" href="./docs.html?v=update">
+          <div class="video-mini-thumb"><img src="./videos/update-snap-studio-poster.jpg" alt="Update Snap Studio" /><div class="video-mini-play"><span>▶</span></div></div>
           <div class="video-mini-body">
             <span class="pill-tag" style="margin-bottom:8px;display:inline-block;">03 • 7.6 MB HD</span>
-            <h3 data-i18n="v3Title">How to Update Snap Studio Cleanly</h3>
-            <p data-i18n="v3Desc">Upgrade to new releases while keeping your Pro license, projects, and settings 100% intact.</p>
+            <h3 data-i18n="v3Title">Continuous Auto-Updates &amp; Safe Upgrades</h3>
+            <p data-i18n="v3Desc">Keep your extension automatically updated with new models, features, and patches while preserving your Pro key.</p>
           </div>
         </a>
       </div>
 
       <div style="text-align:center;margin-top:24px;">
-        <a class="btn btn-primary" href="./docs.html" data-i18n="btnOpenDocs">
-          Open Full Docs + Playable Videos →
-        </a>
+        <a class="btn btn-primary" href="./docs.html" data-i18n="btnOpenDocs">Open Full Docs + Playable Videos →</a>
       </div>
     </section>
 
-    <!-- Pricing Plans (Snap Studio Lite 2/day + Pro $7.5) -->
+    <!-- 8. 3D CURSOR-INTERACTIVE PRICING CARDS -->
     <section class="section" id="pricing">
       <h2 class="section-title" data-i18n="priceHeading">Plans &amp; Pricing</h2>
-      <p class="section-sub" data-i18n="priceSub">Start with Snap Studio Lite (2 complete tasks/day), or upgrade once to Pro for unlimited studio generations.</p>
+      <p class="section-sub" data-i18n="priceSub">Hover over each 3D Liquid Glass card — start free with Snap Studio Lite (2/day) or upgrade to Pro for unlimited Nano Banana 3 generations and continuous free updates.</p>
 
-      <div class="grid-2">
-        <article class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <span class="badge-lite" data-i18n="planFreeTag">Lite</span>
-            <span style="font-size:12px;color:var(--emerald);font-weight:700;" data-i18n="freeQuotaTag">2 Tasks /
-              Day</span>
+      <div class="grid-2 pricing-stage">
+        <article class="glass-card card tilt-card" data-tilt>
+          <div class="tilt-glare"></div>
+          <div class="tilt-content">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span class="badge-lite" data-i18n="planFreeTag">Lite</span>
+              <span style="font-size:12px;color:var(--emerald);font-weight:700;" data-i18n="freeQuotaTag">2 Tasks / Day</span>
+            </div>
+            <h3 style="margin-top:14px;font-size:22px;" data-i18n="planFreeTitle">Snap Studio Lite</h3>
+            <div class="price-row">
+              <span class="price-new" data-i18n="freePrice">$0</span>
+              <span class="price-unit" data-i18n="freeUnit">/ 2 complete tasks every day</span>
+            </div>
+            <p data-i18n="planFreeDesc">Test the complete workflow from selfie input to 300 DPI print output using Nano Banana 3 without paying first.</p>
+            <ul class="list">
+              <li data-i18n="pf1">2 free completed Nano Banana 3 generations every day</li>
+              <li data-i18n="pf2">Failed or cancelled runs never consume daily quota</li>
+              <li data-i18n="pf3">Node View, 9:16 Portrait Mode &amp; 300 DPI print export</li>
+              <li data-i18n="pf4">Free continuous updates &amp; GitHub patch sync</li>
+            </ul>
+            <button class="btn btn-secondary" type="button" style="width:100%;" id="freeDownloadBtn" data-i18n="btnTryFree">
+              Download Snap Studio v1.3.0 (.zip)
+            </button>
           </div>
-          <h3 style="margin-top:14px;font-size:21px;" data-i18n="planFreeTitle">Snap Studio Lite</h3>
-          <div class="price-row">
-            <span class="price-new" data-i18n="freePrice">$0</span>
-            <span class="price-unit" data-i18n="freeUnit">/ 2 complete tasks every day</span>
-          </div>
-          <p data-i18n="planFreeDesc">Test the complete workflow from casual selfie input to saved portrait output
-            without paying first — displays the yellow Lite badge in the header.</p>
-          <ul class="list">
-            <li data-i18n="pf1">2 free completed AI portrait generations every day</li>
-            <li data-i18n="pf2">Failed or cancelled runs never waste your daily quota</li>
-            <li data-i18n="pf3">Save &amp; print every finished result at 300 DPI</li>
-            <li data-i18n="pf4">Unlimited local biometric cropping, 3D camera &amp; Light/Dark themes</li>
-          </ul>
-          <button class="btn btn-secondary" type="button" style="width:100%;" id="freeDownloadBtn"
-            data-i18n="btnTryFree">
-            Download Snap Studio Lite (.zip)
-          </button>
         </article>
 
-        <article class="card price-card-pro">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <span class="badge-pro">★ Pro</span>
-            <span class="discount-ribbon" data-i18n="discountTag">25% OFF LAUNCH</span>
-          </div>
-          <h3 style="margin-top:14px;font-size:21px;" data-i18n="planProTitle">Snap Studio Pro License</h3>
-          <div class="price-row">
-            <span class="price-old" data-i18n="proPriceOld">$10</span>
-            <span class="price-new gradient-text" data-i18n="proPriceNew">$7.5</span>
-            <span class="price-unit" data-i18n="priceUnit">/ Full License (Was $10)</span>
-          </div>
-          <p data-i18n="planProDesc">Unlimited daily ID &amp; passport portrait generations for photo shops, studios,
-            and professionals — instantly upgrades your header badge to Gold ★ Pro.</p>
-          <ul class="list">
-            <li data-i18n="pp1">Unlimited AI portrait generations every day</li>
-            <li data-i18n="pp2">All Suits, Uniforms, Hairstyles, Showroom Glasses &amp; Lighting modes</li>
-            <li data-i18n="pp3">No hardware ID lock — fast offline license key activation</li>
-            <li data-i18n="pp4">Automatic live patches, updates &amp; Phum Digital support</li>
-          </ul>
-          <a class="btn btn-primary" style="width:100%;" href="https://t.me/phum_digital" target="_blank"
-            rel="noreferrer" data-i18n="btnBuyTelegram">
-            Subscribe ($7.5) on Telegram — Phum Digital
-          </a>
-          <div style="text-align:center;margin-top:10px;font-size:12.5px;">
-            <a href="./docs.html#apply-license" style="color:var(--cyan);font-weight:600;" data-i18n="linkSubGuide">How to Subscribe &amp; Activate in Docs →</a>
+        <article class="glass-card card price-card-pro tilt-card" data-tilt>
+          <div class="tilt-glare"></div>
+          <div class="tilt-content">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span class="badge-pro">★ Pro</span>
+              <span class="discount-ribbon" data-i18n="discountTag">25% OFF LAUNCH</span>
+            </div>
+            <h3 style="margin-top:14px;font-size:22px;" data-i18n="planProTitle">Snap Studio Pro License</h3>
+            <div class="price-row">
+              <span class="price-old" data-i18n="proPriceOld">$10</span>
+              <span class="price-new gradient-text" data-i18n="proPriceNew">$7.5</span>
+              <span class="price-unit" data-i18n="priceUnit">/ Full License (Was $10)</span>
+            </div>
+            <p data-i18n="planProDesc">Unlimited daily ID &amp; passport portrait generations for photo shops and creators — upgrades your badge to Gold ★ Pro immediately.</p>
+            <ul class="list">
+              <li data-i18n="pp1">Unlimited Nano Banana 3 / Pro / 2 AI generations daily</li>
+              <li data-i18n="pp2">All 46 Outfits, 35 Hairstyles, 20 Glasses &amp; 8 Studio Lights</li>
+              <li data-i18n="pp3">No hardware ID lock — instant CPS key activation</li>
+              <li data-i18n="pp4">Continuous free updates, new features &amp; Phum Digital support</li>
+            </ul>
+            <a class="btn btn-primary" style="width:100%;" href="https://t.me/phum_digital" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 256 256" width="18" height="18" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#FFF" fill-opacity="0.22"/><path fill="#FFF" d="M57.9 126.6c37.3-16.2 62.2-27 74.6-32.1 35.6-14.8 43-17.4 47.8-17.4 1.1 0 3.4.2 5 1.5 1.3 1 1.6 2.5 1.8 3.5.2 1 .4 3.3.2 5-1.9 20.2-10.3 69.4-14.5 92-1.8 9.6-5.3 12.8-8.7 13.1-7.4.7-13.1-4.9-20.3-9.6-11.3-7.4-17.6-12-28.6-19.2-12.6-8.3-4.4-12.9 2.8-20.4 1.9-2 34.6-31.7 35.3-34.5.1-.3.2-1.6-.6-2.3-.7-.7-1.8-.4-2.6-.3-1.1.3-19.1 12.2-54 35.7-5.1 3.5-9.7 5.2-13.9 5.1-4.6-.1-13.4-2.6-19.9-4.7-8-2.6-14.4-4-13.8-8.4.3-2.3 3.5-4.7 9.5-7.1Z"/></svg>
+              <span data-i18n="btnBuyTelegram">Subscribe ($7.5) on Telegram — Phum Digital</span>
+            </a>
+            <div style="text-align:center;margin-top:10px;font-size:12.5px;">
+              <a href="./docs.html#apply-license" style="color:var(--cyan);font-weight:700;" data-i18n="linkSubGuide">How to Subscribe &amp; Activate in Docs →</a>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- About Section (About Snap Studio + User Acceptance) -->
+    <!-- 9. ABOUT & ECOSYSTEM -->
     <section class="section" id="about">
-      <div class="card" style="max-width:1040px;margin:0 auto;">
-        <div
-          style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+      <div class="glass-card card" style="max-width:1060px;margin:0 auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
           <div style="display:flex;align-items:center;gap:14px;">
-            <img src="./assets/snap-studio-logo.svg" alt="Snap Studio" width="52" height="52"
-              style="border-radius:14px;" />
+            <img src="./assets/snap-studio-logo.svg" alt="Snap Studio" width="52" height="52" style="border-radius:14px;" />
             <div>
-              <h2 style="margin:0;font-size:23px;font-weight:800;" data-i18n="aboutTitle">About Snap Studio</h2>
-              <p style="margin:2px 0 0;font-size:13px;" data-i18n="aboutOwner">Owned &amp; Created by <strong>Chuob
-                  Piseth (Phum Digital)</strong></p>
+              <h2 style="margin:0;font-size:22px;font-weight:800;" data-i18n="aboutTitle">About Snap Studio v1.3.0</h2>
+              <p style="margin:2px 0 0;font-size:13px;" data-i18n="aboutOwner">Built &amp; Owned Exclusively by <strong>Chuob Piseth (Phum Digital)</strong></p>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="pill-tag" data-i18n="aboutPageTag">About Application &amp; EULA</span>
-            <a class="btn btn-telegram" href="https://t.me/phum_digital" target="_blank" rel="noreferrer"
-              style="padding:9px 15px;font-size:13px;" data-i18n="btnContactTelegram">Contact Phum Digital on
-              Telegram</a>
-            <a class="btn btn-secondary" href="./docs.html" style="padding:9px 16px;font-size:13px;"
-              data-i18n="btnReadInstall">Open Docs →</a>
+            <a class="btn btn-secondary" href="https://github.com/Chuobpiseth/snap-studio-releases" target="_blank" rel="noreferrer" style="padding:8px 14px;font-size:13px;">
+              <!-- Official SVGL GitHub SVG -->
+              <svg viewBox="0 0 1024 1024" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M512 0C229.12 0 0 229.12 0 512c0 226.56 146.56 417.92 350.08 485.76 25.6 4.48 35.2-10.88 35.2-24.32 0-12.16-.64-52.48-.64-95.36-128.64 23.68-161.92-31.36-172.16-60.16-5.76-14.72-30.72-60.16-52.48-72.32-17.92-9.6-43.52-33.28-.64-33.92 40.32-.64 69.12 37.12 78.72 52.48 46.08 77.44 119.68 55.68 149.12 42.24 4.48-33.28 17.92-55.68 32.64-68.48-113.92-12.8-232.96-56.96-232.96-252.8 0-55.68 19.84-101.76 52.48-137.6-5.12-12.8-23.04-65.28 5.12-135.68 0 0 42.88-13.44 140.8 52.48 40.96-11.52 84.48-17.28 128-17.28s87.04 5.76 128 17.28c97.92-66.56 140.8-52.48 140.8-52.48 28.16 70.4 10.24 122.88 5.12 135.68 32.64 35.84 52.48 81.28 52.48 137.6 0 196.48-119.68 240-233.6 252.8 18.56 16 34.56 46.72 34.56 94.72 0 68.48-.64 123.52-.64 140.8 0 13.44 9.6 29.44 35.2 24.32C877.44 929.92 1024 737.92 1024 512 1024 229.12 794.88 0 512 0"/></svg>
+              <span>GitHub Releases</span>
+            </a>
+            <a class="btn btn-telegram" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="padding:8px 14px;font-size:13px;" data-i18n="btnContactTelegram">Contact Phum Digital</a>
           </div>
         </div>
-
-        <p style="font-size:14.5px;line-height:1.75;margin-bottom:18px;" data-i18n="aboutBody">
-          <strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and
-          international official portrait standards. By combining a biometric framing HUD, Google Flow &amp; Gemini AI
-          portrait synthesis (wardrobe, hairstyles, eyewear, lighting, backdrops), and 300 DPI print sheets (10×15 cm
-          &amp; A4 PDF), it helps photo shops, offices, and everyday users produce compliant portraits in seconds.
-          Inside the extension, click the <strong>About</strong> button anytime to inspect your active version, patch
-          status, ownership notice, and user agreement.
+        <p style="font-size:14.5px;line-height:1.75;margin:0;" data-i18n="aboutBody">
+          <strong>Snap Studio</strong> is a proprietary AI ID Photo Workstation Chrome Extension crafted by <strong>Chuob Piseth (Phum Digital)</strong>. Powered directly by <strong>Google Flow &amp; Gemini Nano Banana 3</strong> with continuous free updates, Liquid Glass Kantumruy Pro UI, Node View, 9:16 Portrait Mode, and 300 DPI print layout precision. Unauthorized copying, reverse engineering, or redistribution is strictly prohibited.
         </p>
-
-        <div class="grid-2" style="gap:16px;margin-top:8px;">
-          <div style="padding:18px;border-radius:16px;background:var(--surface-soft);border:1px solid var(--border);">
-            <h3 style="margin:0 0 8px;font-size:15.5px;color:var(--cyan);" data-i18n="uaTitle">User Acceptance &amp;
-              Terms of Use</h3>
-            <ul class="list" style="margin:0;font-size:13px;gap:8px;">
-              <li data-i18n="ua1"><strong>Authorized Personal &amp; Studio Use:</strong> By installing or running Snap
-                Studio, you agree to use it for lawful personal or authorized shop ID photo creation.</li>
-              <li data-i18n="ua2"><strong>Fair Trial &amp; Licensing:</strong> Free users receive 2 completed daily
-                outputs; failed runs do not consume quota. Pro unlocks unlimited daily runs without hardware-ID
-                tracking.</li>
-              <li data-i18n="ua3"><strong>Privacy &amp; Local Control:</strong> Source photos stay inside your own
-                Chrome browser and Google Flow session — zero external portrait harvesting.</li>
-              <li data-i18n="ua4"><strong>Ownership &amp; Integrity:</strong> Developed and owned exclusively by Chuob
-                Piseth (Phum Digital). Cloning, reselling, or redistributing source code without permission is
-                prohibited.</li>
-            </ul>
-          </div>
-
-          <div style="padding:18px;border-radius:16px;background:var(--surface-soft);border:1px solid var(--border);">
-            <h3 style="margin:0 0 8px;font-size:15.5px;color:var(--indigo);" data-i18n="aboutPageCardTitle">Built-in
-              About Page &amp; Release Transparency</h3>
-            <ul class="list" style="margin:0;font-size:13px;gap:8px;">
-              <li data-i18n="ab1"><strong>In-App About Application:</strong> View installed build version, applied live
-                patches, ownership details, and full User Acceptance summary from any panel.</li>
-              <li data-i18n="ab2"><strong>Khmer &amp; English Bilingual Experience:</strong> Full Kanit + Kantumruy Pro
-                typography across Side Panel, Standalone Window, Crop HUD, Settings, and About pages.</li>
-              <li data-i18n="ab3"><strong>Clean Auto-Updates:</strong> Check version &amp; live patches directly inside
-                Settings with safe one-click extension reload.</li>
-              <li data-i18n="ab4"><strong>Direct Support:</strong> Fast customer onboarding and license support directly
-                via Phum Digital on Telegram (<code class="inline">@phum_digital</code>).</li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -1610,18 +1569,19 @@
   <footer>
     <div class="container">
       <p>
-        <strong>Snap Studio</strong> by <strong>Chuob Piseth (Phum Digital)</strong> •
-        Telegram: <a href="https://t.me/phum_digital" target="_blank" rel="noreferrer"
-          style="color:var(--cyan);font-weight:600;">@phum_digital</a>
+        <strong>Snap Studio v1.3.0</strong> by <strong>Chuob Piseth (Phum Digital)</strong> •
+        Telegram: <a href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="color:var(--cyan);font-weight:700;">@phum_digital</a>
       </p>
-      <p style="font-size:12px;opacity:0.75;" data-i18n="footerCopy">Copyright © 2026 Chuob Piseth (Phum Digital). All
-        rights reserved.</p>
+      <p style="font-size:12px;opacity:0.75;" data-i18n="footerCopy">Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.</p>
     </div>
   </footer>
 
+  <div class="guard-toast" id="guardToast">© Snap Studio — Protected by Phum Digital</div>
+
+  <!-- Core Interactive Script (Hero Motion, Auto Theme Scroll, Clothes Switcher, 3D Pricing Tilt, Bilingual i18n, Anti-Inspect Guard) -->
   <script>
-    const DOWNLOAD_PATH = './downloads/snap-studio-v1.2.0.zip';
-    const DOWNLOAD_NAME = 'snap-studio-v1.2.0.zip';
+    const DOWNLOAD_PATH = './downloads/snap-studio-v1.3.0.zip';
+    const DOWNLOAD_NAME = 'snap-studio-v1.3.0.zip';
     let currentDownloadUrl = DOWNLOAD_PATH;
 
     function triggerCleanDownload() {
@@ -1636,147 +1596,324 @@
     document.getElementById('heroDownloadBtn').addEventListener('click', triggerCleanDownload);
     document.getElementById('freeDownloadBtn').addEventListener('click', triggerCleanDownload);
 
-    // Screenshot tab switcher in Hero
-    const heroImg = document.getElementById('heroShotImg');
-    document.querySelectorAll('.shot-tab').forEach((btn) => {
+    // 1. Client-side Right-Click & DevTools Shortcut Deterrent
+    const guardToast = document.getElementById('guardToast');
+    let toastTimer = null;
+    function showGuardToast() {
+      guardToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => guardToast.classList.remove('show'), 2000);
+    }
+    document.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      showGuardToast();
+    });
+    document.addEventListener('keydown', (e) => {
+      const key = (e.key || '').toUpperCase();
+      const isDevShortcut =
+        e.key === 'F12' ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+        ((e.ctrlKey || e.metaKey) && key === 'U');
+      if (isDevShortcut) {
+        e.preventDefault();
+        e.stopPropagation();
+        showGuardToast();
+      }
+    });
+
+    // 2. Hero Interactive Extension Motion Loop & Screenshot Switcher
+    const heroMotionPanel = document.getElementById('heroMotionPanel');
+    const heroShotPanel = document.getElementById('heroShotPanel');
+    const heroShotImg = document.getElementById('heroShotImg');
+    const simPointer = document.getElementById('simPointer');
+    const simPhotoWrap = document.getElementById('simPhotoWrap');
+    const simScanLayer = document.getElementById('simScanLayer');
+    const simStatusBadge = document.getElementById('simStatusBadge');
+    const simGenPct = document.getElementById('simGenPct');
+    const simProgressFill = document.getElementById('simProgressFill');
+    const simBeforeImg = document.getElementById('simBeforeImg');
+    const simAfterImg = document.getElementById('simAfterImg');
+    const simStepCards = Array.from(document.querySelectorAll('.sim-step-card'));
+
+    const simSamples = [
+      { img: './assets/demo-man-pro.jpg', label: 'Male · Navy Suit' },
+      { img: './assets/demo-woman-khmer.jpg', label: 'Female · Khmer Silk' },
+    ];
+    let simSampleIdx = 0;
+    document.getElementById('simGenderBtn').addEventListener('click', () => {
+      simSampleIdx = (simSampleIdx + 1) % simSamples.length;
+      simBeforeImg.src = simSamples[simSampleIdx].img;
+      simAfterImg.src = simSamples[simSampleIdx].img;
+    });
+
+    const simStates = [
+      { badge: '1 · Importing Portrait…', x: '24%', y: '44%', pct: 18, scan: false, reveal: false },
+      { badge: '2 · Selected Business Suit / Khmer Silk', x: '74%', y: '34%', pct: 38, scan: false, reveal: false },
+      { badge: '3 · Selected Fair-Skinned Asian Hairstyle', x: '74%', y: '52%', pct: 58, scan: false, reveal: false },
+      { badge: '4 · Running Google Flow · Nano Banana 3…', x: '74%', y: '68%', pct: 82, scan: true, reveal: false },
+      { badge: '5 · Studio Result Ready · 300 DPI ✓', x: '28%', y: '48%', pct: 100, scan: false, reveal: true },
+    ];
+    let simStep = 0;
+    let simPctVal = 35;
+
+    function renderSimStep(idx) {
+      simStep = idx % simStates.length;
+      const st = simStates[simStep];
+      simStepCards.forEach((c, i) => c.classList.toggle('active', i === simStep));
+      simPointer.style.left = st.x;
+      simPointer.style.top = st.y;
+      simStatusBadge.textContent = st.badge;
+      simProgressFill.style.width = st.pct + '%';
+      simScanLayer.classList.toggle('active', st.scan);
+      simPhotoWrap.classList.toggle('revealed', st.reveal);
+      if (st.scan) {
+        simPctVal = 42;
+        simGenPct.textContent = 'Nano Banana 3 · 42%';
+      }
+    }
+
+    simStepCards.forEach((c, i) => c.addEventListener('click', () => renderSimStep(i)));
+    renderSimStep(0);
+    setInterval(() => {
+      if (heroMotionPanel.style.display === 'none') return;
+      renderSimStep((simStep + 1) % simStates.length);
+    }, 2600);
+    setInterval(() => {
+      if (simStep === 3 && simPctVal < 98) {
+        simPctVal = Math.min(98, simPctVal + 9);
+        simGenPct.textContent = 'Nano Banana 3 · ' + simPctVal + '%';
+      }
+    }, 320);
+
+    document.querySelectorAll('.hero-stage .shot-tab[data-mode], .hero-stage .shot-tab[data-shot]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.shot-tab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.hero-stage .shot-tab[data-mode], .hero-stage .shot-tab[data-shot]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        heroImg.src = btn.getAttribute('data-shot');
+        if (btn.getAttribute('data-mode') === 'motion') {
+          heroMotionPanel.style.display = '';
+          heroShotPanel.style.display = 'none';
+        } else {
+          heroMotionPanel.style.display = 'none';
+          heroShotPanel.style.display = 'block';
+          heroShotImg.src = btn.getAttribute('data-shot');
+        }
       });
     });
 
-    // Dark / Light Theme Switch (Light Mode Default in v1.2.0)
+    // 3. Clothes Catalog Switcher
+    const clothesAtlasImg = document.getElementById('clothesAtlasImg');
+    const clothesMap = {
+      male: './assets/attire-male-v130.jpg',
+      female: './assets/attire-female-v130.jpg',
+      student: './assets/attire-student-v130.jpg',
+    };
+    document.querySelectorAll('[data-clothes-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-clothes-tab]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        clothesAtlasImg.src = clothesMap[btn.getAttribute('data-clothes-tab')] || clothesMap.male;
+      });
+    });
+
+    // 4. Synced Light / Dark Theme + Automatic Scroll Showcase
     const themeToggle = document.getElementById('themeToggle');
-    function applyTheme(dark) {
+    const bandThemeToggle = document.getElementById('bandThemeToggle');
+    const autoThemeStateText = document.getElementById('autoThemeStateText');
+    let userManuallyPickedTheme = false;
+    let autoThemeTimer = null;
+
+    function applyTheme(dark, fromUser = false) {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       themeToggle.checked = dark;
-      try { localStorage.setItem('snap_landing_theme_v2', dark ? 'dark' : 'light'); } catch { }
+      bandThemeToggle.checked = dark;
+      autoThemeStateText.textContent = dark ? 'Dark Mode' : 'Light Mode';
+      if (fromUser) {
+        userManuallyPickedTheme = true;
+        clearInterval(autoThemeTimer);
+        try { localStorage.setItem('snap_landing_theme_v3', dark ? 'dark' : 'light'); } catch {}
+      }
     }
-    try {
-      const savedTheme = localStorage.getItem('snap_landing_theme_v2');
-      applyTheme(savedTheme === 'dark');
-    } catch { applyTheme(false); }
-    themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked));
 
-    // Bilingual EN / KM
+    try {
+      const saved = localStorage.getItem('snap_landing_theme_v3');
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved === 'dark', false);
+      } else {
+        applyTheme(false, false);
+      }
+    } catch { applyTheme(false, false); }
+
+    themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked, true));
+    bandThemeToggle.addEventListener('change', () => applyTheme(bandThemeToggle.checked, true));
+
+    // Automatically toggle Light <-> Dark smoothly when user scrolls down into the Theme Showcase Band
+    const autoThemeBand = document.getElementById('autoThemeBand');
+    if ('IntersectionObserver' in window && autoThemeBand) {
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries[0]?.isIntersecting;
+        clearInterval(autoThemeTimer);
+        if (visible && !userManuallyPickedTheme) {
+          // Immediately demonstrate the smooth transition once, then cycle gently while visible
+          setTimeout(() => {
+            if (!userManuallyPickedTheme) applyTheme(!themeToggle.checked, false);
+          }, 700);
+          autoThemeTimer = setInterval(() => {
+            if (!userManuallyPickedTheme) applyTheme(!themeToggle.checked, false);
+          }, 2800);
+        }
+      }, { threshold: 0.45 });
+      obs.observe(autoThemeBand);
+    }
+
+    // 5. 3D Cursor-Interactive Pricing Cards (Perspective Tilt + Liquid Specular Glare)
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+      const glare = card.querySelector('.tilt-glare');
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotY = (x - 0.5) * 16;
+        const rotX = (0.5 - y) * 14;
+        card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(8px)`;
+        if (glare) {
+          glare.style.background = `radial-gradient(circle at ${Math.round(x * 100)}% ${Math.round(y * 100)}%, rgba(255,255,255,0.28) 0%, rgba(56,189,248,0.12) 32%, transparent 70%)`;
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+      });
+    });
+
+    // 6. Bilingual EN / KM
     const i18n = {
       en: {
-        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navDocs: 'Docs', navAbout: 'About', navTelegram: 'Telegram', navDownload: 'Download',
-        heroBadge: 'Powered by Google Flow &amp; Gemini AI',
-        heroTitle: 'Snap Studio — <span class="gradient-text">Studio-Grade ID &amp; Passport Photos</span> from Any Selfie',
-        heroSubtitle: 'Turn casual or angled selfies into straight, official ID portraits with formal suits, school &amp; police uniforms, clean hairstyles, showroom glasses, 3D 360° camera control, and 300 DPI print sheets — automated directly inside Google Chrome.',
-        ctaDownload: 'Download Extension v1.2.0 (.zip)', ctaDocsVideo: 'Docs &amp; Video Guide',
+        navHome: 'Home', nav3d: '3D &amp; UI', navClothes: 'Clothes', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navDocs: 'Docs', navAbout: 'About', navTelegram: 'Telegram', navDownload: 'Download',
+        heroBadge: 'Direct Google Flow · Nano Banana 3 (Latest Gemini AI)',
+        heroTitle: 'Snap Studio <span class="gradient-text">v1.3.0</span> — Liquid Glass AI ID Photo Studio',
+        heroSubtitle: 'Turn any casual selfie into a 300 DPI official ID or passport portrait using <strong>Nano Banana 3</strong> directly inside Google Flow — now with interactive <strong>Node View</strong>, <strong>9:16 Portrait Mode</strong>, <strong>46 Khmer &amp; formal outfits</strong>, <strong>35 single-model Asian hairstyles</strong>, and <strong>8 real studio lights</strong>.',
+        autoUpdateBadge: 'Always Up-to-Date — Continuous Free Feature Updates &amp; Auto GitHub Patch Sync',
+        ctaDownload: 'Download Full Extension v1.3.0 (.zip)', ctaDocsVideo: 'Docs &amp; Video Guide',
         trialNote: '<span class="badge-lite">Lite</span> 2 complete outputs/day • <span class="badge-pro">★ Pro</span> Unlimited Launch Offer: $7.5 (was $10)',
-        tabStudio: 'Glasses &amp; Light Mode', tabClothes: 'Clothes &amp; Suits', tab3d: '3D 360° Camera', tabCrop: 'Biometric Crop HUD', tabPrint: '300 DPI Print Sheet',
-        vidHeading: 'Documentary &amp; Video Walkthroughs', vidSub: 'Watch ultra-fast web-optimized video guides (&lt; 8 MB each) and read the full step-by-step documentation — from download and Google Flow login to Pro activation and seamless updates.',
-        v1Title: 'Download, Install &amp; Connect Google Flow', v1Desc: 'Unzip Snap Studio v1.2.0, load unpacked into Chrome, sign in to Google Flow, and generate your first ID photo.',
-        v2Title: 'Upgrade Lite → Pro License Activation', v2Desc: 'Enter your CPS License Key in Settings to switch your badge from Yellow Lite to Gold ★ Pro with unlimited outputs.',
-        v3Title: 'How to Update Snap Studio Cleanly', v3Desc: 'Upgrade to new releases while keeping your Pro license, projects, and settings 100% intact.',
-        btnOpenDocs: 'Open Full Docs + Playable Videos →',
-        featHeading: 'Complete Studio Feature Toolkit', featSub: 'Every tool needed by photo shops, students, office staff, and everyday creators — powered by crisp SVG presets and Google Flow AI.',
-        ftHairTitle: 'Hairstyle Studio', ftHairDesc: 'Classic short cut, neat side part, executive updo, or keep natural hair — keeps ears visible and forehead tidy.',
-        ftGlassesTitle: 'Eyewear &amp; Glasses Control', ftGlassesDesc: 'Keep existing glasses, remove glare/frames cleanly for strict passport rules, or try professional clear-lens frames.',
-        ftClothesTitle: 'Suits, Student &amp; Official Uniforms', ftClothesDesc: 'Business suits, white student uniforms, Cambodian civil/police uniforms, or upload any custom attire reference.',
-        ftBgTitle: 'Blue &amp; White Backdrops', ftBgDesc: 'One-click Official Passport Blue (#0066CC), Pure Studio White (#FFFFFF), or any custom backdrop color + studio lighting.',
-        ftCropTitle: 'Biometric Crop HUD', ftCropDesc: 'Exact presets for Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm, or custom cm/mm/inch with Auto-Fit centering.',
-        ftPrintTitle: '300 DPI Print Sheets', ftPrintDesc: 'Auto-arrange photos on 10×15 cm or A4 paper with trim/cut guides and export ultra-crisp PNG or printable PDF.',
-        ftFlowTitle: 'Google Flow &amp; Gemini Auto-Pilot', ftFlowDesc: 'Runs in Chrome using your Google Flow session with zero paid API keys — keeping the person\'s real face 100% consistent.',
-        ftUiTitle: 'Bilingual &amp; Light/Dark UI', ftUiDesc: 'Full Khmer (ខ្មែរ) and English workspace with Kanit typography, Side Panel or App Window mode, and Light/Dark switch.',
+        tabMotion: '▶ Live Motion Demo', tabNode: 'Node View', tabSettings: 'Liquid Settings', tab3d: '3D 360°', tabPrint: '300 DPI Print',
+        sim1Title: 'Import Portrait', sim1Sub: 'Drop or paste any raw selfie',
+        sim2Title: 'Choose Clothes', sim2Sub: 'Navy Suit / Khmer Silk / Uniforms',
+        sim3Title: 'Choose Hairstyle', sim3Sub: '35 single-model Asian cuts',
+        sim4Title: 'Generate in Google Flow', sim4Sub: 'Live Nano Banana 3 AI motion',
+        sim5Title: 'Studio Result Ready', sim5Sub: '300 DPI · Auto-Crop · Print PDF',
+        autoThemePill: 'AUTO THEME DEMO', autoThemeTitle: 'Adaptive Liquid Glass — Auto Light &amp; Dark Mode Preview',
+        autoThemeSub: 'Watch the interface transition smoothly between crisp studio Light Mode and deep OLED Dark Mode as you explore.',
+        s3dHeading: 'Interactive Three.js 3D Studio &amp; New v1.3.0 Views',
+        s3dSub: 'Drag the live 3D studio bust below to preview camera angles and dynamic lighting in real time — plus explore Node View, 9:16 Portrait Mode, and our brand new studio assets.',
+        threeCardTitle: 'Interactive Three.js 360° Camera &amp; Lighting Rig',
+        newLightTitle: '8 Real Studio Lighting Styles', newLightDesc: 'Soft Studio Even, High-Key Bright ID, Butterfly Beauty, Rembrandt Classic, Natural Daylight, Warm Golden 4000K, Crisp Cool 6000K, and Editorial Rim Glow.',
+        newHairTitle: 'Single-Model Fair-Skinned Asian Hairstyles', newHairDesc: '15 Male + 20 Female hairstyles photographed on one consistent fair-skinned young Asian model each — clean, accurate visual references.',
+        newViewsTitle: 'Node View, 9:16 Portrait &amp; 3D Backdrops', newViewsDesc: 'Switch Classic ↔ Node View with in-node Flow motion, switch Window ↔ 9:16 Vertical View with bottom slide-up sheets, and preview 3D cartoon backdrops live.',
+        clothesHeading: 'Complete Clothes, Suits &amp; Uniforms Catalog (46 Styles)',
+        clothesSub: 'Every outfit uses clean headless tailor-mannequin references so your real face stays 100% untouched — plus upload any custom outfit image.',
+        clTabMale: 'Male Collection (23)', clTabFemale: 'Female Collection (23)', clTabStudent: 'Age-Graded Students (7y · 12y · 18y)',
+        clCat1: 'Khmer Ceremonial &amp; Traditional Silk', clCat2: 'Government, Police, Military &amp; Medical', clCat3: 'Students (Kids 7y, 12y, 18y &amp; University)', clCat4: 'Executive Business, Bank &amp; Formal Wear',
+        featHeading: 'Complete Studio Feature Toolkit', featSub: 'Built with high-end Liquid Glass UI, direct Nano Banana 3 automation in Google Flow, and automatic GitHub updates.',
+        ftNodeTitle: 'Interactive Node View', ftNodeDesc: 'Visualize Original → Clothes/Hair/Glasses → Backdrop &amp; Light → Google Flow → Output with live in-node generating motion and double-click zoom.',
+        ftPortraitTitle: '9:16 Portrait Smartphone View', ftPortraitDesc: 'Switch Window ↔ 9:16 Vertical View anytime with a compact bottom menu dock, full-screen bottom-to-up slide sheet, and bottom zoom HUD.',
+        ftFlowTitle: 'Nano Banana 3 Direct Flow', ftFlowDesc: 'Works directly with Google Flow\'s latest Gemini Nano Banana 3, Pro, and 2 models — zero external API keys required, 100% face consistency.',
+        ftAutoUpdTitle: 'Continuous Auto-Updates', ftAutoUpdDesc: 'Automatically checks GitHub &amp; Phum Digital for new features, models, and Flow selector patches with safe one-click extension reload.',
+        ftHairTitle: '35 Single-Model Asian Hairstyles', ftHairDesc: '15 Male + 20 Female hairstyles on consistent fair-skinned young Asian models, plus custom hairstyle image upload.',
+        ftGlassesTitle: '20 Showroom Eyewear Styles', ftGlassesDesc: 'Keep original glasses, remove glare/frames cleanly for passport rules, or try 20 luxury tabletop showroom optical frames.',
+        ftCropTitle: 'Biometric Crop &amp; 300 DPI Print', ftCropDesc: 'Exact 3.5×4.5 cm, 4×6 cm, 3×4 cm presets, Auto-Fit centering, and 10×15 cm / A4 print sheets with 2mm cut gaps at true 300 DPI.',
+        ftLogTitle: 'Liquid Glass Settings &amp; .log Support', ftLogDesc: 'Clean Kantumruy Pro Liquid Glass settings, 1-click Connect Flow, Light/Dark mode, and instant .log diagnostic export for Telegram support.',
         demoHeading: 'Before &amp; After AI Transformations', demoSub: 'Real examples from angled smartphone selfies straight to front-facing official ID portraits with studio uniforms and backdrops.',
-        lblBefore: 'BEFORE (Selfie)', lblAfter: 'AFTER (Studio AI)', lblUiMode: 'STUDIO CONTROLS', lblHairUi: 'HAIR &amp; GLASSES', lblAttireUi: 'KHMER &amp; SUITS',
-        d1Title: 'Student • School Uniform + Blue Backdrop', d1Desc: 'Angled outdoor selfie automatically straightened into a crisp white Cambodian student uniform on official Passport Blue.',
-        d2Title: 'Adult • Cambodia Police Uniform + Blue', d2Desc: 'Casual selfie converted into a straight Cambodia Police official ID portrait with neat tied hair and solid Blue backdrop.',
-        d3Title: 'Adult • Business Suit + White Backdrop', d3Desc: 'Casual t-shirt selfie upgraded to a sharp navy business suit, white dress shirt, tie, and Pure White Studio backdrop.',
-        d4Title: 'Elder Woman • Khmer Silk + Updo + Blue', d4Desc: 'Outdoor casual selfie straightened into a formal Cambodian silk blouse with tidy pulled-back hair on solid Passport Blue.',
-        d5Title: 'Adult • Haircut + Clear Glasses + Blue', d5Desc: 'Messy hair cafe selfie transformed with a crisp side-part haircut, zero-glare rimless glasses, black suit, and Blue backdrop.',
-        d6Title: 'Khmer Style • Glasses Off + Tied Hair + White', d6Desc: 'Eyeglasses cleanly removed, bangs pulled into a sleek bun showing ears clearly, in cream-gold Khmer silk on Pure White.',
-        d7Title: 'Kid (7yo) • School Uniform + Blue', d7Desc: 'Casual outdoor t-shirt selfie straightened into a crisp white Cambodian primary school uniform with neat hair on Passport Blue.',
-        d8Title: 'Teen (17yo) • Glasses Off + Hair + White', d8Desc: 'Thick glasses cleanly removed and messy bangs styled into a crisp school ID haircut on a Pure White studio backdrop.',
-        priceHeading: 'Plans &amp; Pricing', priceSub: 'Start with Snap Studio Lite (2 complete tasks/day), or upgrade once to Pro for unlimited studio generations.',
+        lblBefore: 'BEFORE', lblAfter: 'AFTER AI',
+        d1Title: 'Student • School Uniform + Blue', d1Desc: 'Angled outdoor selfie automatically straightened into a crisp Cambodian student uniform on Blue.',
+        d2Title: 'Adult • Cambodia Police Uniform + Blue', d2Desc: 'Casual selfie converted into a straight Cambodia Police official ID portrait on solid Passport Blue.',
+        d3Title: 'Adult • Business Suit + White Backdrop', d3Desc: 'Casual t-shirt selfie upgraded to a sharp navy business suit, dress shirt, tie, and Pure White Studio backdrop.',
+        d4Title: 'Elder Woman • Khmer Silk + Updo + Blue', d4Desc: 'Outdoor selfie straightened into a formal Cambodian silk blouse with tidy pulled-back hair on Passport Blue.',
+        d5Title: 'Adult • Haircut + Clear Glasses + Blue', d5Desc: 'Messy hair selfie transformed with crisp side-part haircut, zero-glare rimless glasses, black suit, and Blue backdrop.',
+        d6Title: 'Khmer Style • Glasses Off + Bun + White', d6Desc: 'Eyeglasses cleanly removed, sleek bun showing ears clearly, in cream-gold Khmer silk on Pure White.',
+        d7Title: 'Kid (7yo) • School Uniform + Blue', d7Desc: 'Casual outdoor t-shirt selfie straightened into a crisp white Cambodian primary school uniform on Passport Blue.',
+        d8Title: 'Teen (17yo) • Glasses Off + Hair + White', d8Desc: 'Thick glasses cleanly removed and styled into a crisp school ID haircut on Pure Studio White.',
+        vidHeading: 'Docs &amp; Playable Video Walkthroughs', vidSub: 'Watch web-optimized HD video guides (&lt; 8 MB each) and read the complete illustrated documentation.',
+        v1Title: 'Download, Install &amp; Connect Google Flow', v1Desc: 'Unzip Snap Studio v1.3.0, load unpacked into Chrome, sign in to Google Flow, and generate with Nano Banana 3.',
+        v2Title: 'Upgrade Lite → Pro License Activation', v2Desc: 'Enter your CPS License Key in Liquid Glass Settings to unlock Gold ★ Pro unlimited generations.',
+        v3Title: 'Continuous Auto-Updates &amp; Safe Upgrades', v3Desc: 'Keep your extension automatically updated with new models, features, and patches while preserving your Pro key.',
+        btnOpenDocs: 'Open Full Docs + Playable Videos →',
+        priceHeading: 'Plans &amp; Pricing', priceSub: 'Hover over each 3D Liquid Glass card — start free with Snap Studio Lite (2/day) or upgrade to Pro for unlimited Nano Banana 3 generations and continuous free updates.',
         planFreeTag: 'Lite', freeQuotaTag: '2 Tasks / Day', planFreeTitle: 'Snap Studio Lite', freePrice: '$0', freeUnit: '/ 2 complete tasks every day',
-        planFreeDesc: 'Test the complete workflow from casual selfie input to saved portrait output without paying first — displays the yellow Lite badge in the header.',
-        pf1: '2 free completed AI portrait generations every day', pf2: 'Failed or cancelled runs never waste your daily quota',
-        pf3: 'Save &amp; print every finished result at 300 DPI', pf4: 'Unlimited local biometric cropping, 3D camera &amp; Light/Dark themes',
-        btnTryFree: 'Download Snap Studio Lite (.zip)',
+        planFreeDesc: 'Test the complete workflow from selfie input to 300 DPI print output using Nano Banana 3 without paying first.',
+        pf1: '2 free completed Nano Banana 3 generations every day', pf2: 'Failed or cancelled runs never consume daily quota',
+        pf3: 'Node View, 9:16 Portrait Mode &amp; 300 DPI print export', pf4: 'Free continuous updates &amp; GitHub patch sync',
+        btnTryFree: 'Download Snap Studio v1.3.0 (.zip)',
         discountTag: '25% OFF LAUNCH', planProTitle: 'Snap Studio Pro License', proPriceOld: '$10', proPriceNew: '$7.5', priceUnit: '/ Full License (Was $10)',
-        planProDesc: 'Unlimited daily ID &amp; passport portrait generations for photo shops, studios, and professionals — instantly upgrades your header badge to Gold ★ Pro.',
-        pp1: 'Unlimited AI portrait generations every day', pp2: 'All Suits, Uniforms, Hairstyles, Showroom Glasses &amp; Lighting modes',
-        pp3: 'No hardware ID lock — fast offline license key activation', pp4: 'Automatic live patches, updates &amp; Phum Digital support',
-        btnBuyTelegram: 'Subscribe ($7.5) on Telegram — Phum Digital',
-        linkSubGuide: 'How to Subscribe &amp; Activate in Docs →',
-        aboutTitle: 'About Snap Studio', aboutOwner: 'Owned &amp; Created by <strong>Chuob Piseth (Phum Digital)</strong>', aboutPageTag: 'About Application &amp; EULA',
-        btnContactTelegram: 'Contact Phum Digital on Telegram', btnReadInstall: 'Open Docs →',
-        aboutBody: '<strong>Snap Studio</strong> is an AI ID Photo Workstation Chrome Extension built for Cambodian and international official portrait standards. By combining a biometric framing HUD, real-time 3D 360° camera positioning, Google Flow &amp; Gemini AI portrait synthesis (wardrobe, hairstyles, showroom eyewear, lighting, backdrops), and 300 DPI print sheets (10×15 cm &amp; A4 PDF), it helps photo shops, offices, and everyday users produce compliant portraits in seconds. Inside the extension, click the <strong>About</strong> button anytime to inspect your active version, patch status, ownership notice, and user agreement.',
-        uaTitle: 'User Acceptance &amp; Terms of Use',
-        ua1: '<strong>Authorized Personal &amp; Studio Use:</strong> By installing or running Snap Studio, you agree to use it for lawful personal or authorized shop ID photo creation.',
-        ua2: '<strong>Snap Studio Lite &amp; Pro Licensing:</strong> Snap Studio Lite provides 2 completed daily outputs; failed runs do not consume quota. Pro unlocks unlimited daily runs without hardware-ID tracking.',
-        ua3: '<strong>Privacy &amp; Local Control:</strong> Source photos stay inside your own Chrome browser and Google Flow session — zero external portrait harvesting.',
-        ua4: '<strong>Ownership &amp; Integrity:</strong> Developed and owned exclusively by Chuob Piseth (Phum Digital). Cloning, reselling, or redistributing source code without permission is prohibited.',
-        aboutPageCardTitle: 'Built-in About Page &amp; Release Transparency',
-        ab1: '<strong>In-App About Application:</strong> View installed build version, applied live patches, ownership details, and full User Acceptance summary from any panel.',
-        ab2: '<strong>Khmer &amp; English Bilingual Experience:</strong> Full Kanit + Kantumruy Pro typography across Side Panel, Standalone Window, Crop HUD, Settings, and About pages.',
-        ab3: '<strong>Clean Auto-Updates:</strong> Check version &amp; live patches directly inside Settings with safe one-click extension reload.',
-        ab4: '<strong>Direct Support:</strong> Fast customer onboarding and license support directly via Phum Digital on Telegram (<code class="inline">@phum_digital</code>).',
+        planProDesc: 'Unlimited daily ID &amp; passport portrait generations for photo shops and creators — upgrades your badge to Gold ★ Pro immediately.',
+        pp1: 'Unlimited Nano Banana 3 / Pro / 2 AI generations daily', pp2: 'All 46 Outfits, 35 Hairstyles, 20 Glasses &amp; 8 Studio Lights',
+        pp3: 'No hardware ID lock — instant CPS key activation', pp4: 'Continuous free updates, new features &amp; Phum Digital support',
+        btnBuyTelegram: 'Subscribe ($7.5) on Telegram — Phum Digital', linkSubGuide: 'How to Subscribe &amp; Activate in Docs →',
+        aboutTitle: 'About Snap Studio v1.3.0', aboutOwner: 'Built &amp; Owned Exclusively by <strong>Chuob Piseth (Phum Digital)</strong>', btnContactTelegram: 'Contact Phum Digital',
+        aboutBody: '<strong>Snap Studio</strong> is a proprietary AI ID Photo Workstation Chrome Extension crafted by <strong>Chuob Piseth (Phum Digital)</strong>. Powered directly by <strong>Google Flow &amp; Gemini Nano Banana 3</strong> with continuous free updates, Liquid Glass Kantumruy Pro UI, Node View, 9:16 Portrait Mode, and 300 DPI print layout precision. Unauthorized copying, reverse engineering, or redistribution is strictly prohibited.',
         footerCopy: 'Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.'
       },
       km: {
-        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navDocs: 'ឯកសារ', navAbout: 'អំពីកម្មវិធី', navTelegram: 'Telegram', navDownload: 'ទាញយក',
-        heroBadge: 'ដំណើរការជាមួយ Google Flow &amp; Gemini AI',
-        heroTitle: 'Snap Studio — <span class="gradient-text">បង្កើតរូបថតអត្តសញ្ញាណស្ទូឌីយោ</span> ពីរូប Selfie ធម្មតា',
-        heroSubtitle: 'កែប្រែរូប Selfie ផ្អៀងៗឱ្យទៅជារូបថតអត្តសញ្ញាណត្រង់ស្មើស្អាត ជាមួយអាវធំ ឈុតសិស្ស ឯកសណ្ឋាននគរបាល ម៉ូតសក់ វ៉ែនតា កាមេរ៉ា 3D 360° និងប្លង់បោះពុម្ព 300 DPI ផ្ទាល់ក្នុង Chrome។',
-        ctaDownload: 'ទាញយក Extension v1.2.0 (.zip)', ctaDocsVideo: 'ឯកសារ + វីដេអូពន្យល់',
+        navHome: 'ទំព័រដើម', nav3d: '3D &amp; UI', navClothes: 'សម្លៀកបំពាក់', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navDocs: 'ឯកសារ', navAbout: 'អំពីកម្មវិធី', navTelegram: 'Telegram', navDownload: 'ទាញយក',
+        heroBadge: 'ភ្ជាប់ផ្ទាល់ Google Flow · Nano Banana 3 (Gemini AI ថ្មីបំផុត)',
+        heroTitle: 'Snap Studio <span class="gradient-text">v1.3.0</span> — ស្ទូឌីយោរូបថតអត្តសញ្ញាណ AI Liquid Glass',
+        heroSubtitle: 'កែប្រែរូប Selfie ធម្មតាឱ្យក្លាយជារូបថតអត្តសញ្ញាណ 300 DPI ដោយប្រើ <strong>Nano Banana 3</strong> ផ្ទាល់ក្នុង Google Flow — រួមមាន <strong>Node View</strong>, <strong>ទម្រង់បញ្ឈរ 9:16</strong>, <strong>សម្លៀកបំពាក់ 46 ម៉ូត</strong>, <strong>ម៉ូតសក់អាស៊ី 35 ម៉ូត</strong> និង <strong>ពន្លឺស្ទូឌីយោ 8 ម៉ូត</strong>។',
+        autoUpdateBadge: 'ធ្វើបច្ចុប្បន្នភាពជាប្រចាំ — ទទួលបានមុខងារថ្មីៗ និង Patch ដោយស្វ័យប្រវត្តិពី GitHub',
+        ctaDownload: 'ទាញយក Extension v1.3.0 (.zip)', ctaDocsVideo: 'ឯកសារ + វីដេអូពន្យល់',
         trialNote: '<span class="badge-lite">Lite</span> ២ រូប/ថ្ងៃ • <span class="badge-pro">★ Pro</span> គ្មានដែនកំណត់៖ 30,000 ៛ (តម្លៃដើម 40,000 ៛)',
-        tabStudio: 'វ៉ែនតា &amp; Light Mode', tabClothes: 'សម្លៀកបំពាក់', tab3d: 'កាមេរ៉ា 3D 360°', tabCrop: 'កាត់តម្រឹមមុខ', tabPrint: 'ប្លង់បោះពុម្ព 300 DPI',
-        vidHeading: 'ឯកសារណែនាំ និងវីដេអូពន្យល់ពេញលេញ', vidSub: 'ទស្សនាវីដេអូពន្យល់ច្បាស់ៗទំហំតូច (&lt; 8 MB) និងអានឯកសារណែនាំគ្រប់ជំហាន — ចាប់ពីការដំឡើង ការភ្ជាប់ Google Flow ការបើកកញ្ចប់ Pro និងការ Update។',
-        v1Title: 'ទាញយក ដំឡើង និងភ្ជាប់ Google Flow', v1Desc: 'ពន្លា Snap Studio v1.2.0, ដំឡើងចូល Chrome, ចូលគណនី Google Flow និងបង្កើតរូបថតដំបូងរបស់អ្នក។',
-        v2Title: 'ដំឡើងពី Lite ទៅអាជ្ញាប័ណ្ណ Pro', v2Desc: 'បញ្ចូលកូដ CPS License Key ក្នុង Settings ដើម្បីប្តូរស្លាកពី Lite ពណ៌លឿង ទៅ ★ Pro ពណ៌មាស គ្មានដែនកំណត់។',
-        v3Title: 'របៀប Update Snap Studio ដោយសុវត្ថិភាព', v3Desc: 'ដំឡើងកំណែថ្មីដោយរក្សាទុកអាជ្ញាប័ណ្ណ Pro គម្រោង និងការកំណត់ទាំងអស់ 100%។',
-        btnOpenDocs: 'បើកទំព័រ ឯកសារ + វីដេអូពន្យល់ពេញលេញ →',
-        featHeading: 'មុខងារស្ទូឌីយោពេញលេញទាំងអស់', featSub: 'ឧបករណ៍គ្រប់ជ្រុងជ្រោយសម្រាប់ហាងថតរូប សិស្ស មន្ត្រី និងអ្នកប្រើប្រាស់ទូទៅ ជាមួយបច្ចេកវិទ្យា Google Flow AI។',
-        ftHairTitle: 'កែម៉ូតសក់ស្អាតៗ', ftHairDesc: 'ជ្រើសម៉ូតសក់ខ្លីផ្លូវការ បួងសក់ ឬរក្សាសក់ដើម ដោយបើកត្រចៀក និងថ្ងាសច្បាស់តាមស្តង់ដារ។',
-        ftGlassesTitle: 'គ្រប់គ្រងវ៉ែនតា', ftGlassesDesc: 'រក្សាវ៉ែនតាដើម ដោះវ៉ែនតាចេញស្អាតសម្រាប់លិខិតឆ្លងដែន ឬបន្ថែមវ៉ែនតាកញ្ចក់ថ្លាផ្លូវការ។',
-        ftClothesTitle: 'អាវធំ ឈុតសិស្ស និងឯកសណ្ឋាន', ftClothesDesc: 'ប្តូរទៅជាអាវធំផ្លូវការ ឯកសណ្ឋានសិស្សសាលា ឯកសណ្ឋាននគរបាលជាតិ ឬបញ្ចូលរូបអាវផ្ទាល់ខ្លួន។',
-        ftBgTitle: 'ផ្ទៃខាងក្រោយខៀវ និងស', ftBgDesc: 'ចុចមួយដងប្តូរទៅពណ៌ខៀវលិខិតឆ្លងដែន (#0066CC) ពណ៌ស (#FFFFFF) ឬពណ៌តាមចិត្ត។',
-        ftCropTitle: 'កាត់តម្រឹមមុខ Biometric HUD', ftCropDesc: 'មានខ្នាត 3.5×4.5 cm, 4×6 cm, 3×4 cm, 2×3 cm ឬកំណត់ខ្លួនឯងជាមួយ Auto-Fit ស្វ័យប្រវត្តិ។',
-        ftPrintTitle: 'ប្លង់បោះពុម្ព 300 DPI', ftPrintDesc: 'តម្រៀបរូបលើក្រដាស 10×15 cm ឬ A4 PDF ជាមួយបន្ទាត់កាត់ និងគុណភាពច្បាស់ខ្លាំង។',
-        ftFlowTitle: 'Google Flow &amp; Gemini Auto-Pilot', ftFlowDesc: 'ដំណើរការក្នុង Chrome ដោយមិនបាច់ទិញ API Key ខាងក្រៅ ហើយរក្សាមុខមាត់ដើម 100%។',
-        ftUiTitle: 'ភាសាខ្មែរ/អង់គ្លេស &amp; Light/Dark', ftUiDesc: 'ប្រើអក្សរ Kanit និង Kantumruy Pro ច្បាស់ស្អាត មានផ្ទាំងចំហៀង ឬផ្ទាំង App ដាច់ដោយឡែក។',
-        demoHeading: 'ឧទាហរណ៍លទ្ធផល មុន និង ក្រោយ', demoSub: 'ពីរូបថត Selfie ធម្មតា ទៅជារូបថតអត្តសញ្ញាណផ្លូវការត្រង់ស្មើ ជាមួយឯកសណ្ឋាន និងផ្ទៃខាងក្រោយស្អាត។',
-        lblBefore: 'មុន (Selfie)', lblAfter: 'ក្រោយ (Studio AI)', lblUiMode: 'ផ្ទាំងបញ្ជា', lblHairUi: 'សក់ &amp; វ៉ែនតា', lblAttireUi: 'ឈុតខ្មែរ &amp; អាវធំ',
-        d1Title: 'សិស្ស • ឯកសណ្ឋានសិស្ស + ផ្ទៃខៀវ', d1Desc: 'ពីរូប Selfie ក្រៅផ្ទះ ទៅជារូបត្រង់ស្មើស្លៀកឯកសណ្ឋានសិស្សសាលាខ្មែរ និងផ្ទៃពណ៌ខៀវ។',
-        d2Title: 'មនុស្សពេញវ័យ • នគរបាលកម្ពុជា + ខៀវ', d2Desc: 'ពីរូប Selfie ធម្មតា ទៅជារូបថតផ្លូវការក្នុងឯកសណ្ឋាននគរបាលកម្ពុជា សក់រៀបរយ និងផ្ទៃខៀវ។',
-        d3Title: 'មនុស្សពេញវ័យ • ឈុតអាវធំ + ផ្ទៃស', d3Desc: 'ពីរូប Selfie អាវយឺត ទៅជាឈុតអាវធំពណ៌ខៀវចាស់ ក្រវ៉ាត់កផ្លូវការ និងផ្ទៃពណ៌សស្អាត។',
-        d4Title: 'លោកយាយ • អាវប៉ាក់ខ្មែរ + បួងសក់ + ខៀវ', d4Desc: 'ពីរូប Selfie ធម្មតា ទៅជារូបស្លៀកអាវសូត្របែបខ្មែរ បួងសក់រៀបរយ និងផ្ទៃពណ៌ខៀវផ្លូវការ។',
-        d5Title: 'មនុស្សពេញវ័យ • កាត់សក់ + វ៉ែនតា + ខៀវ', d5Desc: 'ពីរូប Selfie សក់រញ៉េរញ៉ៃ ទៅជាម៉ូតសក់ផ្លូវការ វ៉ែនតាគ្មានចំណាំងផ្លាត អាវធំខ្មៅ និងផ្ទៃខៀវ។',
-        d6Title: 'នារីឈុតខ្មែរ • ដោះវ៉ែនតា + បួងសក់ + ស', d6Desc: 'ដោះវ៉ែនតាចេញស្អាត បួងសក់បើកត្រចៀក ជាមួយអាវសូត្រខ្មែរ និងផ្ទៃពណ៌សស្អាត។',
-        d7Title: 'កុមារ (៧ ឆ្នាំ) • ឯកសណ្ឋានសិស្ស + ខៀវ', d7Desc: 'ពីរូប Selfie អាវយឺតខាងក្រៅ ទៅជារូបត្រង់ស្មើស្លៀកឯកសណ្ឋានសិស្សបឋមសិក្សា សក់រៀបរយ និងផ្ទៃពណ៌ខៀវ។',
-        d8Title: 'យុវវ័យ (១៧ ឆ្នាំ) • ដោះវ៉ែនតា + ម៉ូតសក់ + ស', d8Desc: 'ដោះវ៉ែនតាចេញស្អាត កែម៉ូតសក់សិស្សផ្លូវការបើកត្រចៀក និងថ្ងាសច្បាស់ ជាមួយផ្ទៃពណ៌សស្អាត។',
-        priceHeading: 'កញ្ចប់តម្លៃ Snap Studio Lite &amp; Pro', priceSub: 'ចាប់ផ្តើមប្រើ Snap Studio Lite ឥតគិតថ្លៃ ២ ដងក្នុង ១ ថ្ងៃ ឬទិញកញ្ចប់ Pro គ្មានដែនកំណត់ត្រឹម 30,000 ៛។',
+        tabMotion: '▶ ចលនាផ្ទាល់ Demo', tabNode: 'Node View', tabSettings: 'ការកំណត់ Liquid', tab3d: '3D 360°', tabPrint: 'បោះពុម្ព 300 DPI',
+        sim1Title: 'បញ្ចូលរូបភាពដើម', sim1Sub: 'អូស ឬជ្រើសរូប Selfie ធម្មតា',
+        sim2Title: 'ជ្រើសសម្លៀកបំពាក់', sim2Sub: 'អាវធំ / សូត្រខ្មែរ / ឯកសណ្ឋាន',
+        sim3Title: 'ជ្រើសម៉ូតសក់', sim3Sub: 'ម៉ូតសក់អាស៊ី ៣៥ ម៉ូតស្អាតៗ',
+        sim4Title: 'ដំណើរការ Google Flow', sim4Sub: 'ចលនា AI Nano Banana 3 ផ្ទាល់',
+        sim5Title: 'លទ្ធផលស្ទូឌីយោរួចរាល់', sim5Sub: '300 DPI · កាត់ស្វ័យប្រវត្តិ · បោះពុម្ព PDF',
+        autoThemePill: 'បង្ហាញ Light/Dark ស្វ័យប្រវត្តិ', autoThemeTitle: 'បច្ចេកវិទ្យា Liquid Glass — ប្តូរ Light &amp; Dark Mode ស្វ័យប្រវត្តិ',
+        autoThemeSub: 'មើលផ្ទាំងកម្មវិធីប្តូរយ៉ាងរលូនរវាង Light Mode ភ្លឺស្អាត និង Dark Mode ទំនើបពេលអូសចុះក្រោម។',
+        s3dHeading: 'ស្ទូឌីយោ Three.js 3D អន្តរកម្ម និងទម្រង់ថ្មី v1.3.0',
+        s3dSub: 'អូសបង្វិលម៉ូដែល 3D ខាងក្រោមដើម្បីសាកល្បងមុំកាមេរ៉ា និងពន្លឺស្ទូឌីយោផ្ទាល់ ព្រមទាំងស្វែងយល់ពីមុខងារថ្មីៗទាំងអស់។',
+        threeCardTitle: 'កាមេរ៉ា និងពន្លឺ 3D 360° អន្តរកម្ម (Three.js)',
+        newLightTitle: 'ម៉ូតពន្លឺស្ទូឌីយោពិត ៨ ប្រភេទ', newLightDesc: 'Soft Studio Even, High-Key Bright ID, Butterfly Beauty, Rembrandt Classic, Natural Daylight, Warm Golden 4000K, Crisp Cool 6000K និង Editorial Rim Glow។',
+        newHairTitle: 'ម៉ូតសក់អាស៊ីសាច់ស ៣៥ ម៉ូត (ម៉ូដែលតែមួយ)', newHairDesc: 'ម៉ូតសក់ប្រុស ១៥ ម៉ូត និងស្រី ២០ ម៉ូត ប្រើម៉ូដែលយុវវ័យអាស៊ីសាច់សតែម្នាក់គត់ ច្បាស់ និងស្រស់ស្អាត។',
+        newViewsTitle: 'Node View, ទម្រង់បញ្ឈរ 9:16 &amp; ផ្ទៃ 3D', newViewsDesc: 'ប្តូរ Classic ↔ Node View ជាមួយចលនា Flow ក្នុង Node ទម្រង់ 9:16 រុញពីក្រោមឡើងពេញអេក្រង់ និងម៉ូដែល 3D ផ្ទៃខាងក្រោយ។',
+        clothesHeading: 'បញ្ជីសម្លៀកបំពាក់ អាវធំ និងឯកសណ្ឋានទាំងអស់ (46 ម៉ូត)',
+        clothesSub: 'សម្លៀកបំពាក់ទាំងអស់ប្រើគំរូម៉ានីកាំងគ្មានមុខ ដើម្បីរក្សាមុខដើម 100% — និងអាចបញ្ចូលរូបអាវផ្ទាល់ខ្លួនបាន។',
+        clTabMale: 'សម្លៀកបំពាក់ប្រុស (23)', clTabFemale: 'សម្លៀកបំពាក់ស្រី (23)', clTabStudent: 'ឯកសណ្ឋានសិស្ស (7, 12, 18 ឆ្នាំ)',
+        clCat1: 'ឈុតប្រពៃណីខ្មែរ និងអាវសូត្រ', clCat2: 'មន្ត្រីរាជការ នគរបាល យោធា និងពេទ្យ', clCat3: 'សិស្សសាលា (7, 12, 18 ឆ្នាំ និងនិស្សិត)', clCat4: 'ឈុតអាជីវកម្ម ធនាគារ និងការិយាល័យ',
+        featHeading: 'មុខងារស្ទូឌីយោពេញលេញទាំងអស់', featSub: 'រចនាដោយ Liquid Glass ទំនើប ភ្ជាប់ផ្ទាល់ Nano Banana 3 លើ Google Flow និង Update ស្វ័យប្រវត្តិពី GitHub។',
+        ftNodeTitle: 'ផ្ទាំង Node View អន្តរកម្ម', ftNodeDesc: 'មើលលំហូរការងារពី រូបដើម → សម្លៀកបំពាក់/សក់/វ៉ែនតា → ផ្ទៃ/ពន្លឺ → Google Flow → លទ្ធផល ជាមួយចលនាផ្ទាល់។',
+        ftPortraitTitle: 'ទម្រង់បញ្ឈរ 9:16 (Portrait View)', ftPortraitDesc: 'ប្តូរ Window ↔ 9:16 ជាមួយរបារម៉ឺនុយខាងក្រោម រុញឡើងពេញអេក្រង់យ៉ាងរលូន និងរបារ Zoom នៅខាងក្រោម។',
+        ftFlowTitle: 'Nano Banana 3 ផ្ទាល់លើ Flow', ftFlowDesc: 'ដំណើរការផ្ទាល់ជាមួយម៉ូដែល Gemini Nano Banana 3, Pro និង 2 ថ្មីបំផុត ដោយគ្មានការទិញ API Key ខាងក្រៅ។',
+        ftAutoUpdTitle: 'ធ្វើបច្ចុប្បន្នភាពជាប្រចាំស្វ័យប្រវត្តិ', ftAutoUpdDesc: 'ពិនិត្យមុខងារថ្មី និង Patch ពី GitHub និង Phum Digital ដោយស្វ័យប្រវត្តិ ព្រមទាំង Reload Extension ងាយស្រួល។',
+        ftHairTitle: 'ម៉ូតសក់អាស៊ី ៣៥ ម៉ូត', ftHairDesc: 'ម៉ូតសក់ប្រុស ១៥ និងស្រី ២០ លើម៉ូដែលអាស៊ីវ័យក្មេងសាច់សតែម្នាក់ រួមទាំងបញ្ចូលម៉ូតសក់ផ្ទាល់ខ្លួន។',
+        ftGlassesTitle: 'វ៉ែនតា Showroom ២០ ម៉ូត', ftGlassesDesc: 'រក្សាវ៉ែនតាដើម ដោះវ៉ែនតាចេញស្អាត ឬសាកល្បងវ៉ែនតាកញ្ចក់ថ្លា Showroom ២០ ម៉ូត។',
+        ftCropTitle: 'កាត់រូប Biometric &amp; បោះពុម្ព 300 DPI', ftCropDesc: 'ខ្នាត 3.5×4.5 cm, 4×6 cm, 3×4 cm ជាក់លាក់ និងក្រដាស 10×15 cm / A4 គម្លាតកាត់ 2mm កម្រិត 300 DPI ពិត។',
+        ftLogTitle: 'ការកំណត់ Liquid Glass &amp; នាំចេញ .log', ftLogDesc: 'អក្សរ Kantumruy Pro ច្បាស់ស្អាត ប៊ូតុងភ្ជាប់ Flow ១ ចុច និងនាំចេញឯកសារ .log ផ្ញើជំនួយតាម Telegram។',
+        demoHeading: 'ឧទាហរណ៍លទ្ធផល មុន និង ក្រោយ', demoSub: 'ពីរូប Selfie ធម្មតា ទៅជារូបថតអត្តសញ្ញាណផ្លូវការត្រង់ស្មើ ជាមួយឯកសណ្ឋាន និងផ្ទៃខាងក្រោយស្អាត។',
+        lblBefore: 'មុន', lblAfter: 'ក្រោយ AI',
+        d1Title: 'សិស្ស • ឯកសណ្ឋានសិស្ស + ខៀវ', d1Desc: 'ពីរូប Selfie ក្រៅផ្ទះ ទៅជារូបត្រង់ស្មើស្លៀកឯកសណ្ឋានសិស្សខ្មែរ និងផ្ទៃខៀវ។',
+        d2Title: 'មនុស្សពេញវ័យ • នគរបាលកម្ពុជា + ខៀវ', d2Desc: 'ពីរូប Selfie ទៅជារូបផ្លូវការក្នុងឯកសណ្ឋាននគរបាលកម្ពុជា និងផ្ទៃខៀវ។',
+        d3Title: 'មនុស្សពេញវ័យ • ឈុតអាវធំ + ផ្ទៃស', d3Desc: 'ពីរូប Selfie អាវយឺត ទៅជាឈុតអាវធំខៀវចាស់ ក្រវ៉ាត់ក និងផ្ទៃពណ៌សស្អាត។',
+        d4Title: 'លោកយាយ • អាវសូត្រខ្មែរ + បួងសក់ + ខៀវ', d4Desc: 'ពីរូប Selfie ទៅជាអាវសូត្រខ្មែរ បួងសក់រៀបរយ និងផ្ទៃពណ៌ខៀវផ្លូវការ។',
+        d5Title: 'មនុស្សពេញវ័យ • កាត់សក់ + វ៉ែនតា + ខៀវ', d5Desc: 'កែម៉ូតសក់ផ្លូវការ វ៉ែនតាគ្មានចំណាំងផ្លាត អាវធំខ្មៅ និងផ្ទៃខៀវ។',
+        d6Title: 'នារីឈុតខ្មែរ • ដោះវ៉ែនតា + បួងសក់ + ស', d6Desc: 'ដោះវ៉ែនតាស្អាត បួងសក់បើកត្រចៀក ជាមួយអាវសូត្រខ្មែរ និងផ្ទៃពណ៌ស។',
+        d7Title: 'កុមារ (៧ ឆ្នាំ) • ឯកសណ្ឋានសិស្ស + ខៀវ', d7Desc: 'ពីរូប Selfie អាវយឺត ទៅជាឯកសណ្ឋានសិស្សបឋមសិក្សា សក់រៀបរយ និងផ្ទៃខៀវ។',
+        d8Title: 'យុវវ័យ (១៧ ឆ្នាំ) • ដោះវ៉ែនតា + ម៉ូតសក់ + ស', d8Desc: 'ដោះវ៉ែនតាស្អាត កែម៉ូតសក់សិស្សផ្លូវការ និងផ្ទៃពណ៌សស្អាត។',
+        vidHeading: 'ឯកសារណែនាំ និងវីដេអូពន្យល់', vidSub: 'ទស្សនាវីដេអូពន្យល់ HD ទំហំតូច (&lt; 8 MB) និងអានឯកសារណែនាំពេញលេញ។',
+        v1Title: 'ទាញយក ដំឡើង និងភ្ជាប់ Google Flow', v1Desc: 'ពន្លា Snap Studio v1.3.0 ដំឡើងចូល Chrome និងបង្កើតរូបជាមួយ Nano Banana 3។',
+        v2Title: 'ដំឡើងពី Lite ទៅអាជ្ញាប័ណ្ណ Pro', v2Desc: 'បញ្ចូលកូដ CPS ក្នុងការកំណត់ Liquid Glass ដើម្បីដោះសោ ★ Pro គ្មានដែនកំណត់។',
+        v3Title: 'ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិជាប្រចាំ', v3Desc: 'ទទួលបានម៉ូដែល និងមុខងារថ្មីៗស្វ័យប្រវត្តិ ដោយរក្សាអាជ្ញាប័ណ្ណ Pro 100%។',
+        btnOpenDocs: 'បើកទំព័រ ឯកសារ + វីដេអូពន្យល់ →',
+        priceHeading: 'កញ្ចប់តម្លៃ Snap Studio Lite &amp; Pro', priceSub: 'ដាក់ Mouse លើកាត 3D — ចាប់ផ្តើមប្រើ Lite ឥតគិតថ្លៃ ២ រូប/ថ្ងៃ ឬទិញ Pro គ្មានដែនកំណត់ រួមទាំង Update ថ្មីៗរហូត។',
         planFreeTag: 'Lite', freeQuotaTag: '២ ដង / ថ្ងៃ', planFreeTitle: 'Snap Studio Lite', freePrice: '0 ៛', freeUnit: '/ ២ រូបជោគជ័យរៀងរាល់ថ្ងៃ',
-        planFreeDesc: 'សាកល្បងពីរូប Selfie ដល់រូបសម្រេច និងរក្សាទុកបានដោយឥតគិតថ្លៃ — បង្ហាញស្លាក Lite ពណ៌លឿងនៅខាងលើ។',
-        pf1: 'បង្កើតរូប AI ជោគជ័យបាន ២ ដងរៀងរាល់ថ្ងៃ', pf2: 'បើបរាជ័យ ឬបោះបង់ មិនកាត់ចំនួនប្រចាំថ្ងៃទេ',
-        pf3: 'រក្សាទុក និងបោះពុម្ព 300 DPI រាល់រូបដែលជោគជ័យ', pf4: 'កាត់រូបគ្មានដែនកំណត់ + កាមេរ៉ា 3D + Light/Dark',
-        btnTryFree: 'ទាញយក Snap Studio Lite (.zip)',
-        discountTag: 'បញ្ចុះតម្លៃ 25%', planProTitle: 'អាជ្ញាប័ណ្ណ Snap Studio Pro', proPriceOld: '40,000 ៛', proPriceNew: '30,000 ៛', priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (តម្លៃដើម 40,000 ៛)',
-        planProDesc: 'បង្កើតរូបថត AI គ្មានដែនកំណត់ប្រចាំថ្ងៃ សម្រាប់ហាងថតរូប និងអ្នកជំនាញ — ប្តូរស្លាកទៅ ★ Pro ពណ៌មាសភ្លាមៗ។',
-        pp1: 'បង្កើតរូបថត AI គ្មានដែនកំណត់រៀងរាល់ថ្ងៃ', pp2: 'ប្រើគ្រប់ម៉ូតអាវ សក់ វ៉ែនតា Showroom និងពន្លឺស្ទូឌីយោ',
-        pp3: 'មិនជាប់ Hardware ID — បើកប្រើកូដអាជ្ញាប័ណ្ណបានលឿន', pp4: 'ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ + គាំទ្រពី Phum Digital',
-        btnBuyTelegram: 'ទិញអាជ្ញាប័ណ្ណ (30,000 ៛) តាម Telegram — Phum Digital',
-        linkSubGuide: 'មើលរបៀបទិញ និងដាក់កូដក្នុង ឯកសារ →',
-        aboutTitle: 'អំពីកម្មវិធី Snap Studio', aboutOwner: 'បង្កើត និងគ្រប់គ្រងដោយ <strong>Chuob Piseth (Phum Digital)</strong>', aboutPageTag: 'អំពីកម្មវិធី &amp; លក្ខខណ្ឌ',
-        btnContactTelegram: 'ទាក់ទង Phum Digital តាម Telegram', btnReadInstall: 'បើក ឯកសារ →',
-        aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណ AI ដែលរួមបញ្ចូលការកាត់រូបជាក់លាក់ កាមេរ៉ា 3D 360° Google Flow &amp; Gemini AI និងប្លង់បោះពុម្ព 300 DPI (10×15 cm / A4 PDF) សម្រាប់ហាងថតរូប ការិយាល័យ និងអ្នកប្រើប្រាស់ទូទៅ។ ក្នុងកម្មវិធី លោកអ្នកអាចចុចប៊ូតុង <strong>About</strong> ដើម្បីមើលកំណែប្រើប្រាស់ ព័ត៌មានម្ចាស់កម្មសិទ្ធិ និងលក្ខខណ្ឌអ្នកប្រើប្រាស់គ្រប់ពេល។',
-        uaTitle: 'ការយល់ព្រម និងលក្ខខណ្ឌអ្នកប្រើប្រាស់ (User Acceptance)',
-        ua1: '<strong>ការប្រើប្រាស់ស្របច្បាប់៖</strong> ការដំឡើង និងប្រើប្រាស់ Snap Studio គឺសម្រាប់បង្កើតរូបថតអត្តសញ្ញាណផ្ទាល់ខ្លួន ឬអាជីវកម្មហាងថតរូបស្របច្បាប់។',
-        ua2: '<strong>កញ្ចប់ Snap Studio Lite និង Pro៖</strong> Snap Studio Lite បាន ២ រូបជោគជ័យ/ថ្ងៃ (ការបរាជ័យមិនកាត់ចំនួនទេ)។ Pro ដោះសោគ្មានដែនកំណត់ដោយគ្មានការតាមដាន Hardware ID។',
-        ua3: '<strong>ឯកជនភាពទិន្នន័យ៖</strong> រូបថតដំណើរការផ្ទាល់ក្នុង Chrome និងគណនី Google Flow របស់អ្នកដោយគ្មានការរក្សាទុកលើម៉ាស៊ីនមេខាងក្រៅ។',
-        ua4: '<strong>កម្មសិទ្ធិផ្តាច់មុខ៖</strong> បង្កើតដោយលោក Chuob Piseth (Phum Digital)។ ហាមឃាត់ការចម្លង ក្លូន ឬចែកចាយឡើងវិញដោយគ្មានការអនុញ្ញាត។',
-        aboutPageCardTitle: 'ទំព័រ About ក្នុងកម្មវិធី និងតម្លាភាពកំណែថ្មី',
-        ab1: '<strong>ទំព័រ About ក្នុង Extension៖</strong> មើលលេខកំណែ កំណែ Patch ម្ចាស់កម្មសិទ្ធិ និងលក្ខខណ្ឌ User Acceptance ផ្ទាល់។',
-        ab2: '<strong>គាំទ្រភាសាខ្មែរ និងអង់គ្លេសពេញលេញ៖</strong> ប្រើពុម្ពអក្សរ Kanit &amp; Kantumruy Pro ច្បាស់ស្អាតគ្រប់ផ្ទាំង រួមទាំងផ្ទាំង About។',
-        ab3: '<strong>ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ៖</strong> ពិនិត្យកំណែថ្មី និង Reload Extension បានយ៉ាងងាយក្នុង Settings។',
-        ab4: '<strong>ជំនួយផ្ទាល់ពី Phum Digital៖</strong> ទាក់ទងជំនួយ និងទិញអាជ្ញាប័ណ្ណផ្ទាល់តាម Telegram (<code class="inline">@phum_digital</code>)។',
+        planFreeDesc: 'សាកល្បងពីរូប Selfie ដល់បោះពុម្ព 300 DPI ដោយប្រើ Nano Banana 3 ឥតគិតថ្លៃ។',
+        pf1: 'បង្កើតរូប Nano Banana 3 ជោគជ័យ ២ ដង/ថ្ងៃ', pf2: 'បើបរាជ័យ ឬបោះបង់ មិនកាត់ចំនួនប្រចាំថ្ងៃទេ',
+        pf3: 'ប្រើបាន Node View, 9:16 Portrait &amp; បោះពុម្ព 300 DPI', pf4: 'ទទួលបាន Update និង Patch ដោយឥតគិតថ្លៃ',
+        btnTryFree: 'ទាញយក Snap Studio v1.3.0 (.zip)',
+        discountTag: 'បញ្ចុះតម្លៃ 25%', planProTitle: 'អាជ្ញាប័ណ្ណ Snap Studio Pro', proPriceOld: '40,000 ៛', proPriceNew: '30,000 ៛', priceUnit: '/ អាជ្ញាប័ណ្ណពេញ (ដើម 40,000 ៛)',
+        planProDesc: 'បង្កើតរូប AI គ្មានដែនកំណត់សម្រាប់ហាងថតរូប និងអ្នកជំនាញ — ប្តូរស្លាកទៅ ★ Pro ពណ៌មាសភ្លាមៗ។',
+        pp1: 'បង្កើតរូប Nano Banana 3 / Pro / 2 គ្មានដែនកំណត់', pp2: 'ប្រើគ្រប់សម្លៀកបំពាក់ 46 ម៉ូត សក់ 35 វ៉ែនតា 20 និងពន្លឺ 8',
+        pp3: 'មិនជាប់ Hardware ID — បើកប្រើកូដ CPS ភ្លាមៗ', pp4: 'Update មុខងារថ្មីៗជាប្រចាំ + ជំនួយផ្ទាល់ពី Phum Digital',
+        btnBuyTelegram: 'ទិញអាជ្ញាប័ណ្ណ (30,000 ៛) តាម Telegram — Phum Digital', linkSubGuide: 'មើលរបៀបទិញ និងដាក់កូដក្នុង ឯកសារ →',
+        aboutTitle: 'អំពីកម្មវិធី Snap Studio v1.3.0', aboutOwner: 'បង្កើត និងគ្រប់គ្រងផ្តាច់មុខដោយ <strong>Chuob Piseth (Phum Digital)</strong>', btnContactTelegram: 'ទាក់ទង Phum Digital',
+        aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណ AI បង្កើតដោយ <strong>Chuob Piseth (Phum Digital)</strong>។ ភ្ជាប់ផ្ទាល់ជាមួយ <strong>Google Flow &amp; Gemini Nano Banana 3</strong> មានការ Update មុខងារថ្មីៗជាប្រចាំ ផ្ទាំង Liquid Glass អក្សរ Kantumruy Pro ទម្រង់ Node View និង 9:16 Portrait។ ហាមឃាត់ការចម្លង ឬ Reverse Engineer ដោយគ្មានការអនុញ្ញាត។',
         footerCopy: 'រក្សាសិទ្ធិ © 2026 Chuob Piseth (Phum Digital)។'
       }
     };
@@ -1791,12 +1928,13 @@
       });
       btnEn.classList.toggle('active', lang === 'en');
       btnKm.classList.toggle('active', lang === 'km');
-      try { localStorage.setItem('snap_landing_lang', lang); } catch { }
+      try { localStorage.setItem('snap_landing_lang', lang); } catch {}
     }
     btnEn.addEventListener('click', () => applyLang('en'));
     btnKm.addEventListener('click', () => applyLang('km'));
-    try { if (localStorage.getItem('snap_landing_lang') === 'km') applyLang('km'); } catch { }
+    try { if (localStorage.getItem('snap_landing_lang') === 'km') applyLang('km'); } catch {}
 
+    // Live version sync
     fetch('./version.json').then(r => r.ok ? r.json() : null).then(v => {
       if (v && v.version) {
         document.getElementById('versionPill').textContent = 'v' + v.version;
@@ -1805,7 +1943,169 @@
           document.getElementById('navDownloadBtn').setAttribute('href', currentDownloadUrl);
         }
       }
-    }).catch(() => { });
+    }).catch(() => {});
+  </script>
+
+  <!-- Interactive Three.js 3D Studio Portrait & Lighting Rig -->
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+    const mount = document.getElementById('threeStudioMount');
+    if (mount) {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, mount.clientWidth / mount.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.35, 4.4);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(mount.clientWidth, mount.clientHeight);
+      mount.appendChild(renderer.domElement);
+
+      // Studio 3-point lighting rig
+      const amb = new THREE.AmbientLight(0xffffff, 0.72);
+      scene.add(amb);
+      const keyLight = new THREE.DirectionalLight(0xfff8f0, 1.45);
+      keyLight.position.set(2.4, 3.2, 3.6);
+      scene.add(keyLight);
+      const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.85);
+      fillLight.position.set(-2.6, 1.4, 2.8);
+      scene.add(fillLight);
+      const rimLight = new THREE.PointLight(0x22d3ee, 1.2, 12);
+      rimLight.position.set(0, 2.2, -2.5);
+      scene.add(rimLight);
+
+      // Stylized clean porcelain 3D Studio Bust Mannequin + Tailored Suit Collar
+      const rig = new THREE.Group();
+      scene.add(rig);
+
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf6dfd0, roughness: 0.42, metalness: 0.04 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x181c28, roughness: 0.45, metalness: 0.12 });
+      const suitMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.62, metalness: 0.08 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.55 });
+      const tieMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.35, metalness: 0.15 });
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.62, 48, 48), skinMat);
+      head.scale.set(0.88, 1.08, 0.92);
+      head.position.set(0, 0.72, 0);
+      rig.add(head);
+
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.645, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.54), hairMat);
+      hairCap.scale.set(0.91, 1.07, 0.95);
+      hairCap.position.set(0, 0.77, -0.02);
+      rig.add(hairCap);
+
+      const earGeo = new THREE.SphereGeometry(0.12, 24, 24);
+      const leftEar = new THREE.Mesh(earGeo, skinMat);
+      leftEar.scale.set(0.55, 1.15, 0.75);
+      leftEar.position.set(-0.54, 0.68, -0.02);
+      const rightEar = leftEar.clone();
+      rightEar.position.x = 0.54;
+      rig.add(leftEar, rightEar);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.45, 32), skinMat);
+      neck.position.set(0, 0.08, -0.02);
+      rig.add(neck);
+
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.96, 1.15, 40), suitMat);
+      torso.scale.set(1.18, 1, 0.52);
+      torso.position.set(0, -0.68, -0.02);
+      rig.add(torso);
+
+      const shirtV = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.68, 4), shirtMat);
+      shirtV.rotation.z = Math.PI;
+      shirtV.rotation.y = Math.PI / 4;
+      shirtV.scale.set(1, 1, 0.38);
+      shirtV.position.set(0, -0.36, 0.25);
+      rig.add(shirtV);
+
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.55, 0.06), tieMat);
+      tie.position.set(0, -0.5, 0.34);
+      rig.add(tie);
+
+      // Subtle floating studio orbit ring
+      const ringGeo = new THREE.TorusGeometry(1.42, 0.012, 16, 80);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 });
+      const orbitRing = new THREE.Mesh(ringGeo, ringMat);
+      orbitRing.rotation.x = Math.PI / 2.25;
+      orbitRing.position.y = -0.25;
+      scene.add(orbitRing);
+
+      let targetYaw = 0;
+      let targetPitch = 0.04;
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
+
+      const onDown = (x, y) => { isDragging = true; prevX = x; prevY = y; };
+      const onMove = (x, y) => {
+        if (!isDragging) return;
+        targetYaw += (x - prevX) * 0.012;
+        targetPitch = Math.max(-0.45, Math.min(0.45, targetPitch + (y - prevY) * 0.008));
+        prevX = x; prevY = y;
+      };
+      const onUp = () => { isDragging = false; };
+
+      mount.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onUp);
+      mount.addEventListener('touchstart', (e) => onDown(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => { if (isDragging && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      window.addEventListener('touchend', onUp);
+
+      document.querySelectorAll('[data-3d-angle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-3d-angle], [data-3d-light]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          targetYaw = parseFloat(btn.getAttribute('data-3d-angle') || '0');
+          targetPitch = 0.04;
+          amb.intensity = 0.72; keyLight.intensity = 1.45; fillLight.intensity = 0.85; rimLight.intensity = 1.2;
+        });
+      });
+
+      document.querySelectorAll('[data-3d-light]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-3d-angle], [data-3d-light]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.getAttribute('data-3d-light');
+          if (mode === 'rembrandt') {
+            amb.intensity = 0.28; keyLight.position.set(-3.2, 2.8, 2.2); keyLight.intensity = 2.1; fillLight.intensity = 0.25; rimLight.intensity = 0.6;
+          } else {
+            amb.intensity = 0.42; keyLight.position.set(1.2, 2.2, 3.0); keyLight.intensity = 1.15; fillLight.intensity = 0.45; rimLight.intensity = 3.8;
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-3d-bg]').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const hex = dot.getAttribute('data-3d-bg');
+          mount.style.background = hex === '#F8FAFC'
+            ? 'radial-gradient(circle at 50% 35%, #FFFFFF 0%, #E2E8F0 100%)'
+            : hex;
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (!mount.clientWidth || !mount.clientHeight) return;
+        camera.aspect = mount.clientWidth / mount.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(mount.clientWidth, mount.clientHeight);
+      });
+
+      let t = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        t += 0.01;
+        if (!isDragging) {
+          rig.rotation.y += (targetYaw + Math.sin(t * 0.7) * 0.08 - rig.rotation.y) * 0.08;
+        } else {
+          rig.rotation.y += (targetYaw - rig.rotation.y) * 0.16;
+        }
+        rig.rotation.x += (targetPitch - rig.rotation.x) * 0.1;
+        orbitRing.rotation.z = t * 0.45;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
   </script>
 </body>
 

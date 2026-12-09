@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.2.0-p1",
+  "patchVersion": "1.3.0-p1",
   "minAppVersion": "1.1.0",
-  "publishedAt": "2026-12-09",
-  "notes": "Snap Studio v1.2.0 — Light Mode default with separated Header/Canvas/Sidebar UI, Snap Studio Lite (yellow) & Pro (gold) tier badges, Luxury Showroom Eyewear (Male & Female), Real-Time White 3D 360° Camera & Framing Mannequin, Kid 7/12/18y Student Uniforms, Soft Left/Right Studio Lighting + Eye Catchlights, Sticky Left Toolbar, and Documentary + Video Explain portal.",
+  "publishedAt": "2026-12-10",
+  "notes": "Snap Studio v1.3.0 — Interactive Node View with in-node Google Flow live motion & double-click previews, 9:16 Vertical Portrait View with bottom menu dock & full-screen bottom-to-up slide sheet, pointer-anchored center zoom, Liquid Glass Kantumruy Pro Settings with official Google Flow & SVGL logos + Nano Banana 3/Pro/2 banana icons, 1-click Connect Flow, 300 DPI 2mm cut-gap defaults, .log diagnostics export, 3D cartoon dynamic backdrops, single-model fair-skinned Asian hairstyles (15M/20F), 8 real studio lighting styles, and Nano Banana 3 attachment stability fixes.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
