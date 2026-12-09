@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentary &amp; Video Explain — Snap Studio v1.2.0 | Phum Digital</title>
+  <title>Documentary + Video Guide — Snap Studio v1.2.0 | Phum Digital</title>
   <link rel="canonical" href="https://snap-studio.phumdigital.org/docs.html" />
   <link rel="icon" type="image/svg+xml" href="./assets/snap-studio-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@300;400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@300;400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     /* Theme Switch */
     .pf-theme-switch {
@@ -46,21 +49,32 @@
       width: var(--pf-circle-container-diameter); height: var(--pf-circle-container-diameter);
       background-color: rgba(255,255,255,0.1); position: absolute;
       left: var(--pf-circle-container-offset); top: var(--pf-circle-container-offset);
-      border-radius: var(--pf-container-radius); display: flex; transition: var(--pf-circle-transition); pointer-events: none;
+      border-radius: var(--pf-container-radius);
+      box-shadow: inset 0 0 0 3.375em rgba(255,255,255,0.1), 0 0 0 0.625em rgba(255,255,255,0.1), 0 0 0 1.25em rgba(255,255,255,0.1);
+      display: flex; transition: var(--pf-circle-transition); pointer-events: none;
     }
     .pf-theme-switch__sun-moon-container {
       pointer-events: auto; position: relative; z-index: 2;
       width: var(--pf-sun-moon-diameter); height: var(--pf-sun-moon-diameter);
       margin: auto; border-radius: var(--pf-container-radius); background-color: var(--pf-sun-bg);
+      box-shadow: 0.062em 0.062em 0.062em 0em rgba(254,255,239,0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
       overflow: hidden; transition: var(--pf-transition);
     }
-    .pf-theme-switch__moon { transform: translateX(100%); width: 100%; height: 100%; background-color: var(--pf-moon-bg); border-radius: inherit; transition: var(--pf-transition); position: relative; }
-    .pf-theme-switch__spot { position: absolute; top: 0.75em; left: 0.312em; width: 0.75em; height: 0.75em; border-radius: var(--pf-container-radius); background-color: var(--pf-spot-color); }
+    .pf-theme-switch__moon {
+      transform: translateX(100%); width: 100%; height: 100%; background-color: var(--pf-moon-bg);
+      border-radius: inherit; transition: var(--pf-transition); position: relative;
+    }
+    .pf-theme-switch__spot { position: absolute; top: 0.75em; left: 0.312em; width: 0.75em; height: 0.75em; border-radius: 999px; background-color: var(--pf-spot-color); }
+    .pf-theme-switch__spot:nth-of-type(2) { width: 0.375em; height: 0.375em; top: 0.937em; left: 1.375em; }
+    .pf-theme-switch__spot:nth-last-of-type(3) { width: 0.25em; height: 0.25em; top: 0.312em; left: 0.812em; }
     .pf-theme-switch__clouds {
-      width: 1.25em; height: 1.25em; background-color: var(--pf-clouds-color); border-radius: var(--pf-container-radius);
-      position: absolute; bottom: -0.625em; left: 0.312em;
-      box-shadow: 0.937em 0.312em var(--pf-clouds-color), 2.187em 0 var(--pf-clouds-color), 3.625em -0.062em var(--pf-clouds-color);
+      width: 1.25em; height: 1.25em; background-color: var(--pf-clouds-color);
+      border-radius: 999px; position: absolute; bottom: -0.625em; left: 0.312em;
+      box-shadow: 0.937em 0.312em var(--pf-clouds-color), -0.312em -0.312em var(--pf-back-clouds-color), 1.437em 0.375em var(--pf-clouds-color), 2.187em 0 var(--pf-clouds-color), 2.937em 0.312em var(--pf-clouds-color), 3.625em -0.062em var(--pf-clouds-color);
       transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+    }
+    .pf-theme-switch__stars-container {
+      position: absolute; color: var(--pf-stars-color); top: -100%; left: 0.312em; width: 2.75em; transition: var(--pf-transition);
     }
     .pf-theme-switch__checkbox:checked + .pf-theme-switch__container { background-color: var(--pf-container-night-bg); }
     .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__circle-container {
@@ -68,157 +82,273 @@
     }
     .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__moon { transform: translate(0); }
     .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__clouds { bottom: -4.062em; }
+    .pf-theme-switch__checkbox:checked + .pf-theme-switch__container .pf-theme-switch__stars-container { top: 50%; transform: translateY(-50%); }
 
-    :root {
-      --bg: #EEF3F9;
+    :root, html[data-theme="light"] {
+      --bg: #F1F5F9;
       --nav-bg: rgba(255, 255, 255, 0.94);
       --surface: #FFFFFF;
       --surface-soft: #F8FAFC;
-      --border: #CBD5E1;
+      --border: #E2E8F0;
       --text: #0F172A;
       --muted: #475569;
       --cyan: #0284C7;
       --indigo: #4F46E5;
-      --card-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+      --emerald: #059669;
+      --card-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
       --pill-bg: rgba(2, 132, 199, 0.1);
       --pill-text: #0369A1;
       --pill-border: rgba(2, 132, 199, 0.28);
+      --glow-1: rgba(99, 102, 241, 0.11);
+      --glow-2: rgba(6, 182, 212, 0.11);
     }
     html[data-theme="dark"] {
       --bg: #03040A;
-      --nav-bg: rgba(6, 8, 18, 0.88);
-      --surface: rgba(14, 17, 34, 0.9);
-      --surface-soft: rgba(255, 255, 255, 0.05);
+      --nav-bg: rgba(6, 8, 18, 0.86);
+      --surface: rgba(14, 17, 34, 0.88);
+      --surface-soft: rgba(255, 255, 255, 0.045);
       --border: rgba(255, 255, 255, 0.12);
       --text: #F8FAFC;
       --muted: #94A3B8;
       --cyan: #22D3EE;
       --indigo: #818CF8;
-      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
+      --emerald: #34D399;
+      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
       --pill-bg: rgba(34, 211, 238, 0.12);
       --pill-text: #22D3EE;
       --pill-border: rgba(34, 211, 238, 0.34);
+      --glow-1: rgba(99, 102, 241, 0.24);
+      --glow-2: rgba(6, 182, 212, 0.2);
     }
-    * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
     body {
       margin: 0; font-family: 'Kanit', 'Kantumruy Pro', system-ui, sans-serif;
       background-color: var(--bg); color: var(--text); line-height: 1.65;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    .ambient-bg {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, var(--glow-1) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, var(--glow-2) 0%, transparent 42%);
+    }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    .nav .container { max-width: 1280px; }
 
-    /* Nav */
-    .nav { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(20px); background: var(--nav-bg); border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 12px; padding: 8px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; white-space: nowrap; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(20px); background: var(--nav-bg); border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 10px; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; flex-shrink: 0; white-space: nowrap; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; }
     .nav-links { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-    .nav-links a { padding: 7px 11px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface-soft); }
-    .nav-links a.active { color: var(--cyan); font-weight: 700; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: all 0.2s; }
+    .nav-links a:hover { color: var(--text); background: var(--surface-soft); }
+    .nav-links a.active {
+      color: var(--indigo); background: rgba(79, 70, 229, 0.11);
+      border: 1px solid rgba(79, 70, 229, 0.28); font-weight: 700;
+    }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    @media (max-width: 1040px) {
+      .nav-inner { flex-wrap: wrap; }
+      .nav-links { order: 3; width: 100%; padding-top: 4px; }
+    }
+
     .lang-group { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); gap: 3px; }
     .lang-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 9px; border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
     .lang-btn.active { background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFF; }
-    .pill-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--pill-border); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; border: 1px solid transparent; cursor: pointer; font-family: inherit; white-space: nowrap; }
-    .btn-primary { background: linear-gradient(135deg, #4F46E5, #06B6D4); color: #FFF; box-shadow: 0 8px 22px rgba(6, 182, 212, 0.3); }
-    .badge-lite { background: linear-gradient(135deg, #FEF08A, #FACC15); color: #422006; border: 1px solid #EAB308; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .badge-pro { background: linear-gradient(135deg, #FEF3C7, #F59E0B, #B45309); color: #FFF; border: 1px solid #FDE68A; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .pill-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--pill-border); white-space: nowrap; }
+    .badge-lite {
+      display: inline-flex; align-items: center; font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, #FEF08A 0%, #FACC15 100%);
+      color: #713F12; border: 1px solid #CA8A04; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .badge-pro {
+      display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, #FEF3C7 0%, #F59E0B 55%, #B45309 100%);
+      color: #451A03; border: 1px solid #D97706; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 13.5px; border: 1px solid transparent; cursor: pointer; font-family: inherit; white-space: nowrap; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #4F46E5, #0EA5E9, #06B6D4); color: #FFF; box-shadow: 0 8px 22px rgba(6, 182, 212, 0.3); }
+    .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-telegram { background: rgba(34, 158, 217, 0.14); border-color: rgba(34, 158, 217, 0.4); color: #0284C7; }
+    html[data-theme="dark"] .btn-telegram { color: #7DD3FC; }
 
     /* Hero */
-    .doc-hero { padding: 44px 0 28px; text-align: center; }
-    .doc-hero h1 { font-size: clamp(28px, 4.4vw, 44px); margin: 12px auto 10px; font-weight: 800; line-height: 1.15; }
-    .gradient-text { background: linear-gradient(95deg, #0284C7, #4F46E5, #F97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .doc-hero p { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 15px; }
+    .hero { padding: 40px 0 24px; text-align: center; }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); margin: 12px auto 10px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+    .gradient-text { background: linear-gradient(95deg, #22D3EE, #4F46E5, #06B6D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); max-width: 760px; margin: 0 auto 20px; font-size: 15.5px; }
+    .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-    /* Featured Interactive Video Theater */
-    .theater-grid {
-      display: grid; grid-template-columns: 1.65fr 1fr; gap: 20px;
+    /* Video Theater */
+    .theater-wrap {
       background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-      padding: 20px; box-shadow: var(--card-shadow); margin-bottom: 36px;
+      padding: 20px; box-shadow: var(--card-shadow); margin-bottom: 34px;
     }
-    @media (max-width: 960px) { .theater-grid { grid-template-columns: 1fr; } }
+    .theater-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .theater-grid { grid-template-columns: 1fr; } }
+
     .video-stage {
-      border-radius: 18px; overflow: hidden; background: #0B1120;
-      border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+      background: #070B14; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
     }
-    .video-stage video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-    .video-meta { padding: 14px 16px; background: var(--surface-soft); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .video-meta h2 { margin: 0; font-size: 17px; font-weight: 700; }
-    .video-meta p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-    .playlist { display: flex; flex-direction: column; gap: 12px; }
-    .playlist-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); margin: 0 0 2px; }
+    .video-stage video { width: 100%; display: block; aspect-ratio: 16/9; background: #000; }
+    .video-caption {
+      padding: 14px 16px; background: var(--surface-soft); border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .video-caption h3 { margin: 0; font-size: 16.5px; font-weight: 700; }
+    .video-caption p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    .playlist { display: flex; flex-direction: column; gap: 10px; }
+    .playlist-head { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
     .video-card {
-      display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center;
-      padding: 10px; border-radius: 16px; background: var(--surface-soft);
-      border: 1.5px solid var(--border); cursor: pointer; text-align: left; font-family: inherit;
-      color: var(--text); transition: all 0.2s ease;
+      display: flex; gap: 12px; align-items: center; text-align: left;
+      padding: 10px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: var(--surface-soft); cursor: pointer; font-family: inherit; color: var(--text);
+      transition: all 0.2s ease;
     }
     .video-card:hover { border-color: var(--cyan); transform: translateY(-1px); }
     .video-card.active {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.10), rgba(6, 182, 212, 0.10));
-      border-color: var(--cyan); box-shadow: 0 6px 20px rgba(2, 132, 199, 0.14);
+      border-color: var(--indigo); background: rgba(79, 70, 229, 0.09);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.14);
     }
-    .thumb-wrap { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 16/9; background: #0F172A; }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-thumb { position: relative; width: 112px; height: 64px; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: #0F172A; }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .play-dot {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(15, 23, 42, 0.35); color: #FFF; font-size: 16px;
+      background: rgba(15, 23, 42, 0.35); color: #FFF; font-size: 18px;
     }
-    .vc-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
-    .vc-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-    .vc-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
-    .vc-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--pill-bg); color: var(--pill-text); }
+    .video-meta h4 { margin: 0 0 3px; font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+    .video-meta p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .size-chip {
+      display: inline-block; margin-top: 4px; font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 700; color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12); padding: 1px 7px; border-radius: 999px;
+    }
 
-    /* Documentary Layout with Sticky Sidebar TOC */
-    .doc-layout { display: grid; grid-template-columns: 260px 1fr; gap: 26px; align-items: start; margin-bottom: 56px; }
-    @media (max-width: 960px) { .doc-layout { grid-template-columns: 1fr; } }
-    .doc-toc {
-      position: sticky; top: 84px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 18px; box-shadow: var(--card-shadow);
-    }
-    .doc-toc h3 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
-    .doc-toc a {
-      display: block; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      color: var(--muted); transition: 0.15s;
-    }
-    .doc-toc a:hover { background: var(--surface-soft); color: var(--text); }
+    /* Docs Layout */
+    .docs-layout { display: grid; grid-template-columns: 270px 1fr; gap: 24px; align-items: start; margin-bottom: 56px; }
+    @media (max-width: 960px) { .docs-layout { grid-template-columns: 1fr; } }
 
-    .doc-sections { display: flex; flex-direction: column; gap: 22px; }
-    .doc-article {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-      padding: 26px; box-shadow: var(--card-shadow); scroll-margin-top: 86px;
+    .toc {
+      position: sticky; top: 82px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; box-shadow: var(--card-shadow);
     }
-    .doc-article h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .doc-article h3 { margin: 18px 0 8px; font-size: 16px; font-weight: 700; }
-    .doc-article p, .doc-article li { font-size: 14px; color: var(--muted); }
-    .doc-article strong { color: var(--text); }
-    .step-num {
-      display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
-      border-radius: 10px; background: linear-gradient(135deg, #4F46E5, #06B6D4);
-      color: #FFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+    .toc h3 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .toc a {
+      display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; color: var(--muted); transition: all 0.15s;
     }
-    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
-    .mini-card { padding: 14px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); }
-    .mini-card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--text); }
-    .mini-card p { margin: 0; font-size: 12.5px; }
-    .inline-video-btn {
-      display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
-      padding: 8px 14px; border-radius: 10px; background: linear-gradient(135deg, #F97316, #F59E0B);
-      color: #FFF; font-size: 12.5px; font-weight: 700; border: none; cursor: pointer; font-family: inherit;
-      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.3);
+    .toc a:hover { color: var(--indigo); background: var(--surface-soft); }
+    .toc-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 21px; height: 21px; border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 700; background: var(--surface-soft); border: 1px solid var(--border);
+      color: var(--cyan); flex-shrink: 0;
     }
+
+    .doc-stack { display: flex; flex-direction: column; gap: 24px; }
+    .doc-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 28px; box-shadow: var(--card-shadow); scroll-margin-top: 84px;
+    }
+    .doc-header {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .doc-title-row { display: flex; align-items: center; gap: 12px; }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+      border-radius: 12px; background: linear-gradient(135deg, #4F46E5, #06B6D4);
+      color: #FFF; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+    .doc-card h2 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .doc-subtitle { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
+    .doc-card h3 { margin: 18px 0 8px; font-size: 16px; font-weight: 700; color: var(--indigo); }
+    .doc-card p, .doc-card li { color: var(--muted); font-size: 14.5px; }
+    .doc-card strong { color: var(--text); }
+    .doc-card ol, .doc-card ul { padding-left: 20px; margin: 8px 0 14px; display: flex; flex-direction: column; gap: 7px; }
+
     code.inline {
-      font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 2px 6px;
-      border-radius: 6px; background: var(--pill-bg); color: var(--pill-text);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 2px 7px;
+      border-radius: 6px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--cyan);
     }
+
+    .watch-link {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(6,182,212,0.12));
+      border: 1px solid rgba(79,70,229,0.3); color: var(--indigo);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .watch-link:hover { background: rgba(79,70,229,0.2); }
+
+    /* Real Screenshot Frame */
+    .shot-figure {
+      margin: 16px 0 6px; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface-soft);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    .shot-figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+    .shot-figure figcaption {
+      padding: 10px 14px; font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+    .info-box {
+      padding: 16px 18px; border-radius: 16px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .info-box h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .info-box p, .info-box li { font-size: 13.5px; margin: 0; }
+
+    .chrome-bar-mock {
+      background: #0F172A; color: #F8FAFC; border-radius: 16px; padding: 16px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.25); font-size: 13px;
+    }
+    .chrome-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.12); gap: 8px; flex-wrap: wrap; }
+    .chrome-btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .chrome-pill { padding: 5px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.5); color: #7DD3FC; font-weight: 700; font-size: 12px; }
+
+    .callout-tip {
+      margin-top: 14px; padding: 12px 16px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 13.5px; color: var(--text);
+    }
+    .callout-warn {
+      margin-top: 14px; padding: 12px 16px; border-radius: 14px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 13.5px; color: var(--text);
+    }
+
+    /* Lightbox for full-screen screenshot zoom */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+      background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(8px); padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 14px; box-shadow: 0 24px 80px rgba(0,0,0,0.6); }
+
     footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 13px; }
   </style>
 </head>
+
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
   <nav class="nav">
     <div class="container nav-inner">
       <a href="./index.html" class="brand">
@@ -232,204 +362,572 @@
         <a href="./index.html#features" data-i18n="navFeatures">Features</a>
         <a href="./index.html#demos" data-i18n="navDemos">Before &amp; After</a>
         <a href="./index.html#pricing" data-i18n="navPricing">Pricing</a>
-        <a href="./install.html" data-i18n="navInstall">How to Install</a>
+        <a href="./index.html#subscribe" data-i18n="navSubscribe">How to Subscribe</a>
         <a href="./docs.html" class="active" data-i18n="navDocs">Documentary + Video</a>
+        <a href="./index.html#about" data-i18n="navAbout">About</a>
       </div>
 
       <div class="nav-actions">
-        <div class="lang-group" role="group">
-          <button class="lang-btn active" id="btnLangEn" type="button"><span>EN</span></button>
-          <button class="lang-btn" id="btnLangKm" type="button"><span>ខ្មែរ</span></button>
+        <div class="lang-group" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" id="btnLangEn" type="button">
+            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px"><rect width="36" height="24" fill="#fff"/><g fill="#B22234"><rect y="0" width="36" height="2"/><rect y="4" width="36" height="2"/><rect y="8" width="36" height="2"/><rect y="12" width="36" height="2"/><rect y="16" width="36" height="2"/><rect y="20" width="36" height="2"/></g><rect width="16" height="13" fill="#3C3B6E"/></svg>
+            <span>EN</span>
+          </button>
+          <button class="lang-btn" id="btnLangKm" type="button">
+            <svg viewBox="0 0 36 24" width="18" height="12" style="border-radius:2px"><rect width="36" height="24" fill="#032EA1"/><rect y="6" width="36" height="12" fill="#E00025"/><path d="M11 16h14v1.5H11zm1.5-4.5h11V16h-11zm4.5-3.5 1-2 1 2v3.5h-2z" fill="#fff"/></svg>
+            <span>ខ្មែរ</span>
+          </button>
         </div>
 
-        <label class="pf-theme-switch" title="Toggle Light / Dark Mode">
+        <label class="pf-theme-switch" title="Toggle Dark / Light Mode">
           <input type="checkbox" class="pf-theme-switch__checkbox" id="themeToggle" />
           <div class="pf-theme-switch__container">
             <div class="pf-theme-switch__clouds"></div>
+            <div class="pf-theme-switch__stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688Z" fill="currentColor"></path>
+              </svg>
+            </div>
             <div class="pf-theme-switch__circle-container">
               <div class="pf-theme-switch__sun-moon-container">
-                <div class="pf-theme-switch__moon"><div class="pf-theme-switch__spot"></div></div>
+                <div class="pf-theme-switch__moon">
+                  <div class="pf-theme-switch__spot"></div>
+                  <div class="pf-theme-switch__spot"></div>
+                  <div class="pf-theme-switch__spot"></div>
+                </div>
               </div>
             </div>
           </div>
         </label>
 
-        <a class="btn btn-primary" href="./downloads/snap-studio-v1.2.0.zip" download="snap-studio-v1.2.0.zip" data-i18n="navDownload">Download v1.2.0</a>
+        <a class="btn btn-telegram" href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="padding:8px 13px;font-size:13px;">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0Zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635Z"/></svg>
+          <span>Telegram</span>
+        </a>
+
+        <a class="btn btn-primary" href="./downloads/snap-studio-v1.2.0.zip" download="snap-studio-v1.2.0.zip" style="padding:8px 15px;font-size:13px;" data-i18n="navDownload">
+          Download v1.2.0
+        </a>
       </div>
     </div>
   </nav>
 
   <main class="container">
-    <section class="doc-hero">
-      <span class="pill-tag" data-i18n="heroTag">Official Documentation &amp; Video Walkthroughs</span>
-      <h1 data-i18n="heroTitle">Snap Studio <span class="gradient-text">Documentary &amp; Video Explain</span></h1>
+    <!-- Hero -->
+    <section class="hero">
+      <span class="pill-tag" data-i18n="heroTag">ALL-IN-ONE INSTALL, VIDEO WALKTHROUGHS &amp; COMPLETE FEATURE MANUAL</span>
+      <h1 data-i18n="heroTitle">Snap Studio <span class="gradient-text">Documentary + Video Explain</span></h1>
       <p data-i18n="heroSub">
-        Watch fast-loading HD video tutorials (compressed under 10 MB each for instant streaming) and read the complete step-by-step Snap Studio v1.2.0 workstation guide.
+        Everything in one place — from downloading and connecting the Chrome extension, activating Pro, and checking updates, to a complete visual tour of the v1.2.0 Light Mode UI: changing clothes, hairstyles, showroom glasses, backdrops, 3D 360° camera angle, biometric crop, and 300 DPI printing.
       </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./downloads/snap-studio-v1.2.0.zip" download="snap-studio-v1.2.0.zip" data-i18n="heroBtnDownload">
+          Download Snap Studio v1.2.0 (.zip)
+        </a>
+        <a class="btn btn-secondary" href="#download-install" data-i18n="heroBtnStart">
+          Start Step 1: Install &amp; Connect ↓
+        </a>
+      </div>
     </section>
 
-    <!-- Interactive Video Explain Theater -->
-    <section class="theater-grid" id="video-theater">
-      <div class="video-stage">
-        <video id="mainVideoPlayer" controls playsinline preload="metadata" poster="./videos/download-and-connect-poster.jpg">
-          <source id="mainVideoSource" src="./videos/download-and-connect.mp4" type="video/mp4" />
-        </video>
-        <div class="video-meta">
-          <div>
-            <h2 id="activeVideoTitle">1. How to Download, Install &amp; Connect Snap Studio</h2>
-            <p id="activeVideoDesc">Complete walkthrough: extract the ZIP, load unpacked in Chrome, pin the Side Panel, and connect Google Flow.</p>
+    <!-- Interactive Video Theater (< 10 MB streaming MP4s) -->
+    <section class="theater-wrap" id="video-theater">
+      <div class="theater-grid">
+        <div class="video-stage">
+          <video id="mainVideoPlayer" controls playsinline preload="metadata" poster="./videos/download-and-connect-poster.jpg">
+            <source id="mainVideoSource" src="./videos/download-and-connect.mp4" type="video/mp4" />
+          </video>
+          <div class="video-caption">
+            <div>
+              <h3 id="activeVideoTitle">1. Download, Install &amp; Connect Snap Studio</h3>
+              <p id="activeVideoDesc">Full step-by-step video: extract ZIP, load unpacked in Chrome, pin the extension, and connect Google Flow.</p>
+            </div>
+            <span class="pill-tag" id="activeVideoBadge">HD 720p · 7.67 MB</span>
           </div>
-          <span class="pill-tag" id="activeVideoBadge">HD 720p · 7.67 MB</span>
+        </div>
+
+        <div class="playlist">
+          <div class="playlist-head" data-i18n="playlistLabel">Playable Video Guides (All Compressed &lt; 10 MB)</div>
+
+          <button class="video-card active" type="button" data-video="download">
+            <div class="video-thumb">
+              <img src="./videos/download-and-connect-poster.jpg" alt="Download and Connect Snap Studio" />
+              <div class="play-dot">▶</div>
+            </div>
+            <div class="video-meta">
+              <h4 data-i18n="v1Title">1. Download, Install &amp; Connect</h4>
+              <p data-i18n="v1Sub">Unzip, Load Unpacked in Chrome &amp; link Google Flow.</p>
+              <span class="size-chip">7.67 MB · Fast-Start MP4</span>
+            </div>
+          </button>
+
+          <button class="video-card" type="button" data-video="activate">
+            <div class="video-thumb">
+              <img src="./videos/activate-license-poster.jpg" alt="Activate Snap Studio Pro License" />
+              <div class="play-dot">▶</div>
+            </div>
+            <div class="video-meta">
+              <h4 data-i18n="v2Title">2. Apply Pro Extension License</h4>
+              <p data-i18n="v2Sub">Activate CPS key to upgrade Yellow Lite → Gold ★ Pro.</p>
+              <span class="size-chip">7.45 MB · Fast-Start MP4</span>
+            </div>
+          </button>
+
+          <button class="video-card" type="button" data-video="update">
+            <div class="video-thumb">
+              <img src="./videos/update-snap-studio-poster.jpg" alt="Check Updates and Upgrade Snap Studio" />
+              <div class="play-dot">▶</div>
+            </div>
+            <div class="video-meta">
+              <h4 data-i18n="v3Title">3. Check Updates &amp; Upgrade Safely</h4>
+              <p data-i18n="v3Sub">Update to v1.2.0 while keeping your license &amp; projects.</p>
+              <span class="size-chip">7.58 MB · Fast-Start MP4</span>
+            </div>
+          </button>
         </div>
       </div>
-
-      <div class="playlist">
-        <p class="playlist-title" data-i18n="playlistLabel">Video Explain Playlist (All &lt; 10 MB)</p>
-
-        <button class="video-card active" type="button" data-video="download">
-          <div class="thumb-wrap">
-            <img src="./videos/download-and-connect-poster.jpg" alt="Download and Connect Snap Studio" />
-            <span class="play-dot">▶</span>
-          </div>
-          <div>
-            <div class="vc-title" data-i18n="v1Title">1. Download &amp; Connect Snap Studio</div>
-            <div class="vc-sub" data-i18n="v1Sub">Install in Chrome &amp; link Google Flow project.</div>
-            <div class="vc-tags"><span class="vc-tag">1:32</span><span class="vc-tag">7.67 MB</span></div>
-          </div>
-        </button>
-
-        <button class="video-card" type="button" data-video="activate">
-          <div class="thumb-wrap">
-            <img src="./videos/activate-license-poster.jpg" alt="How to Activate Pro License" />
-            <span class="play-dot">▶</span>
-          </div>
-          <div>
-            <div class="vc-title" data-i18n="v2Title">2. How to Activate Snap Studio Pro</div>
-            <div class="vc-sub" data-i18n="v2Sub">Upgrade from Lite (Yellow) to Pro (Gold) badge.</div>
-            <div class="vc-tags"><span class="vc-tag">1:04</span><span class="vc-tag">7.45 MB</span></div>
-          </div>
-        </button>
-
-        <button class="video-card" type="button" data-video="update">
-          <div class="thumb-wrap">
-            <img src="./videos/update-snap-studio-poster.jpg" alt="How to Update Snap Studio" />
-            <span class="play-dot">▶</span>
-          </div>
-          <div>
-            <div class="vc-title" data-i18n="v3Title">3. How to Update Snap Studio</div>
-            <div class="vc-sub" data-i18n="v3Sub">Update to v1.2.0 safely keeping your license.</div>
-            <div class="vc-tags"><span class="vc-tag">1:14</span><span class="vc-tag">7.58 MB</span></div>
-          </div>
-        </button>
-      </div>
     </section>
 
-    <!-- Full Written Documentary -->
-    <div class="doc-layout">
-      <aside class="doc-toc">
-        <h3 data-i18n="tocTitle">Documentary Contents</h3>
-        <a href="#doc-install" data-i18n="toc1">1. Install &amp; Google Flow Connect</a>
-        <a href="#doc-license" data-i18n="toc2">2. Snap Studio Lite vs Pro License</a>
-        <a href="#doc-update" data-i18n="toc3">3. Updating Snap Studio Safely</a>
-        <a href="#doc-workflow" data-i18n="toc4">4. Complete 3-Step AI Workflow</a>
-        <a href="#doc-features" data-i18n="toc5">5. v1.2.0 Studio Features Guide</a>
-        <a href="#doc-faq" data-i18n="toc6">6. Troubleshooting &amp; FAQ</a>
+    <!-- Main Unified Documentation Body -->
+    <div class="docs-layout">
+      <aside class="toc">
+        <h3 data-i18n="tocTitle">Complete Guide Contents</h3>
+        <a href="#download-install"><span class="toc-num">01</span><span data-i18n="toc1">Download, Install &amp; Connect</span></a>
+        <a href="#ui-intro"><span class="toc-num">02</span><span data-i18n="toc2">UI Introduction &amp; Tour</span></a>
+        <a href="#apply-license"><span class="toc-num">03</span><span data-i18n="toc3">Apply Pro License (Lite → Pro)</span></a>
+        <a href="#check-update"><span class="toc-num">04</span><span data-i18n="toc4">Check Updates &amp; Patches</span></a>
+        <a href="#how-to-clothes"><span class="toc-num">05</span><span data-i18n="toc5">How to Change Clothes</span></a>
+        <a href="#how-to-hair"><span class="toc-num">06</span><span data-i18n="toc6">How to Change Hair</span></a>
+        <a href="#how-to-glasses-bg"><span class="toc-num">07</span><span data-i18n="toc7">Glasses, Backdrop &amp; Light</span></a>
+        <a href="#retouch-3d-generate"><span class="toc-num">08</span><span data-i18n="toc8">Retouch, 3D 360° &amp; Generate</span></a>
+        <a href="#crop-and-size"><span class="toc-num">09</span><span data-i18n="toc9">Step 2: Biometric Crop HUD</span></a>
+        <a href="#print-and-save"><span class="toc-num">10</span><span data-i18n="toc10">Step 3: 300 DPI Print &amp; FAQ</span></a>
       </aside>
 
-      <div class="doc-sections">
-        <article class="doc-article" id="doc-install">
-          <h2><span class="step-num">01</span> <span data-i18n="d1Head">Download, Install &amp; Connect Google Flow</span></h2>
-          <p data-i18n="d1Intro">Snap Studio runs natively inside Google Chrome's Side Panel (or Standalone App Window) and automates your own signed-in Google Flow session—no paid external API keys required.</p>
+      <div class="doc-stack">
+        <!-- CHAPTER 01: DOWNLOAD, INSTALL & CONNECT EXTENSION -->
+        <article class="doc-card" id="download-install">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">01</span>
+              <div>
+                <h2 data-i18n="c1Title">Download, Install &amp; Connect Extension</h2>
+                <p class="doc-subtitle" data-i18n="c1Sub">Go from fresh download to a connected Chrome workstation in under 60 seconds.</p>
+              </div>
+            </div>
+            <button class="watch-link" type="button" onclick="playVideo('download')">▶ <span data-i18n="watchV1">Watch Video #1</span></button>
+          </div>
+
+          <h3 data-i18n="c1s1Head">Step 1.1 — Download &amp; Extract ZIP</h3>
           <ol>
-            <li data-i18n="d1s1"><strong>Download &amp; Extract:</strong> Download <code class="inline">snap-studio-v1.2.0.zip</code> and extract it to a permanent folder (e.g. <code class="inline">C:\SnapStudio</code>).</li>
-            <li data-i18n="d1s2"><strong>Load in Chrome:</strong> Open <code class="inline">chrome://extensions</code>, turn ON <strong>Developer mode</strong> (top right), click <strong>Load unpacked</strong>, and select the extracted folder.</li>
-            <li data-i18n="d1s3"><strong>Connect Google Flow:</strong> Open Snap Studio from Chrome's Extensions toolbar, sign in to <code class="inline">flow.google.com</code> once, and click <strong>Detect Open Tab</strong> in the stepper bar.</li>
+            <li data-i18n="c1s1a">Click <strong>Download Snap Studio v1.2.0 (.zip)</strong> at the top of this page to save <code class="inline">snap-studio-v1.2.0.zip</code>.</li>
+            <li data-i18n="c1s1b">Right-click the ZIP file and choose <strong>Extract All...</strong> into a permanent folder (for example <code class="inline">Documents\SnapStudio</code>). Do not delete this folder after installing.</li>
           </ol>
-          <button class="inline-video-btn" type="button" onclick="playVideo('download')">▶ <span data-i18n="watchV1">Watch Video #1: Download &amp; Connect</span></button>
+
+          <div class="split-2">
+            <div class="chrome-bar-mock">
+              <div style="font-weight:700;color:#22D3EE;margin-bottom:6px;">snap-studio-v1.2.0.zip → Extract All</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#CBD5E1;line-height:1.8;">
+                📁 Documents\SnapStudio\<br />
+                &nbsp;&nbsp;├── manifest.json <span style="color:#34D399;">(v1.2.0)</span><br />
+                &nbsp;&nbsp;├── sidepanel.html &amp; options.html<br />
+                &nbsp;&nbsp;├── background.js &amp; content.js<br />
+                &nbsp;&nbsp;└── assets/ &amp; presets/
+              </div>
+            </div>
+            <div class="chrome-bar-mock">
+              <div class="chrome-top">
+                <span style="font-family:'JetBrains Mono',monospace;">chrome://extensions</span>
+                <span style="color:#34D399;font-weight:700;">● Developer mode: ON</span>
+              </div>
+              <div class="chrome-btns">
+                <span class="chrome-pill">Load unpacked</span>
+                <span style="padding:5px 11px;border-radius:999px;background:rgba(255,255,255,0.06);color:#94A3B8;font-size:12px;">Pack extension</span>
+                <span style="padding:5px 11px;border-radius:999px;background:rgba(255,255,255,0.06);color:#94A3B8;font-size:12px;">Update</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 data-i18n="c1s2Head">Step 1.2 — Load Unpacked in Google Chrome</h3>
+          <ol>
+            <li data-i18n="c1s2a">Open a new Chrome tab and type <code class="inline">chrome://extensions</code> then press <strong>Enter</strong>.</li>
+            <li data-i18n="c1s2b">Toggle <strong>Developer mode</strong> ON (top-right corner).</li>
+            <li data-i18n="c1s2c">Click <strong>Load unpacked</strong> (top-left) and choose your extracted <code class="inline">SnapStudio</code> folder.</li>
+            <li data-i18n="c1s2d">Click the puzzle piece icon in Chrome's top-right toolbar and <strong>Pin Snap Studio</strong> for one-click launch.</li>
+          </ol>
+
+          <h3 data-i18n="c1s3Head">Step 1.3 — Connect Google Flow &amp; Optional Desktop App Shortcut</h3>
+          <ol>
+            <li data-i18n="c1s3a">Open <code class="inline">https://labs.google/fx/tools/flow</code> (Google Flow) in Chrome and sign in with your Google account once.</li>
+            <li data-i18n="c1s3b">Open <strong>Snap Studio Settings</strong> (gear icon) → under <strong>GOOGLE FLOW</strong>, click <strong>Detect Open Tab</strong> so Snap Studio links directly to your active Flow project (or use <strong>Always New Project</strong>).</li>
+            <li data-i18n="c1s3c"><em>Optional Desktop Launcher:</em> Under <strong>WINDOW MODE</strong>, switch between Chrome <strong>Side Panel</strong> or standalone <strong>App Window</strong>, or click <strong>Create Desktop Shortcut</strong> to launch Snap Studio straight from your Windows Desktop!</li>
+          </ol>
+
+          <figure class="shot-figure">
+            <img src="./assets/screen-settings.png" alt="Snap Studio Settings: Language, Window Mode, Desktop Shortcut & Google Flow Connect" />
+            <figcaption>
+              <span data-i18n="capSettingsTop">Real v1.2.0 Screenshot — Settings: Language (EN/ខ្មែរ), Side Panel / App Window, Desktop Shortcut &amp; Google Flow Tab Detection</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
         </article>
 
-        <article class="doc-article" id="doc-license">
-          <h2>
-            <span class="step-num">02</span>
-            <span data-i18n="d2Head">Snap Studio Lite vs Pro &amp; License Activation</span>
-            <span class="badge-lite">Lite</span>
-            <span class="badge-pro">★ Pro</span>
-          </h2>
-          <p data-i18n="d2Intro">Every new installation starts in <strong>Snap Studio Lite</strong> (identified by the yellow <strong>Lite</strong> badge next to the top-left logo) with 2 free completed AI portraits per day. Failed or cancelled generations never deduct from your quota.</p>
+        <!-- CHAPTER 02: UI INTRODUCTION & WORKSPACE TOUR -->
+        <article class="doc-card" id="ui-intro">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">02</span>
+              <div>
+                <h2 data-i18n="c2Title">UI Introduction &amp; Complete Workspace Tour</h2>
+                <p class="doc-subtitle" data-i18n="c2Sub">Understand every bar, button, badge, and studio zone in the clean v1.2.0 Light Mode interface.</p>
+              </div>
+            </div>
+            <span class="pill-tag">Light Mode Default · v1.2.0</span>
+          </div>
+
+          <h3 data-i18n="c2HubHead">2.1 — Project Hub (Start Screen)</h3>
+          <p data-i18n="c2HubDesc">
+            Clicking the Snap Studio icon opens the <strong>Project Hub</strong>. Click <strong>Create New Project</strong> to begin a new ID portrait, or reopen any saved portrait from <strong>Recent projects</strong> below.
+          </p>
+          <figure class="shot-figure">
+            <img src="./assets/screen-hub.png" alt="Snap Studio v1.2.0 Project Hub Light Mode" />
+            <figcaption>
+              <span data-i18n="capHub">Real v1.2.0 Screenshot — Project Hub showing the yellow Lite badge, Pop Out Studio, EN/ខ្មែរ switch, Settings &amp; Theme toggle</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
+
+          <h3 data-i18n="c2ZonesHead">2.2 — The 4 Architectural Zones of the Studio</h3>
+          <div class="split-2">
+            <div class="info-box">
+              <h4>1. Top Header Bar</h4>
+              <p>Shows the <strong>Snap Studio</strong> logo + dynamic tier badge (<span class="badge-lite">Lite</span> yellow or <span class="badge-pro">★ Pro</span> gold), active filename &amp; preset, <strong>Undo / Redo</strong>, <strong>Pop Out Studio</strong> (opens a large standalone window), <strong>EN / ខ្មែរ</strong> toggle, <strong>Projects</strong>, <strong>About (i)</strong>, <strong>Settings (⚙)</strong>, and the animated <strong>Light / Dark</strong> switch.</p>
+            </div>
+            <div class="info-box">
+              <h4>2. Guided 3-Step Workflow Bar</h4>
+              <p>Always visible below the header: <strong>Home</strong> button, live <strong>Google Flow connection badge</strong> (<code class="inline">● Snap Studio ↻</code>), and the 3 steps: <strong>1 Photo &amp; AI</strong> → <strong>2 Crop &amp; Size</strong> → <strong>3 Print &amp; Save</strong>.</p>
+            </div>
+            <div class="info-box">
+              <h4>3. Left Canvas &amp; Sticky Vertical Toolbar</h4>
+              <p>Large studio preview with a floating left toolbar that stays fixed while zooming: <strong>Zoom In / Out (%)</strong>, <strong>Fit</strong>, <strong>Reset</strong>, <strong>Fullscreen</strong>, <strong>HUD</strong> (biometric oval), <strong>GRID</strong> (rule of thirds), and <strong>COMP</strong> (Before/After compare).</p>
+            </div>
+            <div class="info-box">
+              <h4>4. Right Studio Inspector &amp; Action Dock</h4>
+              <p>Contains your uploaded photo card, glowing <strong>Male / Female</strong> selector, the 5 styling tabs (<strong>Clothes</strong>, <strong>Hair</strong>, <strong>Glasses</strong>, <strong>Backdrop</strong>, <strong>More</strong>), daily quota bar (<code class="inline">Snap Studio Lite: 2/2 left today</code>), and the bottom <strong>Generate Portrait</strong> + <strong>Crop →</strong> dock.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- CHAPTER 03: APPLY PRO EXTENSION LICENSE -->
+        <article class="doc-card" id="apply-license">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">03</span>
+              <div>
+                <h2 data-i18n="c3Title">Apply Extension License — Snap Studio Lite → Pro</h2>
+                <p class="doc-subtitle" data-i18n="c3Sub">How to activate your license key so your top-left badge upgrades from Yellow Lite to Gold ★ Pro.</p>
+              </div>
+            </div>
+            <button class="watch-link" type="button" onclick="playVideo('activate')">▶ <span data-i18n="watchV2">Watch Video #2</span></button>
+          </div>
+
+          <div class="split-2">
+            <div class="info-box">
+              <h4><span class="badge-lite">Lite</span> Snap Studio Lite (Free Default)</h4>
+              <ul>
+                <li>Displays the <strong>Yellow <code class="inline">Lite</code></strong> badge next to <strong>Snap Studio</strong>.</li>
+                <li>Includes <strong>2 completed AI outputs every day</strong> (failed or cancelled runs never deduct quota).</li>
+                <li>Unlimited local biometric cropping, 3D camera, and 300 DPI print sheets.</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4><span class="badge-pro">★ Pro</span> Snap Studio Pro (Unlimited)</h4>
+              <ul>
+                <li>Automatically switches header badge to <strong>Metallic Gold <code class="inline">★ Pro</code></strong>.</li>
+                <li><strong>Unlimited daily AI portrait generations</strong> for photo shops &amp; studios.</li>
+                <li>Offline verified — <strong>no Hardware ID lock</strong>. Launch offer: <strong>$7.5 (30,000 ៛)</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 data-i18n="c3StepsHead">Step-by-Step License Activation</h3>
+          <ol>
+            <li data-i18n="c3s1">Contact <strong>Phum Digital</strong> on Telegram (<code class="inline">@phum_digital</code>) to receive your official license key (<code class="inline">CPS-XXXXX-XXXXX-...</code>) or <code class="inline">.cpslicense</code> file for product <code class="inline">SNAP-STUDIO</code>.</li>
+            <li data-i18n="c3s2">Open Snap Studio → click the <strong>Settings (⚙)</strong> button in the top-right header → scroll to <strong>CPS DRM LICENSE</strong>.</li>
+            <li data-i18n="c3s3">Paste your license key into the input box and click <strong>Activate</strong> (or click <strong>Import .cpslicense</strong> to load the file).</li>
+            <li data-i18n="c3s4">Status turns green and your header immediately displays <span class="badge-pro">★ Pro</span> with unlimited runs!</li>
+          </ol>
+
+          <figure class="shot-figure">
+            <img src="./assets/screen-settings-license.png" alt="Snap Studio Settings: Updates & Patch Manager and CPS DRM License Activation" />
+            <figcaption>
+              <span data-i18n="capSettingsLicense">Real v1.2.0 Screenshot — Settings: Updates &amp; Patch Manager (v1.2.0) and CPS DRM License Activation (SNAP-STUDIO)</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- CHAPTER 04: CHECK UPDATES & UPGRADE SAFELY -->
+        <article class="doc-card" id="check-update">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">04</span>
+              <div>
+                <h2 data-i18n="c4Title">Check Updates, Live Patches &amp; Safe Upgrade</h2>
+                <p class="doc-subtitle" data-i18n="c4Sub">Keep Snap Studio current without ever losing your Pro license, settings, or saved projects.</p>
+              </div>
+            </div>
+            <button class="watch-link" type="button" onclick="playVideo('update')">▶ <span data-i18n="watchV3">Watch Video #3</span></button>
+          </div>
+
+          <h3 data-i18n="c4AutoHead">4.1 — Check Updates &amp; Live Patches Inside Settings</h3>
           <ul>
-            <li data-i18n="d2s1"><strong>Subscribe to Pro:</strong> Message <code class="inline">@phum_digital</code> on Telegram to get your official <code class="inline">SNAP-STUDIO</code> license key (<code class="inline">CPS-XXXX-...</code>) or offline <code class="inline">.cpslicense</code> file.</li>
-            <li data-i18n="d2s2"><strong>Activate in 10 Seconds:</strong> Click the bottom <strong>Go Pro</strong> bar or open <strong>Settings → Application License</strong>, paste your key, and click <strong>Activate</strong>.</li>
-            <li data-i18n="d2s3"><strong>Instant Gold Badge:</strong> Once activated, the top-left badge switches to metallic gold <strong>★ Pro</strong> and unlocks unlimited daily AI generations.</li>
+            <li data-i18n="c4a"><strong>Check Updates:</strong> In <strong>Settings → UPDATES &amp; PATCH MANAGER</strong> (shown in the screenshot above), click <strong>Check Updates</strong> to compare your installed build (<code class="inline">v1.2.0</code>) against <code class="inline">https://snap-studio.phumdigital.org</code>.</li>
+            <li data-i18n="c4b"><strong>Check Patch Only:</strong> Live selector/automation patches apply instantly in the background — no ZIP reinstall required!</li>
+            <li data-i18n="c4c"><strong>Auto-check updates &amp; Auto-refresh:</strong> Leave both toggles <strong>ON</strong> so fixes stay synced automatically, or click <strong>Reload Extension</strong> anytime.</li>
           </ul>
-          <button class="inline-video-btn" type="button" onclick="playVideo('activate')">▶ <span data-i18n="watchV2">Watch Video #2: Activate Pro License</span></button>
-        </article>
 
-        <article class="doc-article" id="doc-update">
-          <h2><span class="step-num">03</span> <span data-i18n="d3Head">How to Update Snap Studio Without Losing Your License</span></h2>
-          <p data-i18n="d3Intro">Your Pro license key, preferences, and recent projects are stored safely in Chrome's extension storage and synced locally—so updating takes less than 30 seconds.</p>
+          <h3 data-i18n="c4ManHead">4.2 — Upgrading to a New Version ZIP (Preserving License &amp; Data)</h3>
           <ol>
-            <li data-i18n="d3s1">Download the newest <code class="inline">snap-studio-v1.2.0.zip</code> from this website (or via <strong>Settings → Updates</strong> inside the app).</li>
-            <li data-i18n="d3s2">Extract and replace the files inside your existing Snap Studio folder (do <strong>not</strong> uninstall the extension first).</li>
-            <li data-i18n="d3s3">Go to <code class="inline">chrome://extensions</code> and click the circular <strong>Reload</strong> button on Snap Studio. Your Pro license stays active automatically!</li>
+            <li data-i18n="c4m1">Download the latest <code class="inline">snap-studio-vX.Y.Z.zip</code> from <code class="inline">snap-studio.phumdigital.org</code>.</li>
+            <li data-i18n="c4m2">Extract the ZIP and <strong>replace all files inside the SAME folder</strong> where Snap Studio was originally installed.</li>
+            <li data-i18n="c4m3">Open <code class="inline">chrome://extensions</code> and click the <strong>Reload (↻)</strong> icon on the Snap Studio card.</li>
           </ol>
-          <button class="inline-video-btn" type="button" onclick="playVideo('update')">▶ <span data-i18n="watchV3">Watch Video #3: Update Snap Studio</span></button>
-        </article>
-
-        <article class="doc-article" id="doc-workflow">
-          <h2><span class="step-num">04</span> <span data-i18n="d4Head">Complete 3-Step Studio Pipeline</span></h2>
-          <div class="feature-grid">
-            <div class="mini-card">
-              <h4 data-i18n="w1Title">Step 1 · Photo &amp; AI</h4>
-              <p data-i18n="w1Desc">Upload full-resolution photos (no quality loss before AI!). Choose Male/Female (orange glow toggle), Kid 7/12/18y or Adult clothes, white-bg Asian hairstyles, showroom glasses, backdrop + soft left/right lighting, retouch/makeup, and 3D 360° framing. Compare Original vs Latest AI anytime.</p>
-            </div>
-            <div class="mini-card">
-              <h4 data-i18n="w2Title">Step 2 · Crop &amp; Size</h4>
-              <p data-i18n="w2Desc">Switch between Format Size (Passport 3.5×4.5 cm, Visa 4×6 cm, US 2×2 in, Custom cm/mm/in) and Free Crop. Use the sticky left toolbar for Zoom, Fit, Fullscreen, Biometric HUD, Grid, and Before/After Compare.</p>
-            </div>
-            <div class="mini-card">
-              <h4 data-i18n="w3Title">Step 3 · Print &amp; Save</h4>
-              <p data-i18n="w3Desc">Auto-pack up to 8 Passport photos on 10×15 cm or 31 on A4 at crisp 300 DPI with trim cut guides. Export lossless PNG, print-ready PDF, or print directly.</p>
-            </div>
+          <div class="callout-warn" data-i18n="c4Warn">
+            <strong>Important:</strong> Never click <em>Remove</em> on the Snap Studio card in <code class="inline">chrome://extensions</code> when updating — replacing files in the same folder and clicking <strong>Reload (↻)</strong> preserves your Chrome extension ID, Pro license key, saved projects, and preferences 100%!
           </div>
         </article>
 
-        <article class="doc-article" id="doc-features">
-          <h2><span class="step-num">05</span> <span data-i18n="d5Head">What's New in Snap Studio v1.2.0</span></h2>
-          <div class="feature-grid">
-            <div class="mini-card">
-              <h4>Light Mode Default UI</h4>
-              <p>Crisp white studio header, cool mist stepper, precision dot-grid canvas stage, and elevated right sidebar with larger readable controls.</p>
+        <!-- CHAPTER 05: HOW TO CHANGE CLOTHES -->
+        <article class="doc-card" id="how-to-clothes">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">05</span>
+              <div>
+                <h2 data-i18n="c5Title">Step 1A — Upload Photo &amp; How to Change Clothes</h2>
+                <p class="doc-subtitle" data-i18n="c5Sub">Swap t-shirts or casual selfies into executive suits, student uniforms, official uniforms, or Khmer silk.</p>
+              </div>
             </div>
-            <div class="mini-card">
-              <h4>Showroom Tabletop Eyewear</h4>
-              <p>40 brand-new boutique showroom frames (20 Male minimalist white tabletop + 20 Female Carrara marble counter) with zero distracting faces.</p>
-            </div>
-            <div class="mini-card">
-              <h4>Real-Time White 3D 360° Mannequin</h4>
-              <p>Interactive WebGL Three.js 3D turntable in More → Camera &amp; Framing. Click Front/Back/Left/Right, drag 360°, or switch Headshot/Waist/Knee/Full/Seated.</p>
-            </div>
-            <div class="mini-card">
-              <h4>Kid 7 / 12 / 18y Uniforms &amp; Eye Catchlights</h4>
-              <p>Age-accurate school uniforms for boys &amp; girls plus dual left/right softbox studio lighting that eliminates harsh selfie shadows and adds subtle half-moon eye catchlights.</p>
-            </div>
+            <span class="pill-tag">Tab 1 · Clothes</span>
           </div>
+
+          <ol>
+            <li data-i18n="c5s1"><strong>Upload your portrait:</strong> Drag &amp; drop any selfie or camera photo (JPG, PNG, WebP up to 25 MB) onto the canvas. Snap Studio optimizes resolution automatically for fast AI processing.</li>
+            <li data-i18n="c5s2"><strong>Select Gender (<code class="inline">Male</code> or <code class="inline">Female</code>):</strong> Click the glowing orange Male/Female toggle at the top of the right panel. Every attire, hairstyle, makeup, and eyewear catalog automatically switches to match!</li>
+            <li data-i18n="c5s3"><strong>Pick an outfit in the <code class="inline">Clothes</code> tab:</strong> Scroll through studio presets — including <strong>Primary/High-School Student Uniforms</strong> (<code class="inline">7 yrs</code>, <code class="inline">12 yrs</code>, <code class="inline">17 yrs</code>), <strong>Executive Business Suits &amp; Blazers</strong>, <strong>Office Dress Shirts</strong>, <strong>Cambodian Civil &amp; Police Uniforms</strong>, and <strong>Formal Khmer Silk</strong>.</li>
+            <li data-i18n="c5s4"><strong>Or Upload Custom Clothes:</strong> Click the <strong>Custom Upload</strong> tile to attach your own uniform or shirt photo as an AI wardrobe reference! Click <strong>None (ORIGINAL)</strong> anytime to keep original clothing.</li>
+          </ol>
+
+          <figure class="shot-figure">
+            <img src="./assets/screen-clothes.png" alt="Snap Studio Clothes Tab Light Mode Real Screenshot" />
+            <figcaption>
+              <span data-i18n="capClothes">Real v1.2.0 Screenshot — Step 1 Photo &amp; AI: Male/Female Toggle, Clothes Tab (Original, Custom Upload, Student Uniforms &amp; Suits)</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
         </article>
 
-        <article class="doc-article" id="doc-faq">
-          <h2><span class="step-num">06</span> <span data-i18n="d6Head">Troubleshooting &amp; Support</span></h2>
+        <!-- CHAPTER 06: HOW TO CHANGE HAIR -->
+        <article class="doc-card" id="how-to-hair">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">06</span>
+              <div>
+                <h2 data-i18n="c6Title">Step 1B — How to Change Hairstyles</h2>
+                <p class="doc-subtitle" data-i18n="c6Sub">Fix messy hair or bangs into neat passport-compliant Asian &amp; studio hairstyles on pure-white preview cards.</p>
+              </div>
+            </div>
+            <span class="pill-tag">Tab 2 · Hair</span>
+          </div>
+
+          <ol>
+            <li data-i18n="c6s1">Click the <strong>Hair</strong> tab (scissors icon) in the right studio panel.</li>
+            <li data-i18n="c6s2"><strong>Male Catalog (15 Styles):</strong> Classic Short Cut, Neat Side Part, Executive Slick Back, Modern Undercut/Fade, Clean Crew Cut, Korean Comma Two-Block, Textured Crop, Formal Pompadour, and more.</li>
+            <li data-i18n="c6s3"><strong>Female Catalog (20 Styles):</strong> Switch the top toggle to <strong>Female</strong> for Professional Bob, Formal Low Bun, Sleek Tied Back (ears visible), Soft Executive Waves, Neat School Hair, and Updos.</li>
+            <li data-i18n="c6s4"><strong>Custom Hairstyle Reference:</strong> Click <strong>Custom Upload</strong> to match a specific hairstyle photo, or choose <strong>None (ORIGINAL)</strong> to preserve the person's natural hair.</li>
+          </ol>
+
+          <div class="callout-tip" data-i18n="c6Tip">
+            <strong>Passport Rule Tip:</strong> Official passport &amp; national ID guidelines require ears and eyebrows to be clearly visible — choose <strong>Neat Side Part</strong> / <strong>Clean Crew Cut</strong> (Male) or <strong>Formal Tied Back / Low Bun</strong> (Female) for 100% compliance.
+          </div>
+
+          <figure class="shot-figure">
+            <img src="./assets/screen-hair.png" alt="Snap Studio Hair Tab Light Mode Real Screenshot" />
+            <figcaption>
+              <span data-i18n="capHair">Real v1.2.0 Screenshot — Hair Tab with Pure-White Asian Hairstyle Catalog &amp; Custom Hair Upload</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- CHAPTER 07: GLASSES SHOWROOM, BACKDROP & STUDIO LIGHTING -->
+        <article class="doc-card" id="how-to-glasses-bg">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">07</span>
+              <div>
+                <h2 data-i18n="c7Title">Step 1C — Showroom Glasses, Backdrop &amp; Studio Lighting</h2>
+                <p class="doc-subtitle" data-i18n="c7Sub">Remove glasses cleanly, try 40 luxury showroom frames, set Official Blue/White backdrop, and balance studio lighting.</p>
+              </div>
+            </div>
+            <span class="pill-tag">Tabs 3 &amp; 4 · Glasses &amp; Backdrop</span>
+          </div>
+
+          <h3 data-i18n="c7gHead">7.1 — Eyewear &amp; Luxury Showroom Glasses (<code class="inline">Glasses</code> Tab)</h3>
           <ul>
-            <li><strong>Google Flow tab not found:</strong> Open <code class="inline">https://flow.google.com</code>, sign in to your Google account, and click the refresh/detect button in Snap Studio's stepper bar.</li>
-            <li><strong>Need a custom license or studio onboarding?</strong> Message <strong>Phum Digital</strong> directly on Telegram (<code class="inline">@phum_digital</code>).</li>
-            <li><strong>Video optimization:</strong> All tutorial videos on this page are encoded with 2-pass H.264 High Profile + <code class="inline">faststart</code> streaming under 8 MB each so they play smoothly even on mobile data.</li>
+            <li data-i18n="c7g1"><strong>None (ORIGINAL):</strong> Keeps the person's current eyeglasses untouched.</li>
+            <li data-i18n="c7g2"><strong>Remove (CLEAR EYES):</strong> Cleanly removes eyeglasses, glare, and bridge shadows — essential for strict US/Cambodian passport photos.</li>
+            <li data-i18n="c7g3"><strong>Showroom Frames (20 Male + 20 Female):</strong> Select any frame (e.g., <em>Champagne Gold Wire</em>, <em>Minimal Silver Oval</em>, <em>Rimless Executive</em>) photographed cleanly on a luxury showroom tabletop — rendered with clear, zero-glare lenses!</li>
+          </ul>
+          <figure class="shot-figure">
+            <img src="./assets/screen-studio.png" alt="Snap Studio Glasses Showroom Tab Light Mode Real Screenshot" />
+            <figcaption>
+              <span data-i18n="capGlasses">Real v1.2.0 Screenshot — Glasses Tab featuring Remove (Clear Eyes) &amp; Luxury Showroom Eyewear Catalog</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
+
+          <h3 data-i18n="c7bHead">7.2 — Official Backdrops &amp; Studio Lighting (<code class="inline">Backdrop</code> Tab)</h3>
+          <ul>
+            <li data-i18n="c7b1"><strong>Live Backdrop Swatches:</strong> One-click <strong>Pure Studio White (<code class="inline">#FFFFFF</code>)</strong>, <strong>Official Passport Blue (<code class="inline">#0066CC</code>)</strong>, <strong>Navy Blue</strong>, <strong>Official Red</strong>, <strong>Soft Grey</strong>, or custom hex color — previewed immediately on the studio portrait cards.</li>
+            <li data-i18n="c7b2"><strong>Studio Lighting Presets:</strong> Scroll down in the Backdrop tab to choose <strong>Soft Diffuse Studio</strong> (balanced left/right fill), <strong>Rembrandt Sculpted</strong>, or <strong>High-Key Bright</strong> with subtle natural eye catchlights.</li>
+          </ul>
+          <figure class="shot-figure">
+            <img src="./assets/screen-backdrop.png" alt="Snap Studio Backdrop and Studio Lighting Tab Light Mode Real Screenshot" />
+            <figcaption>
+              <span data-i18n="capBackdrop">Real v1.2.0 Screenshot — Backdrop Tab with Live Hex Swatches, Studio Portrait Overlays &amp; Lighting Presets</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- CHAPTER 08: SKIN RETOUCH, 3D 360 CAMERA & GENERATE PORTRAIT -->
+        <article class="doc-card" id="retouch-3d-generate">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">08</span>
+              <div>
+                <h2 data-i18n="c8Title">Step 1D — Skin Retouch, 3D 360° Camera &amp; AI Generate</h2>
+                <p class="doc-subtitle" data-i18n="c8Sub">Fine-tune skin smoothness, pick your exact 3D camera angle, and generate your studio portrait via Google Flow.</p>
+              </div>
+            </div>
+            <span class="pill-tag">Tab 5 · More + Generate</span>
+          </div>
+
+          <h3 data-i18n="c8rHead">8.1 — Skin Retouch &amp; Studio Makeup (<code class="inline">More</code> Tab)</h3>
+          <ul>
+            <li data-i18n="c8r1"><strong>Skin Retouch:</strong> Choose <strong>Natural</strong> (100% authentic skin texture), <strong>Light</strong> (gentle blemish polish), or <strong>Smooth</strong> (clean studio finish).</li>
+            <li data-i18n="c8r2"><strong>Studio Makeup (Female):</strong> When Female mode is active, pick from 10 natural studio makeup looks right above the 3D stage.</li>
+          </ul>
+          <figure class="shot-figure">
+            <img src="./assets/screen-retouch.png" alt="Snap Studio More Tab: Skin Retouch and Front 3D Camera Mannequin" />
+            <figcaption>
+              <span data-i18n="capRetouch">Real v1.2.0 Screenshot — More Tab: Skin Retouch (Natural / Light / Smooth) &amp; Front 3D Camera Stage</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
+
+          <h3 data-i18n="c83dHead">8.2 — Real-Time 3D 360° Camera Angle &amp; Framing</h3>
+          <ul>
+            <li data-i18n="c83d1"><strong>Interactive 360° Mannequin:</strong> Drag directly on the pure-white 3D studio stage, click the <strong>&lt; / &gt;</strong> arrows, move the orange rotation slider, or click quick presets (<strong>Front</strong>, <strong>Back</strong>, <strong>Left</strong>, <strong>Right</strong>).</li>
+            <li data-i18n="c83d2"><strong>Body Framing:</strong> Toggle between <strong>Head &amp; shoulders</strong> (standard ID/passport) and <strong>Waist up</strong> (CV/corporate profile).</li>
+          </ul>
+          <figure class="shot-figure">
+            <img src="./assets/screen-3d.png" alt="Snap Studio Interactive 3D 360 Camera Angle and Framing Mannequin" />
+            <figcaption>
+              <span data-i18n="cap3d">Real v1.2.0 Screenshot — Real-Time Three.js 3D 360° Camera &amp; Framing Mannequin with Left/Right/Front/Back Controls</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
+
+          <h3 data-i18n="c8genHead">8.3 — Click "Generate Portrait" (Google Flow Auto-Pilot)</h3>
+          <ol>
+            <li data-i18n="c8g1">Optional: click <strong>Prompt ⌄</strong> at the bottom-right to preview or append custom styling instructions.</li>
+            <li data-i18n="c8g2">Click the blue-purple <strong>Generate Portrait</strong> button. Snap Studio automatically sends your reference image + compiled studio prompt to your Google Flow tab and tracks generation in real time.</li>
+            <li data-i18n="c8g3">When finished, compare <strong>Before vs After</strong> in the result modal and click <strong>Accept &amp; Use</strong> (or <strong>Regenerate</strong>). Remember: failed/cancelled runs never reduce your daily Lite quota!</li>
+          </ol>
+        </article>
+
+        <!-- CHAPTER 09: STEP 2 — BIOMETRIC CROP & SIZE -->
+        <article class="doc-card" id="crop-and-size">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">09</span>
+              <div>
+                <h2 data-i18n="c9Title">Step 2 — Biometric Crop HUD &amp; Official ID Sizing</h2>
+                <p class="doc-subtitle" data-i18n="c9Sub">Frame eyes, chin, and crown to exact millimeter standards with one-click Auto Fit.</p>
+              </div>
+            </div>
+            <span class="pill-tag">Step 2 · Crop &amp; Size</span>
+          </div>
+
+          <ol>
+            <li data-i18n="c9s1">Click <strong>2 Crop &amp; Size</strong> in the top workflow bar (or <strong>Crop →</strong> next to Generate Portrait).</li>
+            <li data-i18n="c9s2">Choose <strong>Format Size</strong> (locked aspect ratio) and select a preset: <strong>Passport (3.5 × 4.5 cm)</strong>, <strong>4 × 6 cm</strong>, <strong>3 × 4 cm</strong>, <strong>2 × 3 cm</strong>, or enter any <strong>Custom Size</strong> in <code class="inline">CM</code>, <code class="inline">MM</code>, or <code class="inline">INCH</code> and click <strong>Set</strong>.</li>
+            <li data-i18n="c9s3">Click <strong>Auto</strong> to auto-center the portrait inside the cyan <strong>Biometric HUD</strong> oval (align eyes on the horizontal eye-line, chin on bottom green dashed line, crown on top green dashed line).</li>
+            <li data-i18n="c9s4">Click <strong>Apply Crop</strong> — you can immediately click <strong>Download Crop</strong> for a single digital ID file, or click <strong>Continue to Print Grid →</strong> for paper printing!</li>
+          </ol>
+
+          <figure class="shot-figure">
+            <img src="./assets/screen-crop.png" alt="Snap Studio Step 2 Biometric Crop HUD Light Mode Real Screenshot" />
+            <figcaption>
+              <span data-i18n="capCrop">Real v1.2.0 Screenshot — Step 2 Crop &amp; Size: Biometric HUD Guide, Auto-Fit, Official Presets &amp; Custom CM/MM/INCH</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <!-- CHAPTER 10: STEP 3 — 300 DPI PRINT SHEET, EXPORT & FAQ -->
+        <article class="doc-card" id="print-and-save">
+          <div class="doc-header">
+            <div class="doc-title-row">
+              <span class="step-badge">10</span>
+              <div>
+                <h2 data-i18n="c10Title">Step 3 — 300 DPI Print Sheets, Export &amp; Troubleshooting</h2>
+                <p class="doc-subtitle" data-i18n="c10Sub">Auto-layout up to 8 passport photos on 10×15 cm or A4 paper with trim guides and ultra-sharp 300 DPI PNG / PDF export.</p>
+              </div>
+            </div>
+            <span class="pill-tag">Step 3 · Print &amp; Save</span>
+          </div>
+
+          <ol>
+            <li data-i18n="c10s1">In <strong>3 Print &amp; Save</strong>, choose a quick layout: <strong>10×15 Max (8)</strong> (automatically rotates 90° to fit 8 crisp 3.5×4.5 cm photos on a single 4×6-inch photo sheet!), <strong>10×15 (6)</strong>, or <strong>A4 Max</strong>.</li>
+            <li data-i18n="c10s2">Select paper size (<strong>10 × 15 cm</strong>, <strong>A5</strong>, <strong>A4</strong>, or <strong>A3</strong>), customize margins/spacing, and toggle <strong>Cut Guides</strong> for easy scissor or paper-cutter trimming.</li>
+            <li data-i18n="c10s3">Export as a crisp <strong>300 DPI PNG</strong> (for photo labs) or <strong>Print-Ready PDF</strong> (for direct office/studio printing).</li>
+          </ol>
+
+          <figure class="shot-figure">
+            <img src="./assets/screen-print.png" alt="Snap Studio Step 3 300 DPI Print Sheet 10x15cm 8 Photos Real Screenshot" />
+            <figcaption>
+              <span data-i18n="capPrint">Real v1.2.0 Screenshot — Step 3 Print &amp; Save: 10×15 cm Auto-Fit 8-Photo Sheet at 300 DPI with Paper Sizes &amp; Cut Guides</span>
+              <span class="pill-tag">Click image to zoom</span>
+            </figcaption>
+          </figure>
+
+          <h3 data-i18n="c10FaqHead">Quick Troubleshooting &amp; Direct Support</h3>
+          <ul>
+            <li data-i18n="c10f1"><strong>Google Flow tab not detected?</strong> Open <code class="inline">https://labs.google/fx/tools/flow</code>, make sure you are signed in to Google, then click <strong>Detect Open Tab</strong> in Settings or the <strong>↻</strong> refresh button in the stepper bar.</li>
+            <li data-i18n="c10f2"><strong>Want a bigger workspace?</strong> Click <strong>Pop Out Studio</strong> in the top header (or switch default to <strong>App Window</strong> in Settings) to work in a wide full-screen window.</li>
+            <li data-i18n="c10f3"><strong>Fast Support &amp; Pro Licensing:</strong> Message <strong>Phum Digital</strong> directly on Telegram (<code class="inline">@phum_digital</code>) for instant onboarding or license help.</li>
           </ul>
         </article>
       </div>
     </div>
   </main>
 
+  <!-- Full-screen Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="Full resolution Snap Studio screenshot" />
+  </div>
+
   <footer>
     <div class="container">
-      <p>Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.</p>
+      <p>
+        <strong>Snap Studio v1.2.0</strong> by <strong>Chuob Piseth (Phum Digital)</strong> •
+        <a href="./index.html" style="color:var(--cyan);font-weight:600;">← Back to Homepage</a> •
+        Telegram: <a href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="color:var(--cyan);font-weight:600;">@phum_digital</a>
+      </p>
+      <p style="font-size:12px;opacity:0.75;">Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.</p>
     </div>
   </footer>
 
@@ -439,8 +937,8 @@
         src: './videos/download-and-connect.mp4',
         poster: './videos/download-and-connect-poster.jpg',
         badge: 'HD 720p · 7.67 MB',
-        enTitle: '1. How to Download, Install & Connect Snap Studio',
-        enDesc: 'Complete walkthrough: extract the ZIP, load unpacked in Chrome, pin the Side Panel, and connect Google Flow.',
+        enTitle: '1. Download, Install & Connect Snap Studio',
+        enDesc: 'Full step-by-step video: extract ZIP, load unpacked in Chrome, pin the extension, and connect Google Flow.',
         kmTitle: '១. របៀបទាញយក ដំឡើង និងភ្ជាប់ Snap Studio',
         kmDesc: 'ពន្យល់លម្អិតពីការពន្លា ZIP ដំឡើងក្នុង Chrome និងភ្ជាប់គណនី Google Flow។'
       },
@@ -448,19 +946,19 @@
         src: './videos/activate-license.mp4',
         poster: './videos/activate-license-poster.jpg',
         badge: 'HD 720p · 7.45 MB',
-        enTitle: '2. How to Activate Snap Studio Pro License',
-        enDesc: 'Paste your official CPS license key in Settings to upgrade from Snap Studio Lite (yellow) to Pro (gold).',
-        kmTitle: '២. របៀបដាក់កូដអាជ្ញាប័ណ្ណ Snap Studio Pro',
-        kmDesc: 'បញ្ចូលកូដអាជ្ញាប័ណ្ណក្នុង Settings ដើម្បីដំឡើងពី Lite (លឿង) ទៅ Pro (មាស) ប្រើគ្មានដែនកំណត់។'
+        enTitle: '2. Apply Extension License (Snap Studio Lite → Pro)',
+        enDesc: 'Paste your official CPS license key in Settings to upgrade from Yellow Lite to Gold ★ Pro.',
+        kmTitle: '២. របៀបដាក់កូដអាជ្ញាប័ណ្ណ (Lite → Pro)',
+        kmDesc: 'បញ្ចូលកូដអាជ្ញាប័ណ្ណក្នុង Settings ដើម្បីដំឡើងពី Lite (លឿង) ទៅ ★ Pro (មាស) គ្មានដែនកំណត់។'
       },
       update: {
         src: './videos/update-snap-studio.mp4',
         poster: './videos/update-snap-studio-poster.jpg',
         badge: 'HD 720p · 7.58 MB',
-        enTitle: '3. How to Update Snap Studio Safely',
-        enDesc: 'Replace extension files and click Reload in chrome://extensions without losing your Pro license or saved projects.',
-        kmTitle: '៣. របៀបធ្វើបច្ចុប្បន្នភាព Snap Studio',
-        kmDesc: 'ជំនួសឯកសារថ្មី រួចចុច Reload ក្នុង chrome://extensions ដោយមិនបាត់អាជ្ញាប័ណ្ណ Pro ឡើយ។'
+        enTitle: '3. Check Updates & Upgrade Snap Studio Safely',
+        enDesc: 'Check patches inside Settings or replace files and click Reload without losing your Pro license.',
+        kmTitle: '៣. របៀបពិនិត្យ Update និងដំឡើងកំណែថ្មី',
+        kmDesc: 'ពិនិត្យ Patch ក្នុង Settings ឬជំនួសឯកសារថ្មី រួចចុច Reload ដោយមិនបាត់អាជ្ញាប័ណ្ណ Pro ឡើយ។'
       }
     };
 
@@ -495,7 +993,19 @@
       card.addEventListener('click', () => playVideo(card.dataset.video, true));
     });
 
-    // Light Mode Default + Theme Switch
+    // Click any screenshot to zoom full-screen
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.shot-figure img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
+    // Light Mode Default + Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
     function applyTheme(dark) {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -503,36 +1013,63 @@
       try { localStorage.setItem('snap_landing_theme_v2', dark ? 'dark' : 'light'); } catch {}
     }
     try {
-      const saved = localStorage.getItem('snap_landing_theme_v2');
-      applyTheme(saved === 'dark');
+      applyTheme(localStorage.getItem('snap_landing_theme_v2') === 'dark');
     } catch { applyTheme(false); }
     themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked));
 
     // Bilingual EN / KM
     const i18n = {
       en: {
-        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before & After', navPricing: 'Pricing', navInstall: 'How to Install', navDocs: 'Documentary + Video', navDownload: 'Download v1.2.0',
-        heroTag: 'Official Documentation & Video Walkthroughs',
-        heroTitle: 'Snap Studio <span class="gradient-text">Documentary &amp; Video Explain</span>',
-        heroSub: 'Watch fast-loading HD video tutorials (compressed under 10 MB each for instant streaming) and read the complete step-by-step Snap Studio v1.2.0 workstation guide.',
-        playlistLabel: 'Video Explain Playlist (All < 10 MB)',
-        v1Title: '1. Download & Connect Snap Studio', v1Sub: 'Install in Chrome & link Google Flow project.',
-        v2Title: '2. How to Activate Snap Studio Pro', v2Sub: 'Upgrade from Lite (Yellow) to Pro (Gold) badge.',
-        v3Title: '3. How to Update Snap Studio', v3Sub: 'Update to v1.2.0 safely keeping your license.',
-        tocTitle: 'Documentary Contents', toc1: '1. Install & Google Flow Connect', toc2: '2. Snap Studio Lite vs Pro License', toc3: '3. Updating Snap Studio Safely', toc4: '4. Complete 3-Step AI Workflow', toc5: '5. v1.2.0 Studio Features Guide', toc6: '6. Troubleshooting & FAQ',
-        watchV1: 'Watch Video #1: Download & Connect', watchV2: 'Watch Video #2: Activate Pro License', watchV3: 'Watch Video #3: Update Snap Studio'
+        navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navSubscribe: 'How to Subscribe', navDocs: 'Documentary + Video', navAbout: 'About', navDownload: 'Download v1.2.0',
+        heroTag: 'ALL-IN-ONE INSTALL, VIDEO WALKTHROUGHS &amp; COMPLETE FEATURE MANUAL',
+        heroTitle: 'Snap Studio <span class="gradient-text">Documentary + Video Explain</span>',
+        heroSub: 'Everything in one place — from downloading and connecting the Chrome extension, activating Pro, and checking updates, to a complete visual tour of the v1.2.0 Light Mode UI: changing clothes, hairstyles, showroom glasses, backdrops, 3D 360° camera angle, biometric crop, and 300 DPI printing.',
+        heroBtnDownload: 'Download Snap Studio v1.2.0 (.zip)', heroBtnStart: 'Start Step 1: Install &amp; Connect ↓',
+        playlistLabel: 'Playable Video Guides (All Compressed &lt; 10 MB)',
+        v1Title: '1. Download, Install &amp; Connect', v1Sub: 'Unzip, Load Unpacked in Chrome &amp; link Google Flow.',
+        v2Title: '2. Apply Pro Extension License', v2Sub: 'Activate CPS key to upgrade Yellow Lite → Gold ★ Pro.',
+        v3Title: '3. Check Updates &amp; Upgrade Safely', v3Sub: 'Update to v1.2.0 while keeping your license &amp; projects.',
+        tocTitle: 'Complete Guide Contents',
+        toc1: 'Download, Install &amp; Connect', toc2: 'UI Introduction &amp; Tour', toc3: 'Apply Pro License (Lite → Pro)',
+        toc4: 'Check Updates &amp; Patches', toc5: 'How to Change Clothes', toc6: 'How to Change Hair',
+        toc7: 'Glasses, Backdrop &amp; Light', toc8: 'Retouch, 3D 360° &amp; Generate', toc9: 'Step 2: Biometric Crop HUD', toc10: 'Step 3: 300 DPI Print &amp; FAQ',
+        watchV1: 'Watch Video #1', watchV2: 'Watch Video #2', watchV3: 'Watch Video #3',
+        c1Title: 'Download, Install &amp; Connect Extension', c1Sub: 'Go from fresh download to a connected Chrome workstation in under 60 seconds.',
+        c2Title: 'UI Introduction &amp; Complete Workspace Tour', c2Sub: 'Understand every bar, button, badge, and studio zone in the clean v1.2.0 Light Mode interface.',
+        c3Title: 'Apply Extension License — Snap Studio Lite → Pro', c3Sub: 'How to activate your license key so your top-left badge upgrades from Yellow Lite to Gold ★ Pro.',
+        c4Title: 'Check Updates, Live Patches &amp; Safe Upgrade', c4Sub: 'Keep Snap Studio current without ever losing your Pro license, settings, or saved projects.',
+        c5Title: 'Step 1A — Upload Photo &amp; How to Change Clothes', c5Sub: 'Swap t-shirts or casual selfies into executive suits, student uniforms, official uniforms, or Khmer silk.',
+        c6Title: 'Step 1B — How to Change Hairstyles', c6Sub: 'Fix messy hair or bangs into neat passport-compliant Asian &amp; studio hairstyles on pure-white preview cards.',
+        c7Title: 'Step 1C — Showroom Glasses, Backdrop &amp; Studio Lighting', c7Sub: 'Remove glasses cleanly, try 40 luxury showroom frames, set Official Blue/White backdrop, and balance studio lighting.',
+        c8Title: 'Step 1D — Skin Retouch, 3D 360° Camera &amp; AI Generate', c8Sub: 'Fine-tune skin smoothness, pick your exact 3D camera angle, and generate your studio portrait via Google Flow.',
+        c9Title: 'Step 2 — Biometric Crop HUD &amp; Official ID Sizing', c9Sub: 'Frame eyes, chin, and crown to exact millimeter standards with one-click Auto Fit.',
+        c10Title: 'Step 3 — 300 DPI Print Sheets, Export &amp; Troubleshooting', c10Sub: 'Auto-layout up to 8 passport photos on 10×15 cm or A4 paper with trim guides and ultra-sharp 300 DPI PNG / PDF export.'
       },
       km: {
-        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន & ក្រោយ', navPricing: 'តម្លៃ', navInstall: 'របៀបដំឡើង', navDocs: 'ឯកសារ + វីដេអូពន្យល់', navDownload: 'ទាញយក v1.2.0',
-        heroTag: 'ឯកសារណែនាំផ្លូវការ និងវីដេអូពន្យល់លម្អិត',
-        heroTitle: 'Snap Studio <span class="gradient-text">ឯកសារ និងវីដេអូពន្យល់</span>',
-        heroSub: 'ទស្សនាវីដេអូពន្យល់គុណភាព HD ទំហំតូចក្រោម 10 MB (ដំណើរការលឿន) និងអានឯកសារណែនាំពេញលេញសម្រាប់ Snap Studio v1.2.0។',
-        playlistLabel: 'បញ្ជីវីដេអូពន្យល់ (ក្រោម 10 MB គ្រប់វីដេអូ)',
-        v1Title: '១. របៀបទាញយក និងភ្ជាប់ Snap Studio', v1Sub: 'ដំឡើងក្នុង Chrome និងភ្ជាប់ Google Flow។',
-        v2Title: '២. របៀបដាក់អាជ្ញាប័ណ្ណ Pro', v2Sub: 'ដំឡើងពី Lite (លឿង) ទៅ Pro (មាស)។',
-        v3Title: '៣. របៀបធ្វើបច្ចុប្បន្នភាព Snap Studio', v3Sub: 'ដំឡើងទៅ v1.2.0 ដោយរក្សាអាជ្ញាប័ណ្ណដដែល។',
-        tocTitle: 'មាតិកាឯកសារ', toc1: '១. ដំឡើង និងភ្ជាប់ Google Flow', toc2: '២. កញ្ចប់ Lite និង Pro', toc3: '៣. ធ្វើបច្ចុប្បន្នភាពដោយសុវត្ថិភាព', toc4: '៤. ដំណើរការ ៣ ជំហានពេញលេញ', toc5: '៥. មុខងារថ្មីៗក្នុង v1.2.0', toc6: '៦. ដោះស្រាយបញ្ហា & សំណួរញឹកញាប់',
-        watchV1: 'មើលវីដេអូទី ១៖ ទាញយក និងភ្ជាប់', watchV2: 'មើលវីដេអូទី ២៖ ដាក់អាជ្ញាប័ណ្ណ Pro', watchV3: 'មើលវីដេអូទី ៣៖ ធ្វើបច្ចុប្បន្នភាព'
+        navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navSubscribe: 'របៀបទិញ', navDocs: 'ឯកសារ + វីដេអូពន្យល់', navAbout: 'អំពីកម្មវិធី', navDownload: 'ទាញយក v1.2.0',
+        heroTag: 'ការណែនាំដំឡើង វីដេអូពន្យល់ និងមគ្គុទ្ទេសក៍ប្រើប្រាស់គ្រប់មុខងារក្នុងទំព័រតែមួយ',
+        heroTitle: 'Snap Studio <span class="gradient-text">ឯកសារ + វីដេអូពន្យល់ពេញលេញ</span>',
+        heroSub: 'រួមបញ្ចូលគ្រប់ជំហានក្នុងទំព័រតែមួយ — ចាប់ពីការទាញយក ដំឡើង និងភ្ជាប់ Chrome Extension ដាក់អាជ្ញាប័ណ្ណ Pro ពិនិត្យ Update ការណែនាំ UI ថ្មី ការប្តូរសម្លៀកបំពាក់ ម៉ូតសក់ វ៉ែនតា Showroom ផ្ទៃខាងក្រោយ កាមេរ៉ា 3D 360° ការកាត់តម្រឹម និងការបោះពុម្ព 300 DPI។',
+        heroBtnDownload: 'ទាញយក Snap Studio v1.2.0 (.zip)', heroBtnStart: 'ចាប់ផ្តើមជំហានទី ១៖ ដំឡើង និងភ្ជាប់ ↓',
+        playlistLabel: 'វីដេអូពន្យល់ផ្ទាល់ (បង្រួមតូចក្រោម 10 MB គ្រប់វីដេអូ)',
+        v1Title: '១. ទាញយក ដំឡើង និងភ្ជាប់ Extension', v1Sub: 'ពន្លា ZIP, Load Unpacked ក្នុង Chrome និងភ្ជាប់ Google Flow។',
+        v2Title: '២. ដាក់អាជ្ញាប័ណ្ណ Pro Extension', v2Sub: 'ដាក់កូដ CPS ដើម្បីប្តូរស្លាក Lite (លឿង) → ★ Pro (មាស)។',
+        v3Title: '៣. ពិនិត្យ Update និងដំឡើងកំណែថ្មី', v3Sub: 'ដំឡើងទៅ v1.2.0 ដោយរក្សាអាជ្ញាប័ណ្ណ និងគម្រោង 100%។',
+        tocTitle: 'មាតិកាមគ្គុទ្ទេសក៍ពេញលេញ',
+        toc1: 'ទាញយក ដំឡើង និងភ្ជាប់', toc2: 'ការណែនាំ UI កម្មវិធី', toc3: 'ដាក់អាជ្ញាប័ណ្ណ Pro (Lite → Pro)',
+        toc4: 'ពិនិត្យ Update &amp; Patch', toc5: 'របៀបប្តូរសម្លៀកបំពាក់', toc6: 'របៀបប្តូរម៉ូតសក់',
+        toc7: 'វ៉ែនតា ផ្ទៃខាងក្រោយ &amp; ពន្លឺ', toc8: 'Retouch, 3D 360° &amp; បង្កើត AI', toc9: 'ជំហានទី ២៖ កាត់តម្រឹម Biometric', toc10: 'ជំហានទី ៣៖ បោះពុម្ព 300 DPI &amp; FAQ',
+        watchV1: 'មើលវីដេអូទី ១', watchV2: 'មើលវីដេអូទី ២', watchV3: 'មើលវីដេអូទី ៣',
+        c1Title: '១. ទាញយក ដំឡើង និងភ្ជាប់ Extension', c1Sub: 'ពីការទាញយក ZIP រហូតដល់ការភ្ជាប់ Google Flow ក្នុង Chrome មិនដល់ ១ នាទី។',
+        c2Title: '២. ការណែនាំ UI និងតំបន់ការងារទាំង ៤', c2Sub: 'ស្វែងយល់ពីគ្រប់ប៊ូតុង ស្លាក Lite/Pro និងផ្ទាំងការងារ Light Mode v1.2.0។',
+        c3Title: '៣. របៀបដាក់អាជ្ញាប័ណ្ណ Pro (Lite → ★ Pro)', c3Sub: 'បញ្ចូលកូដ CPS License Key ដើម្បីដំឡើងស្លាកពីពណ៌លឿង Lite ទៅពណ៌មាស ★ Pro។',
+        c4Title: '៤. ពិនិត្យ Update, Live Patch និងដំឡើងកំណែដោយសុវត្ថិភាព', c4Sub: 'ដំឡើងកំណែថ្មីដោយមិនបាត់អាជ្ញាប័ណ្ណ Pro ឬគម្រោងដែលបានរក្សាទុក។',
+        c5Title: '៥. ជំហាន 1A — បញ្ចូលរូប និងរបៀបប្តូរសម្លៀកបំពាក់', c5Sub: 'ប្តូរទៅជាអាវធំផ្លូវការ ឯកសណ្ឋានសិស្ស ឯកសណ្ឋានមន្ត្រី/នគរបាល អាវខ្មែរ ឬបញ្ចូលរូបអាវផ្ទាល់ខ្លួន។',
+        c6Title: '៦. ជំហាន 1B — របៀបប្តូរម៉ូតសក់ស្អាតៗ', c6Sub: 'ជ្រើសម៉ូតសក់បុរស ១៥ ម៉ូត និងនារី ២០ ម៉ូតលើផ្ទៃសស្អាត ដោយបើកត្រចៀក និងថ្ងាសច្បាស់។',
+        c7Title: '៧. ជំហាន 1C — វ៉ែនតា Showroom, ផ្ទៃខាងក្រោយ និងពន្លឺស្ទូឌីយោ', c7Sub: 'ដោះវ៉ែនតាចេញស្អាត សាកវ៉ែនតា ៤០ ម៉ូត ប្តូរផ្ទៃខៀវ/ស និងជ្រើសពន្លឺស្ទូឌីយោ។',
+        c8Title: '៨. ជំហាន 1D — Skin Retouch, កាមេរ៉ា 3D 360° និងបង្កើតរូប AI', c8Sub: 'កែស្បែកមុខ បង្វិលមុំកាមេរ៉ា 3D 360° និងចុច Generate Portrait ជាមួយ Google Flow។',
+        c9Title: '៩. ជំហានទី ២ — កាត់តម្រឹមមុខតាមស្តង់ដារ Biometric HUD', c9Sub: 'ជ្រើសខ្នាត Passport 3.5×4.5 cm, 4×6 cm, 3×4 cm ឬកំណត់ខ្នាតខ្លួនឯងជាមួយ Auto Fit។',
+        c10Title: '១០. ជំហានទី ៣ — ប្លង់បោះពុម្ព 300 DPI និងការដោះស្រាយបញ្ហា', c10Sub: 'តម្រៀបរូបរហូតដល់ ៨ រូបលើក្រដាស 10×15 cm ឬ A4 ជាមួយបន្ទាត់កាត់ និងរក្សាទុក PNG / PDF។'
       }
     };
 
@@ -562,4 +1099,5 @@
     } catch {}
   </script>
 </body>
+
 </html>
