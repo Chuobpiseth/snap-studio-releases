@@ -858,16 +858,19 @@
       width: 100%;
       border-radius: 8px;
       overflow: hidden;
-      background: #F1F5F9;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #FFFFFF;
+      border: 1px solid rgba(148, 163, 184, 0.24);
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .ext-app-window[data-app-theme="dark"] .sim-node-thumb { background: #0B1325; }
 
     .sim-node-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -1783,30 +1786,30 @@
                   </div>
 
                   <!-- NODE 2: CLOTHES -->
-                  <div class="sim-node" id="nodeClothes" style="left:31.8%;top:22.8%;width:104px;">
+                  <div class="sim-node" id="nodeClothes" style="left:31.8%;top:20.5%;width:108px;cursor:pointer;" title="Click to open Clothes tab">
                     <div class="sim-node-hd" style="color:#4F46E5;"><span>👕 CLOTHES</span><span style="opacity:0.5;">×</span></div>
-                    <div class="sim-node-thumb" style="height:72px;">
-                      <img src="./assets/hero/clothes-suit.jpg" alt="Charcoal Business Suit" />
+                    <div class="sim-node-thumb" style="height:84px;padding:3px;">
+                      <img id="nodeClothesImg" src="./assets/hero/clothes-suit.jpg" alt="Charcoal Business Suit" />
                     </div>
-                    <div class="sim-node-cap">Charcoal Suit &amp; Tie</div>
+                    <div class="sim-node-cap" id="nodeClothesCap">Charcoal Suit &amp; Tie</div>
                   </div>
 
                   <!-- NODE 3: HAIRSTYLE -->
-                  <div class="sim-node" id="nodeHair" style="left:31.8%;top:51.6%;width:104px;">
+                  <div class="sim-node" id="nodeHair" style="left:31.8%;top:50.8%;width:108px;cursor:pointer;" title="Click to open Hair tab">
                     <div class="sim-node-hd" style="color:#DB2777;"><span>✂ HAIRSTYLE</span><span style="opacity:0.5;">×</span></div>
-                    <div class="sim-node-thumb" style="height:72px;">
-                      <img src="./assets/hero/hair-sidepart.jpg" alt="Neat Side Part" />
+                    <div class="sim-node-thumb" style="height:86px;padding:2px;">
+                      <img id="nodeHairImg" src="./assets/hero/hair-sidepart.jpg" alt="Neat Side Part" />
                     </div>
-                    <div class="sim-node-cap">Neat Side Part</div>
+                    <div class="sim-node-cap" id="nodeHairCap">Neat Side Part</div>
                   </div>
 
                   <!-- NODE 4: GLASSES -->
-                  <div class="sim-node" id="nodeGlasses" style="left:31.8%;top:80.1%;width:104px;">
+                  <div class="sim-node" id="nodeGlasses" style="left:31.8%;top:80.5%;width:108px;cursor:pointer;" title="Click to open Glasses tab">
                     <div class="sim-node-hd" style="color:#D97706;"><span>👓 GLASSES</span><span style="opacity:0.5;">×</span></div>
-                    <div class="sim-node-thumb" style="height:64px;background:#FFF;">
-                      <img src="./assets/hero/glasses-rimless.jpg" alt="Rimless Titanium Clear" style="object-fit:contain;padding:3px;" />
+                    <div class="sim-node-thumb" style="height:68px;background:#FFF;padding:3px;">
+                      <img id="nodeGlassesImg" src="./assets/hero/glasses-rimless.jpg" alt="Rimless Titanium Clear" />
                     </div>
-                    <div class="sim-node-cap">Rimless Clear</div>
+                    <div class="sim-node-cap" id="nodeGlassesCap">Rimless Clear</div>
                   </div>
 
                   <!-- NODE 5: BACKGROUND + STUDIO LIGHT -->
@@ -2476,14 +2479,22 @@
       hair: document.getElementById('simTabHair'),
       glasses: document.getElementById('simTabGlasses'),
       backdrop: document.getElementById('simTabBackdrop'),
+      more: document.getElementById('simTabMore'),
     };
+
+    const nodeClothesImg = document.getElementById('nodeClothesImg');
+    const nodeClothesCap = document.getElementById('nodeClothesCap');
+    const nodeHairImg = document.getElementById('nodeHairImg');
+    const nodeHairCap = document.getElementById('nodeHairCap');
+    const nodeGlassesImg = document.getElementById('nodeGlassesImg');
+    const nodeGlassesCap = document.getElementById('nodeGlassesCap');
 
     const PRESET_CATALOG = {
       clothes: [
-        { id: 'khmer', name: 'Khmer Groom Gold', img: './assets/hero/clothes-khmer.jpg' },
-        { id: 'suit', name: 'Charcoal Suit & Tie', img: './assets/hero/clothes-suit.jpg' },
-        { id: 'navy', name: 'Navy Business Suit', img: './assets/hero/clothes-navy.jpg' },
-        { id: 'police', name: 'Cambodian Police', img: './assets/hero/clothes-police.jpg' },
+        { id: 'khmer', name: 'Khmer Groom Gold', img: './assets/hero/clothes-khmer.jpg', contain: true },
+        { id: 'suit', name: 'Charcoal Suit & Tie', img: './assets/hero/clothes-suit.jpg', contain: true },
+        { id: 'navy', name: 'Navy Business Suit', img: './assets/hero/clothes-navy.jpg', contain: true },
+        { id: 'police', name: 'Cambodian Police', img: './assets/hero/clothes-police.jpg', contain: true },
       ],
       glasses: [
         { id: 'rimless', name: 'Rimless Clear', img: './assets/hero/glasses-rimless.jpg', contain: true },
@@ -2492,13 +2503,24 @@
         { id: 'square', name: 'Matte Square', img: './assets/hero/glasses-square.jpg', contain: true },
       ],
       hair: [
-        { id: 'classic', name: 'Classic Short', img: './assets/hero/hair-classic.jpg' },
-        { id: 'sidepart', name: 'Neat Side Part', img: './assets/hero/hair-sidepart.jpg' },
-        { id: 'fade', name: 'Ivy League Fade', img: './assets/hero/hair-fade.jpg' },
-        { id: 'quiff', name: 'Textured Quiff', img: './assets/hero/hair-quiff.jpg' },
+        { id: 'classic', name: 'Classic Short', img: './assets/hero/hair-classic.jpg', contain: true },
+        { id: 'sidepart', name: 'Neat Side Part', img: './assets/hero/hair-sidepart.jpg', contain: true },
+        { id: 'fade', name: 'Ivy League Fade', img: './assets/hero/hair-fade.jpg', contain: true },
+        { id: 'quiff', name: 'Textured Quiff', img: './assets/hero/hair-quiff.jpg', contain: true },
+      ],
+      backdrop: [
+        { id: 'blue', name: 'Passport Blue', img: './assets/hero/backdrop-male.png', contain: true, hex: '#0066CC' },
+        { id: 'white', name: 'Pure Studio White', img: './assets/hero/backdrop-male.png', contain: true, hex: '#FFFFFF' },
+        { id: 'soft', name: 'Soft Studio Even', img: './assets/hero/light-soft.jpg', contain: true, hex: '#0066CC' },
+        { id: 'red', name: 'Studio Crimson', img: './assets/hero/backdrop-male.png', contain: true, hex: '#B91C1C' },
+      ],
+      more: [
+        { id: 'front3d', name: '3D Front Camera', img: './assets/hero/portrait-after.jpg', contain: true },
+        { id: 'retouch', name: 'Natural Soft Skin', img: './assets/hero/portrait-after.jpg', contain: true },
       ],
     };
 
+    const selectedIds = { clothes: 'suit', glasses: 'rimless', hair: 'sidepart', backdrop: 'blue', more: 'front3d' };
     const simState = { imported: false, clothes: false, glasses: false, hair: false, generating: false, done: false };
     let activeSidebarTab = 'clothes';
     let pvPaused = false;
@@ -2512,6 +2534,13 @@
       if (pvRaf) { cancelAnimationFrame(pvRaf); pvRaf = null; }
     }
 
+    function pauseAutoDemoByUser(msg) {
+      pvPaused = true;
+      if (pvPlayPauseBtn) pvPlayPauseBtn.textContent = '▶ Play';
+      clearPvTimers();
+      if (msg && pvLiveCaption) pvLiveCaption.textContent = msg;
+    }
+
     function schedulePv(ms, fn, token) {
       const id = setTimeout(() => {
         if (token !== pvRunToken || pvPaused) return;
@@ -2522,12 +2551,17 @@
 
     function renderSidebarGrid(tab, selectedId) {
       activeSidebarTab = tab;
-      Object.entries(simTabs).forEach(([k, el]) => el && el.classList.toggle('active', k === tab));
+      Object.entries(simTabs).forEach(([k, el]) => {
+        if (!el) return;
+        el.style.cursor = 'pointer';
+        el.classList.toggle('active', k === tab);
+      });
       const items = PRESET_CATALOG[tab] || PRESET_CATALOG.clothes;
+      const resolvedId = selectedId !== undefined ? selectedId : selectedIds[tab];
       simPresetGrid.innerHTML = items.map((item) => `
-        <div class="ext-preset-card ${item.id === selectedId ? 'selected' : ''}" id="simCard-${tab}-${item.id}">
-          <div class="ext-preset-thumb ${item.contain ? 'contain' : ''}">
-            <img src="${item.img}" alt="${item.name}" />
+        <div class="ext-preset-card ${item.id === resolvedId ? 'selected' : ''}" data-tab="${tab}" data-item-id="${item.id}" id="simCard-${tab}-${item.id}" style="cursor:pointer;">
+          <div class="ext-preset-thumb ${item.contain ? 'contain' : ''}" ${item.hex ? `style="background:${item.hex};"` : ''}>
+            <img src="${item.img}" alt="${item.name}" style="object-fit:contain;" />
           </div>
           <div class="ext-preset-name">
             <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</span>
@@ -2535,6 +2569,113 @@
           </div>
         </div>
       `).join('');
+    }
+
+    // Wire ALL real clicks inside the Hero Application Screen (#extAppWindow)!
+    Object.entries(simTabs).forEach(([tabKey, tabEl]) => {
+      if (!tabEl) return;
+      tabEl.style.cursor = 'pointer';
+      tabEl.addEventListener('click', () => {
+        pauseAutoDemoByUser('👆 Interactive · ' + tabKey.toUpperCase());
+        renderSidebarGrid(tabKey, selectedIds[tabKey]);
+      });
+    });
+
+    simPresetGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.ext-preset-card');
+      if (!card) return;
+      const tab = card.getAttribute('data-tab');
+      const itemId = card.getAttribute('data-item-id');
+      const item = (PRESET_CATALOG[tab] || []).find((x) => x.id === itemId);
+      if (!item) return;
+
+      pauseAutoDemoByUser('✓ Selected ' + item.name);
+      simState.imported = true;
+      selectedIds[tab] = itemId;
+
+      if (tab === 'clothes') {
+        simState.clothes = true;
+        if (nodeClothesImg) nodeClothesImg.src = item.img;
+        if (nodeClothesCap) nodeClothesCap.textContent = item.name;
+        flashNode(simNodes.clothes);
+      } else if (tab === 'hair') {
+        simState.hair = true;
+        if (nodeHairImg) nodeHairImg.src = item.img;
+        if (nodeHairCap) nodeHairCap.textContent = item.name;
+        flashNode(simNodes.hair);
+      } else if (tab === 'glasses') {
+        simState.glasses = true;
+        if (nodeGlassesImg) nodeGlassesImg.src = item.img;
+        if (nodeGlassesCap) nodeGlassesCap.textContent = item.name;
+        flashNode(simNodes.glasses);
+      } else if (tab === 'backdrop' && item.hex) {
+        nodeBgPreview.style.background = item.hex;
+        nodeBgHex.textContent = item.hex;
+        nodeBgName.textContent = item.name;
+        flashNode(simNodes.backdrop);
+      }
+
+      renderSidebarGrid(tab, itemId);
+      syncNodeVisuals();
+    });
+
+    if (simImportBtn) {
+      simImportBtn.style.cursor = 'pointer';
+      simImportBtn.addEventListener('click', () => {
+        pauseAutoDemoByUser('✓ Imported Portrait into Node View');
+        simState.imported = true;
+        syncNodeVisuals();
+        flashNode(simNodes.original);
+      });
+    }
+
+    function triggerManualFlowRun() {
+      pvRunToken++;
+      const token = pvRunToken;
+      pvPaused = false;
+      clearPvTimers();
+      simState.imported = true;
+      simState.generating = true;
+      simState.done = false;
+      resultSpotlight.classList.remove('active');
+      syncNodeVisuals();
+      setPvStepUi(4, '5/6 Nano Banana 3 Generating 1–100%…', 76);
+      runFastRingProgress(1500, token, () => {
+        simState.generating = false;
+        simState.done = true;
+        syncNodeVisuals();
+        flashNode(simNodes.output);
+        setPvStepUi(5, '6/6 Studio Portrait Ready · 300 DPI ✓', 100);
+        pauseAutoDemoByUser('✓ Generated! Click Output to view');
+      });
+    }
+
+    if (simGenerateBtn) {
+      simGenerateBtn.style.cursor = 'pointer';
+      simGenerateBtn.addEventListener('click', triggerManualFlowRun);
+    }
+    if (flowNodeBtn) {
+      flowNodeBtn.style.cursor = 'pointer';
+      flowNodeBtn.addEventListener('click', triggerManualFlowRun);
+    }
+
+    if (simNodes.clothes) simNodes.clothes.addEventListener('click', () => { pauseAutoDemoByUser('👆 Editing Clothes'); renderSidebarGrid('clothes', selectedIds.clothes); });
+    if (simNodes.hair) simNodes.hair.addEventListener('click', () => { pauseAutoDemoByUser('👆 Editing Hairstyle'); renderSidebarGrid('hair', selectedIds.hair); });
+    if (simNodes.glasses) simNodes.glasses.addEventListener('click', () => { pauseAutoDemoByUser('👆 Editing Glasses'); renderSidebarGrid('glasses', selectedIds.glasses); });
+    if (simNodes.backdrop) simNodes.backdrop.addEventListener('click', () => { pauseAutoDemoByUser('👆 Editing Backdrop'); renderSidebarGrid('backdrop', selectedIds.backdrop); });
+    if (simNodes.output) simNodes.output.addEventListener('click', () => {
+      if (simState.done) {
+        resultSpotlight.classList.toggle('active');
+      } else {
+        triggerManualFlowRun();
+      }
+    });
+    if (simNodes.original) simNodes.original.addEventListener('dblclick', () => {
+      if (simState.imported) resultSpotlight.classList.toggle('active');
+    });
+    if (resultSpotlight) {
+      resultSpotlight.style.cursor = 'pointer';
+      resultSpotlight.addEventListener('click', () => resultSpotlight.classList.remove('active'));
     }
 
     function moveCursorTo(el, clickAfterMs, onClick, token) {
