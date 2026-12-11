@@ -543,14 +543,12 @@
           <div class="video-caption">
             <div>
               <h3 id="activeVideoTitle">1. Download, Install &amp; Connect Snap Studio</h3>
-              <p id="activeVideoDesc">Full step-by-step video: extract ZIP, load unpacked in Chrome, pin the extension, and connect Google Flow.</p>
             </div>
-            <span class="pill-tag" id="activeVideoBadge">HD 720p · 7.67 MB</span>
           </div>
         </div>
 
         <div class="playlist">
-          <div class="playlist-head" data-i18n="playlistLabel">Playable Video Guides (All Compressed &lt; 10 MB)</div>
+          <div class="playlist-head" data-i18n="playlistLabel">Playable Video Guides</div>
 
           <button class="video-card active" type="button" data-video="download">
             <div class="video-thumb">
@@ -559,8 +557,6 @@
             </div>
             <div class="video-meta">
               <h4 data-i18n="v1Title">1. Download, Install &amp; Connect</h4>
-              <p data-i18n="v1Sub">Unzip, Load Unpacked in Chrome &amp; link Google Flow.</p>
-              <span class="size-chip">7.67 MB · Fast-Start MP4</span>
             </div>
           </button>
 
@@ -571,8 +567,6 @@
             </div>
             <div class="video-meta">
               <h4 data-i18n="v2Title">2. Apply Pro Extension License</h4>
-              <p data-i18n="v2Sub">Activate CPS key to upgrade Yellow Lite → Gold ★ Pro.</p>
-              <span class="size-chip">7.45 MB · Fast-Start MP4</span>
             </div>
           </button>
 
@@ -583,8 +577,6 @@
             </div>
             <div class="video-meta">
               <h4 data-i18n="v3Title">3. Check Updates &amp; Upgrade Safely</h4>
-              <p data-i18n="v3Sub">Update to v1.4.0 while keeping your license &amp; projects.</p>
-              <span class="size-chip">7.58 MB · Fast-Start MP4</span>
             </div>
           </button>
         </div>
@@ -1210,9 +1202,8 @@
 
     function updateActiveVideoMeta() {
       const v = VIDEOS[currentVideoKey];
-      document.getElementById('activeVideoTitle').textContent = currentLang === 'km' ? v.kmTitle : v.enTitle;
-      document.getElementById('activeVideoDesc').textContent = currentLang === 'km' ? v.kmDesc : v.enDesc;
-      document.getElementById('activeVideoBadge').textContent = v.badge;
+      const titleEl = document.getElementById('activeVideoTitle');
+      if (titleEl) titleEl.textContent = currentLang === 'km' ? v.kmTitle : v.enTitle;
     }
 
     function playVideo(key, autoplay = true) {
@@ -1266,7 +1257,7 @@
         heroTitle: 'Snap Studio <span class="gradient-text">Docs &amp; Video Explain</span>',
         heroSub: 'Everything in one place — from downloading and connecting the Chrome extension, subscribing &amp; activating Pro, and checking updates, to a complete visual tour of the v1.4.0 Light Mode UI: 54 official uniforms (Scout, UYFC, Red Cross, CPP &amp; blank white student shirts), Custom Name Label Sub-Node, Bilingual Extra Request, 4K/8K downloads, 3D 360° camera, and 300 DPI printing.',
         heroBtnDownload: 'Download Snap Studio v1.4.0 (.zip)', heroBtnStart: 'Start Step 1: Install &amp; Connect ↓',
-        playlistLabel: 'Playable Video Guides (All Compressed &lt; 10 MB)',
+        playlistLabel: 'Playable Video Guides',
         v1Title: '1. Download, Install &amp; Connect', v1Sub: 'Unzip, Load Unpacked in Chrome &amp; link Google Flow.',
         v2Title: '2. Subscribe &amp; Apply Pro License', v2Sub: 'Activate CPS key to upgrade Yellow Lite → Gold ★ Pro.',
         v3Title: '3. Check Updates &amp; Upgrade Safely', v3Sub: 'Update to v1.4.0 while keeping your license &amp; projects.',
@@ -1410,7 +1401,7 @@
         heroTitle: 'Snap Studio <span class="gradient-text">ឯកសារ + វីដេអូពន្យល់ពេញលេញ</span>',
         heroSub: 'រួមបញ្ចូលគ្រប់ជំហានក្នុងទំព័រតែមួយ — ទាញយក និងដំឡើង v1.4.0, ដាក់អាជ្ញាប័ណ្ណ Pro, សម្លៀកបំពាក់ 54 ម៉ូត (អាវកាយរិទ្ធ, សសយក, កាកបាតក្រហម, គណបក្សប្រជាជន + អាវសិស្សសុទ្ធ), ស្លាកឈ្មោះបិតលើអាវ, តម្រូវការបន្ថែម ខ្មែរ/EN, ទាញយក 4K/8K និងបោះពុម្ព 300 DPI។',
         heroBtnDownload: 'ទាញយក Snap Studio v1.4.0 (.zip)', heroBtnStart: 'ចាប់ផ្តើមជំហានទី ១៖ ដំឡើង និងភ្ជាប់ ↓',
-        playlistLabel: 'វីដេអូពន្យល់ផ្ទាល់ (បង្រួមតូចក្រោម 10 MB គ្រប់វីដេអូ)',
+        playlistLabel: 'វីដេអូពន្យល់ផ្ទាល់',
         v1Title: '១. ទាញយក ដំឡើង និងភ្ជាប់ Extension', v1Sub: 'ពន្លា ZIP, Load Unpacked ក្នុង Chrome និងភ្ជាប់ Google Flow។',
         v2Title: '២. របៀបទិញ និងដាក់អាជ្ញាប័ណ្ណ Pro', v2Sub: 'ដាក់កូដ CPS ដើម្បីប្តូរស្លាក Lite (លឿង) → ★ Pro (មាស)។',
         v3Title: '៣. ពិនិត្យ Update និងដំឡើងកំណែថ្មី', v3Sub: 'ដំឡើងទៅ v1.4.0 ដោយរក្សាអាជ្ញាប័ណ្ណ និងគម្រោង 100%។',
