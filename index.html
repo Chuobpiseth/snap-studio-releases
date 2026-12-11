@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snap Studio v1.4.0 — AI ID Photo Workstation | Phum Digital</title>
+  <title>Snap Studio — Accurate AI ID Photo Extension | Phum Digital</title>
   <link rel="canonical" href="https://snap-studio.phumdigital.org/" />
   <link rel="icon" type="image/svg+xml" href="./assets/snap-studio-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1396,27 +1396,130 @@
     .pv-step-btn.done { border-color: rgba(16, 185, 129, 0.45); color: var(--emerald); }
 
     .pv-progress-track {
-      height: 5px;
+      position: relative;
+      height: 8px;
       border-radius: 999px;
       background: var(--surface-soft);
+      border: 1px solid var(--border);
       overflow: hidden;
+      cursor: pointer;
+      transition: height 0.15s ease;
     }
+    .pv-progress-track:hover { height: 11px; }
     .pv-progress-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #4F46E5, #0EA5E9, #10B981);
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
+      pointer-events: none;
     }
 
-    /* Auto Theme Scroll Showcase Band */
-    .theme-auto-band {
-      margin: 24px 0 12px;
-      padding: 20px 24px;
+    /* Post-Hero CTA Dock (Below Product Stage) */
+    .hero-bottom-cta {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    /* Highlight Card Gender Switcher & Visual Frames */
+    .highlight-head-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+    .gender-toggle-pill {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .gender-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .gender-toggle-btn.active {
+      background: linear-gradient(135deg, #4F46E5, #0EA5E9);
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+    .gender-toggle-btn.active[data-gender="female"] {
+      background: linear-gradient(135deg, #EC4899, #8B5CF6);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
+    }
+    .highlight-img-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .highlight-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: opacity 0.22s ease, transform 0.35s ease;
+    }
+    .highlight-img-frame:hover img { transform: scale(1.02); }
+
+    /* Feature Toolkit Cards with Visual Pictures */
+    .feat-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .feat-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .feat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .feat-card:hover .feat-thumb img { transform: scale(1.04); }
+    .feat-chip {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px);
+      color: #F8FAFC;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .feat-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     /* Sections & Grids */
@@ -1615,31 +1718,18 @@
           <span data-i18n="heroBadge">Direct Google Flow · Nano Banana 3 (Latest Gemini AI)</span>
         </div>
 
-        <h1 data-i18n="heroTitle">Snap Studio <span class="gradient-text">v1.4.0</span> — Liquid Glass AI ID Photo Studio</h1>
+        <h1 data-i18n="heroTitle">Snap Studio — Produce <span class="gradient-text">Accurate ID Photos</span> &amp; Save Time</h1>
         <p data-i18n="heroSubtitle">
-          Turn any casual selfie into a 300 DPI official ID or passport portrait using <strong>Nano Banana 3</strong> directly inside Google Flow — now with <strong>54 Khmer &amp; official uniforms</strong> (Scout, UYFC, Red Cross, CPP + blank white student shirts), <strong>Custom Name Label Sub-Node</strong>, <strong>Khmer/EN Extra Request</strong>, and <strong>4K Free / 8K Pro Upscale Downloads</strong>.
+          The Chrome extension that helps print shops &amp; studios turn any casual selfie into an accurate 300 DPI ID or passport photo directly inside Google Flow — with official uniforms, custom name labels, Asian hairstyles, eyewear, and 4K/8K downloads.
         </p>
 
         <div class="update-live-chip">
           <span class="live-dot"></span>
           <span data-i18n="autoUpdateBadge">Always Up-to-Date — Continuous Free Feature Updates &amp; Cloud Patch Sync</span>
         </div>
-
-        <div class="hero-cta">
-          <button class="btn btn-primary" id="heroDownloadBtn" type="button" data-i18n="ctaDownload">
-            Download Full Extension v1.4.0 (.zip)
-          </button>
-          <a class="btn btn-secondary" href="./docs.html" data-i18n="ctaDocsVideo">
-            Docs &amp; Video Guide
-          </a>
-        </div>
-
-        <div class="trial-banner" data-i18n="trialNote">
-          <span class="badge-lite">Free Trial $0</span> 2 tasks/day • <span class="badge-pro">★ Pro</span> 6 Months: $8 (32,000 ៛) • 12 Months: $12 (48,000 ៛)
-        </div>
       </div>
 
-      <!-- FULL-WIDTH REALISTIC SNAP STUDIO EXTENSION LIVE AUTO-DEMO (PRE-VIDEO + IN-APP 3D + APP THEME) -->
+      <!-- FULL-WIDTH REALISTIC SNAP STUDIO EXTENSION LIVE AUTO-DEMO (PRODUCT FIRST!) -->
       <div class="glass-card hero-stage">
         <div class="stage-mode-bar">
           <div class="stage-tabs">
@@ -1651,7 +1741,9 @@
           </div>
           <div class="stage-tabs">
             <span class="pill-tag" id="pvLiveCaption" style="font-size:10.5px;">● Auto-Playing · 1/6 Import Photo</span>
+            <button class="shot-tab" type="button" id="pvPrevBtn" title="Previous Step">⏮</button>
             <button class="shot-tab" type="button" id="pvPlayPauseBtn">⏸ Pause</button>
+            <button class="shot-tab" type="button" id="pvNextBtn" title="Next Step">⏭</button>
             <button class="shot-tab" type="button" id="pvReplayBtn">↻ Replay</button>
           </div>
         </div>
@@ -1695,22 +1787,6 @@
                 <span class="ext-mini-pill">📱</span>
                 <span class="ext-mini-pill">⚙</span>
                 <span class="ext-mini-pill" style="background:linear-gradient(135deg,#4F46E5,#0EA5E9);color:#FFF;border:none;">🇺🇸 EN · 🇰🇭 ខ្មែរ</span>
-                <label class="pf-theme-switch" style="--pf-toggle-size:6.8px;" title="Toggle Application Light / Dark Screen">
-                  <input type="checkbox" class="pf-theme-switch__checkbox" id="appThemeToggle" />
-                  <div class="pf-theme-switch__container">
-                    <div class="pf-theme-switch__clouds"></div>
-                    <div class="pf-theme-switch__stars-container">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M135.8 3c-.8.8-1.7 1.3-2.8 1.4 1.1.1 2.1.5 2.8 1.4.8.8 1.2 1.8 1.2 3 0-.8.2-1.5.5-2.1.4-.7.9-1.2 1.5-1.6.6-.4 1.3-.6 2-.6-1.1-.1-2.1-.5-2.8-1.4-.8-.8-1.2-1.8-1.2-3 0 1.2-.4 2.2-1.2 3ZM31 23.4c1.1-.1 2.1-.5 2.8-1.3.8-.8 1.2-1.8 1.2-3 0 1.2.4 2.2 1.2 3 .8.8 1.7 1.3 2.8 1.3-.7 0-1.4.2-2 .6-.6.4-1.1.9-1.5 1.6-.4.7-.5 1.4-.5 2.1 0-1.2-.4-2.2-1.2-3-.8-.8-1.7-1.3-2.8-1.3ZM81 25.4c1.1-.1 2.1-.5 2.8-1.3.8-.8 1.2-1.8 1.2-3 0 1.2.4 2.2 1.2 3 .8.8 1.7 1.3 2.8 1.3-.7 0-1.4.2-2 .6-.6.4-1.1.9-1.5 1.6-.4.7-.5 1.4-.5 2.1 0-1.2-.4-2.2-1.2-3-.8-.8-1.7-1.3-2.8-1.3Z" fill="currentColor"/></svg>
-                    </div>
-                    <div class="pf-theme-switch__circle-container">
-                      <div class="pf-theme-switch__sun-moon-container">
-                        <div class="pf-theme-switch__moon">
-                          <div class="pf-theme-switch__spot"></div><div class="pf-theme-switch__spot"></div><div class="pf-theme-switch__spot"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </label>
               </div>
             </div>
 
@@ -1995,9 +2071,9 @@
             </div>
           </div>
 
-          <!-- Pre-Video Clickable Step Scrubber Bar -->
+          <!-- Pre-Video Clickable & Draggable Step Scrubber Bar -->
           <div class="prevideo-bar">
-            <div class="pv-progress-track"><div class="pv-progress-fill" id="pvProgressFill"></div></div>
+            <div class="pv-progress-track" id="pvProgressTrack" title="Click or drag to move to any step"><div class="pv-progress-fill" id="pvProgressFill"></div></div>
             <div class="prevideo-steps">
               <button class="pv-step-btn active" type="button" data-pv-step="0" data-i18n="pv1">1. Import Photo</button>
               <button class="pv-step-btn" type="button" data-pv-step="1" data-i18n="pv2">2. Choose Clothes</button>
@@ -2011,114 +2087,178 @@
 
         <!-- Real Static Screenshot Panel (when user clicks a screenshot tab) -->
         <div id="heroShotPanel" style="display:none;border-radius:18px;overflow:hidden;border:1px solid var(--border);">
-          <img id="heroShotImg" src="./assets/screen-node-view.png" alt="Snap Studio v1.4.0 UI Screenshot" style="width:100%;display:block;height:auto;" />
+          <img id="heroShotImg" src="./assets/screen-node-view.png" alt="Snap Studio UI Screenshot" style="width:100%;display:block;height:auto;" />
+        </div>
+      </div>
+
+      <!-- Download & Docs CTAs BELOW Product Showcase (Users see the Product First!) -->
+      <div class="hero-bottom-cta">
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="heroDownloadBtn" type="button" data-i18n="ctaDownload">
+            Download Full Extension (.zip)
+          </button>
+          <a class="btn btn-secondary" href="./docs.html" data-i18n="ctaDocsVideo">
+            Docs &amp; Video Guide
+          </a>
+        </div>
+        <div class="trial-banner" data-i18n="trialNote">
+          <span class="badge-lite">Free Trial $0</span> 2 tasks/day • <span class="badge-pro">★ Pro</span> 6 Months: $8 (32,000 ៛) • 12 Months: $12 (48,000 ៛)
         </div>
       </div>
     </section>
 
-    <!-- 2. APPLICATION SCREEN THEME SHOWCASE BAND (ONLY AFFECTS APP WINDOW, NOT WEBPAGE) -->
-    <section id="autoThemeBand" class="glass-card theme-auto-band">
-      <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px;">
-        <span class="pill-tag" id="autoThemePill" data-i18n="autoThemePill">APP SCREEN THEME</span>
-        <div>
-          <strong style="font-size:15.5px;display:block;" data-i18n="autoThemeTitle">Extension Screen Light &amp; Dark Mode (App Window Only)</strong>
-          <span style="font-size:13px;color:var(--muted);" data-i18n="autoThemeSub">Switches only the Snap Studio application screen above between clean Light Mode and OLED Dark Mode while keeping the website crisp.</span>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <span style="font-size:12px;font-weight:700;color:var(--cyan);" id="autoThemeStateText">App Screen: Light Mode</span>
-        <label class="pf-theme-switch" title="Synced Application Screen Light / Dark Switch">
-          <input type="checkbox" class="pf-theme-switch__checkbox" id="bandThemeToggle" />
-          <div class="pf-theme-switch__container">
-            <div class="pf-theme-switch__clouds"></div>
-            <div class="pf-theme-switch__stars-container">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M135.8 3c-.8.8-1.7 1.3-2.8 1.4 1.1.1 2.1.5 2.8 1.4.8.8 1.2 1.8 1.2 3 0-.8.2-1.5.5-2.1.4-.7.9-1.2 1.5-1.6.6-.4 1.3-.6 2-.6-1.1-.1-2.1-.5-2.8-1.4-.8-.8-1.2-1.8-1.2-3 0 1.2-.4 2.2-1.2 3ZM31 23.4c1.1-.1 2.1-.5 2.8-1.3.8-.8 1.2-1.8 1.2-3 0 1.2.4 2.2 1.2 3 .8.8 1.7 1.3 2.8 1.3-.7 0-1.4.2-2 .6-.6.4-1.1.9-1.5 1.6-.4.7-.5 1.4-.5 2.1 0-1.2-.4-2.2-1.2-3-.8-.8-1.7-1.3-2.8-1.3ZM81 25.4c1.1-.1 2.1-.5 2.8-1.3.8-.8 1.2-1.8 1.2-3 0 1.2.4 2.2 1.2 3 .8.8 1.7 1.3 2.8 1.3-.7 0-1.4.2-2 .6-.6.4-1.1.9-1.5 1.6-.4.7-.5 1.4-.5 2.1 0-1.2-.4-2.2-1.2-3-.8-.8-1.7-1.3-2.8-1.3Z" fill="currentColor"/></svg>
-            </div>
-            <div class="pf-theme-switch__circle-container">
-              <div class="pf-theme-switch__sun-moon-container">
-                <div class="pf-theme-switch__moon">
-                  <div class="pf-theme-switch__spot"></div><div class="pf-theme-switch__spot"></div><div class="pf-theme-switch__spot"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </label>
-      </div>
-    </section>
-
-    <!-- 3. v1.4.0 STUDIO HIGHLIGHTS (Lighting, Hairstyles & In-App 3D Workspace) -->
+    <!-- 2. EVERGREEN STUDIO VISUAL ENGINE & HIGHLIGHTS (No Version Hardcoded + Male/Female Switchers + Real Node View UI) -->
     <section class="section" id="studio-highlights">
-      <h2 class="section-title" data-i18n="s3dHeading">Studio v1.4.0 Visual Engine &amp; Highlights</h2>
-      <p class="section-sub" data-i18n="s3dSub">Built directly into the Snap Studio extension window — with 54 official uniforms, Custom Name Label Sub-Node, Bilingual Extra Request, 4K/8K Upscale, 8 studio lights, and 3D 360° camera control.</p>
+      <h2 class="section-title" data-i18n="s3dHeading">Studio Visual Engine &amp; Highlights</h2>
+      <p class="section-sub" data-i18n="s3dSub">Built directly into the Snap Studio Chrome extension — with 8 real studio lighting styles for both Male &amp; Female, 55 official uniforms, 35 single-model Asian hairstyles, and live Node View pipeline.</p>
 
       <div class="grid-3">
+        <!-- Card 1: 8 Real Studio Lighting Styles (Male & Female Switcher!) -->
         <article class="glass-card card" style="display:grid;gap:12px;">
-          <img src="./assets/lighting-8styles-v130.jpg" alt="8 Real Studio Lighting Styles" style="width:100%;border-radius:14px;border:1px solid var(--border);" />
+          <div class="highlight-head-row">
+            <span class="pill-tag" data-i18n="hlLightTag">8 STUDIO LIGHTS</span>
+            <div class="gender-toggle-pill" role="group" aria-label="Studio lighting gender switch">
+              <button type="button" class="gender-toggle-btn active" data-hl-target="light" data-gender="male" data-i18n="lblMale">👨 Male</button>
+              <button type="button" class="gender-toggle-btn" data-hl-target="light" data-gender="female" data-i18n="lblFemale">👩 Female</button>
+            </div>
+          </div>
+          <div class="highlight-img-frame">
+            <img id="hlLightImg" src="./assets/lighting-8styles-v130.jpg" alt="8 Real Studio Lighting Styles — Male & Female" />
+          </div>
           <div>
-            <span class="pill-tag" style="margin-bottom:6px;display:inline-block;">STUDIO LIGHTING</span>
-            <h3 data-i18n="newLightTitle">8 Real Studio Lighting Styles</h3>
-            <p data-i18n="newLightDesc">Soft Studio Even, High-Key Bright ID, Butterfly Beauty, Rembrandt Classic, Natural Daylight, Warm Golden 4000K, Crisp Cool 6000K, and Editorial Rim Glow.</p>
+            <h3 data-i18n="newLightTitle">8 Real Studio Lighting Styles (Male &amp; Female)</h3>
+            <p data-i18n="newLightDesc">Soft Studio Even, High-Key Bright ID, Butterfly Beauty, Rembrandt Classic, Natural Daylight, Warm Golden 4000K, Crisp Cool 6000K, and Editorial Rim Glow — tailored previews for both men and women.</p>
           </div>
         </article>
 
+        <!-- Card 2: Official Uniforms & 35 Asian Hairstyles (Male & Female Switcher!) -->
         <article class="glass-card card" style="display:grid;gap:12px;">
-          <img src="./assets/hairstyles-male-v130.jpg" alt="Single-model fair-skinned Asian hairstyles" style="width:100%;border-radius:14px;border:1px solid var(--border);" />
+          <div class="highlight-head-row">
+            <span class="pill-tag" data-i18n="hlHairTag">35 ASIAN HAIRSTYLES</span>
+            <div class="gender-toggle-pill" role="group" aria-label="Hairstyle gender switch">
+              <button type="button" class="gender-toggle-btn active" data-hl-target="hair" data-gender="male" data-i18n="lblMale">👨 Male</button>
+              <button type="button" class="gender-toggle-btn" data-hl-target="hair" data-gender="female" data-i18n="lblFemale">👩 Female</button>
+            </div>
+          </div>
+          <div class="highlight-img-frame">
+            <img id="hlHairImg" src="./assets/hairstyles-male-v130.jpg" alt="Single-model fair-skinned Asian hairstyles — Male & Female" />
+          </div>
           <div>
-            <span class="pill-tag" style="margin-bottom:6px;display:inline-block;">NEW v1.4.0 · 54 OUTFITS</span>
-            <h3 data-i18n="newHairTitle">54 Official Uniforms &amp; 35 Asian Hairstyles</h3>
-            <p data-i18n="newHairDesc">Includes Scout (អាវកាយរិទ្ធ), UYFC (អាវ សសយក), Red Cross (អាវកាកបាតក្រហម), CPP (អាវគណបក្សប្រជាជន), 6 pure blank white student shirts, custom Name Label badges, and 35 single-model hairstyles.</p>
+            <h3 data-i18n="newHairTitle">55 Official Uniforms &amp; 35 Asian Hairstyles</h3>
+            <p data-i18n="newHairDesc">15 Male + 20 Female Asian hairstyles on consistent models, plus 55 Cambodian &amp; formal uniforms (Traffic Police, Scout, UYFC, Red Cross, CPP, pure blank white student shirts) and custom clothes upload.</p>
           </div>
         </article>
 
+        <!-- Card 3: Real Node View UI, Extra Request & 4K/8K Export (Replaced 3D Cartoon Grid with Real Node View UI!) -->
         <article class="glass-card card" style="display:grid;gap:12px;">
-          <img src="./assets/backdrop-3d-v130.jpg" alt="3D Cartoon Dynamic Backdrop Models" style="width:100%;border-radius:14px;border:1px solid var(--border);" />
+          <div class="highlight-head-row">
+            <span class="pill-tag" data-i18n="hlNodeTag">LIVE NODE VIEW · 4K / 8K</span>
+            <span style="font-size:11px;font-weight:700;color:var(--cyan);" data-i18n="hlNodeSubTag">Real Extension UI</span>
+          </div>
+          <div class="highlight-img-frame">
+            <img src="./assets/screen-node-view.png" alt="Snap Studio Real Interactive Node View UI" />
+          </div>
           <div>
-            <span class="pill-tag" style="margin-bottom:6px;display:inline-block;">NODE + 4K/8K + 3D</span>
-            <h3 data-i18n="newViewsTitle">Node Pipeline, Extra Request &amp; 4K/8K Export</h3>
-            <p data-i18n="newViewsDesc">Connect Clothes → Custom Name Label → Backdrop → Flow Node (with Khmer/EN Extra Request) → 4K Free / 8K Pro Upscale, plus 9:16 Portrait &amp; Interactive 3D 360°.</p>
-            <button type="button" class="btn btn-secondary" id="launchInApp3dBtn" style="margin-top:10px;padding:7px 14px;font-size:12px;" data-i18n="btnTryInApp3d">Open 3D 360° in App Window ↑</button>
+            <h3 data-i18n="newViewsTitle">Node View Pipeline, Extra Request &amp; 4K/8K Export</h3>
+            <p data-i18n="newViewsDesc">Connect Original → Clothes → Custom Name Label → Hair/Glasses → Backdrop → Flow Node (with Khmer/EN Extra Request) → 4K Free / 8K Pro Upscale, plus 9:16 Portrait &amp; Interactive 3D 360°.</p>
+            <button type="button" class="btn" id="launchInApp3dBtn" style="margin-top:10px;padding:8px 14px;font-size:12px;background:rgba(79,70,229,0.1);border-color:rgba(79,70,229,0.3);color:#4338CA;" data-i18n="btnTryInApp3d">Open 3D 360° in App Window ↑</button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 5. COMPLETE FEATURE TOOLKIT -->
+    <!-- 3. COMPLETE STUDIO FEATURE TOOLKIT (Scanned App Capabilities + Visual Pictures on Every Card) -->
     <section class="section" id="features">
       <h2 class="section-title" data-i18n="featHeading">Complete Studio Feature Toolkit</h2>
-      <p class="section-sub" data-i18n="featSub">Built with high-end Liquid Glass UI, direct Nano Banana 3 automation in Google Flow, custom stick-on uniform name plates, and 4K/8K studio downloads.</p>
+      <p class="section-sub" data-i18n="featSub">Every tool built into Snap Studio — from Interactive Node View and custom name plates to free Google account Nano Banana automation, 4K/8K downloads, and 300 DPI printing.</p>
 
       <div class="grid-4">
-        <article class="glass-card card">
-          <h3 data-i18n="ftNodeTitle">Interactive Node View &amp; Name Label</h3>
-          <p data-i18n="ftNodeDesc">Visualize Original → Clothes → Custom Name Label Image (custom font size &amp; colors) → Hair/Glasses → Backdrop &amp; Light → Flow → Output with double-click zoom.</p>
+        <article class="glass-card feat-card">
+          <div class="feat-thumb">
+            <img src="./assets/screen-node-view.png" alt="Interactive Node View & Uniform Name Label" />
+            <span class="feat-chip">Node + Name Label</span>
+          </div>
+          <div class="feat-body">
+            <h3 data-i18n="ftNodeTitle">Interactive Node View &amp; Name Label</h3>
+            <p data-i18n="ftNodeDesc">Build visual pipelines from Original → Clothes → Custom Name Label Plate (editable Khmer/EN text, font size &amp; colors) → Hair/Glasses → Backdrop &amp; Light → Flow → Output.</p>
+          </div>
         </article>
-        <article class="glass-card card">
-          <h3 data-i18n="ftHairTitle">54 Official &amp; Cambodian Uniforms</h3>
-          <p data-i18n="ftHairDesc">New Scout (អាវកាយរិទ្ធ), UYFC (អាវ សសយក), Red Cross (អាវកាកបាតក្រហម), CPP (អាវគណបក្សប្រជាជន), 6 zero-logo blank white student shirts, plus 35 Asian hairstyles.</p>
+
+        <article class="glass-card feat-card">
+          <div class="feat-thumb">
+            <img src="./assets/screen-clothes.png" alt="55 Official & Cambodian Uniforms + Custom Upload" />
+            <span class="feat-chip">55 Uniforms + Upload</span>
+          </div>
+          <div class="feat-body">
+            <h3 data-i18n="ftHairTitle">55 Official &amp; Cambodian Uniforms + Custom Upload</h3>
+            <p data-i18n="ftHairDesc">Includes Traffic Police (ឈុតប៉ូលីចរាចរណ៍), Scout, UYFC, Red Cross, CPP, Police/Military/Civil, 6 pure blank white student shirts, Khmer silk &amp; suits — or upload any custom clothes you prefer.</p>
+          </div>
         </article>
-        <article class="glass-card card">
-          <h3 data-i18n="ftFlowTitle">Nano Banana 3 + Bilingual Extra Request</h3>
-          <p data-i18n="ftFlowDesc">Works directly with Google Flow's Nano Banana 3, Pro, and 2 — plus an in-node Khmer &amp; English Extra Request box (e.g. hat, cap, smile) with strict zero-face-change lock.</p>
+
+        <article class="glass-card feat-card">
+          <div class="feat-thumb">
+            <img src="./assets/screen-backdrop.png" alt="Direct Nano Banana 3 in Google Flow with Free Google Account" />
+            <span class="feat-chip">Free Gmail Compatible</span>
+          </div>
+          <div class="feat-body">
+            <h3 data-i18n="ftFlowTitle">Direct Nano Banana in Google Flow (Even Free Gmail)</h3>
+            <p data-i18n="ftFlowDesc">Connects straight to Google Flow's Nano Banana 3, Pro &amp; 2 models even with a free Google account (zero external API keys), plus an in-node Khmer &amp; English Extra Request box with 100% face lock.</p>
+          </div>
         </article>
-        <article class="glass-card card">
-          <h3 data-i18n="ftAutoUpdTitle">4K (Free) &amp; 8K Pro Upscale Downloads</h3>
-          <p data-i18n="ftAutoUpdDesc">Fetches native lossless full-size images from Flow and upscales cleanly: up to 2K &amp; 4K UHD for Lite/Free users and 8K Studio Master exclusively for ★ Pro members.</p>
+
+        <article class="glass-card feat-card">
+          <div class="feat-thumb">
+            <img src="./assets/demo-man-pro.jpg" alt="4K Free & 8K Pro Upscale Downloads" />
+            <span class="feat-chip">4K Free · 8K ★Pro</span>
+          </div>
+          <div class="feat-body">
+            <h3 data-i18n="ftAutoUpdTitle">Up to 4K (Free Gmail) &amp; 8K Upscale (Pro)</h3>
+            <p data-i18n="ftAutoUpdDesc">Extracts native lossless output from Flow: free Google / Lite users can download crisp images up to 2K &amp; 4K UHD, while ★ Pro subscribers unlock exclusive 8K Studio Master upscaling.</p>
+          </div>
         </article>
-        <article class="glass-card card">
-          <h3 data-i18n="ftPortraitTitle">9:16 Portrait Smartphone View</h3>
-          <p data-i18n="ftPortraitDesc">Switch Window ↔ 9:16 Vertical View anytime with a compact bottom menu dock, full-screen bottom-to-up slide sheet, and bottom zoom HUD.</p>
+
+        <article class="glass-card feat-card">
+          <div class="feat-thumb">
+            <img src="./assets/screen-hair.png" alt="35 Asian Hairstyles, 20 Showroom Glasses & Makeup" />
+            <span class="feat-chip">Hair · Glasses · Makeup</span>
+          </div>
+          <div class="feat-body">
+            <h3 data-i18n="ftGlassesTitle">35 Asian Hairstyles, 20 Glasses &amp; Makeup</h3>
+            <p data-i18n="ftGlassesDesc">15 Male + 20 Female Asian hairstyles, 10 Female studio makeup presets, skin retouching, glare-free glasses removal, and 20 luxury tabletop showroom optical frames.</p>
+          </div>
         </article>
-        <article class="glass-card card">
-          <h3 data-i18n="ftGlassesTitle">20 Showroom Eyewear Styles</h3>
-          <p data-i18n="ftGlassesDesc">Keep original glasses, remove glare/frames cleanly for passport rules, or try 20 luxury tabletop showroom optical frames.</p>
+
+        <article class="glass-card feat-card">
+          <div class="feat-thumb">
+            <img src="./assets/screen-3d.png" alt="Real-Time 3D 360 Camera & 9:16 Portrait View" />
+            <span class="feat-chip">3D 360° + 9:16 Mode</span>
+          </div>
+          <div class="feat-body">
+            <h3 data-i18n="ftPortraitTitle">Real-Time 3D 360° Rig &amp; 9:16 Portrait View</h3>
+            <p data-i18n="ftPortraitDesc">Drag the Three.js 360° camera angle &amp; framing mannequin in real time, and switch anytime between Desktop Window and compact 9:16 Vertical Smartphone View with full-screen slide sheet.</p>
+          </div>
         </article>
-        <article class="glass-card card">
-          <h3 data-i18n="ftCropTitle">Biometric Crop &amp; 300 DPI Print</h3>
-          <p data-i18n="ftCropDesc">Exact 3.5×4.5 cm, 4×6 cm, 3×4 cm presets, Auto-Fit centering, and 10×15 cm / A4 print sheets with 2mm cut gaps at true 300 DPI.</p>
+
+        <article class="glass-card feat-card">
+          <div class="feat-thumb">
+            <img src="./assets/screen-print.png" alt="Biometric Crop HUD & True 300 DPI Print Sheets" />
+            <span class="feat-chip">300 DPI PNG / PDF</span>
+          </div>
+          <div class="feat-body">
+            <h3 data-i18n="ftCropTitle">Biometric Crop HUD &amp; 300 DPI Print Sheets</h3>
+            <p data-i18n="ftCropDesc">Auto-Fit biometric oval for 3.5×4.5 cm, 4×6 cm, 3×4 cm &amp; custom CM/MM/INCH sizes, plus instant 10×15 cm (6/8 photos) &amp; A4 sheets with 2mm cut gaps and trim guides.</p>
+          </div>
         </article>
-        <article class="glass-card card">
-          <h3 data-i18n="ftLogTitle">Hardened Privacy, Auto-Updates &amp; .log</h3>
-          <p data-i18n="ftLogDesc">Zero personal data collected, clearable browser storage, real-time CPS expiry alerts, automatic cloud patches every ~2 weeks, and redacted .log Telegram support.</p>
+
+        <article class="glass-card feat-card">
+          <div class="feat-thumb">
+            <img src="./assets/screen-settings.png" alt="Project Hub, Auto-Updates, Privacy & .log Support" />
+            <span class="feat-chip">Privacy + Auto-Sync</span>
+          </div>
+          <div class="feat-body">
+            <h3 data-i18n="ftLogTitle">Project Hub, Auto-Updates &amp; Hardened Privacy</h3>
+            <p data-i18n="ftLogDesc">Local Project Hub with Undo/Redo, zero personal data collected, clearable browser storage, automatic cloud patch sync, and 1-click redacted .log diagnostic export for Telegram support.</p>
+          </div>
         </article>
       </div>
     </section>
@@ -2146,8 +2286,8 @@
           <div class="demo-body"><h3 data-i18n="d8Title">Teen (17yo) • Glasses Off + Hair + White</h3><p data-i18n="d8Desc">Thick glasses cleanly removed and styled into a crisp school ID haircut on Pure Studio White.</p></div>
         </article>
         <article class="glass-card demo-card">
-          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-woman-khmer.jpg" alt="Khmer Silk Woman" /></div>
-          <div class="demo-body"><h3 data-i18n="d6Title">Khmer Style • Glasses Off + Bun + White</h3><p data-i18n="d6Desc">Eyeglasses cleanly removed, sleek bun showing ears clearly, in cream-gold Khmer silk on Pure White.</p></div>
+          <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-woman-khmer.jpg" alt="Khmer Silk Anti-Glare Glasses Blue Backdrop" /></div>
+          <div class="demo-body"><h3 data-i18n="d6Title">Khmer Silk • Anti-Glare Glasses + Blue</h3><p data-i18n="d6Desc">Dim low-light room selfie with harsh lens glare upgraded with new clear anti-glare frames, Khmer silk, and Official Blue.</p></div>
         </article>
         <article class="glass-card demo-card">
           <div class="demo-media"><div class="demo-labels"><span class="badge-before" data-i18n="lblBefore">BEFORE</span><span class="badge-after" data-i18n="lblAfter">AFTER AI</span></div><img src="./assets/demo-female-police.jpg" alt="Cambodia Police Female" /></div>
@@ -2268,7 +2408,7 @@
             <p data-i18n="plan6mDesc">Unlimited daily ID &amp; passport portrait generations for 6 full months — unlocks Gold ★ Pro badge.</p>
             <ul class="list">
               <li data-i18n="p61">Unlimited Nano Banana 3 / Pro / 2 generations for 6 months</li>
-              <li data-i18n="p62">All 54 Outfits + Custom Name Label, 35 Hair, 20 Glasses &amp; 8 Lights</li>
+              <li data-i18n="p62">All 55 Outfits + Custom Name Label, 35 Hair, 20 Glasses &amp; 8 Lights</li>
               <li data-i18n="p63">Exclusive 8K Studio Master upscale download + Extra Request</li>
               <li data-i18n="p64">All free updates, patches &amp; Telegram support included</li>
             </ul>
@@ -2299,7 +2439,7 @@
             <p data-i18n="planProDesc">Best value for photo shops &amp; studios — full 12 months unlimited generations with Gold ★ Pro badge.</p>
             <ul class="list">
               <li data-i18n="pp1">Unlimited Nano Banana 3 / Pro / 2 generations for 12 months</li>
-              <li data-i18n="pp2">All 54 Outfits + Custom Name Label, 35 Hair, 20 Glasses &amp; 8 Lights</li>
+              <li data-i18n="pp2">All 55 Outfits + Custom Name Label, 35 Hair, 20 Glasses &amp; 8 Lights</li>
               <li data-i18n="pp3">Exclusive 8K Studio Master upscale download + save $6/year (24,000 ៛)</li>
               <li data-i18n="pp4">Priority continuous updates, new features &amp; Phum Digital support</li>
             </ul>
@@ -2324,8 +2464,8 @@
             <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
               <img src="./assets/snap-studio-logo.svg" alt="Snap Studio" width="52" height="52" style="border-radius:14px;" />
               <div>
-                <h2 style="margin:0;font-size:21px;font-weight:800;" data-i18n="aboutTitle">About Snap Studio v1.4.0</h2>
-                <p style="margin:2px 0 0;font-size:13px;" data-i18n="aboutOwner">Built &amp; Owned Exclusively by <strong>Chuob Piseth (Phum Digital)</strong></p>
+                <h2 style="margin:0;font-size:21px;font-weight:800;" data-i18n="aboutTitle">About Snap Studio</h2>
+                <p style="margin:2px 0 0;font-size:13px;" data-i18n="aboutOwner">Built &amp; Owned Exclusively by <strong>ជុប ពិសិដ្ឋ · Chuob Piseth (Phum Digital)</strong></p>
               </div>
             </div>
             <p style="font-size:14px;line-height:1.75;margin:0;" data-i18n="aboutBody">
@@ -2365,10 +2505,10 @@
   <footer>
     <div class="container">
       <p>
-        <strong>Snap Studio v1.4.0</strong> by <strong>Chuob Piseth (Phum Digital)</strong> •
-        Telegram: <a href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="color:var(--cyan);font-weight:700;">@phum_digital</a>
+        <strong>Snap Studio</strong> by <strong>ជុប ពិសិដ្ឋ</strong> (Founder) •
+        Telegram: <a href="https://t.me/phum_digital" target="_blank" rel="noreferrer" style="color:var(--cyan);font-weight:700;">Phum Digital</a>
       </p>
-      <p style="font-size:12px;opacity:0.75;" data-i18n="footerCopy">Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.</p>
+      <p style="font-size:12px;opacity:0.78;" data-i18n="footerCopy">Copyright All Reserved 2026.</p>
     </div>
   </footer>
 
@@ -2448,10 +2588,14 @@
     const nodeBgHex = document.getElementById('nodeBgHex');
     const nodeBgName = document.getElementById('nodeBgName');
     const pvLiveCaption = document.getElementById('pvLiveCaption');
+    const pvProgressTrack = document.getElementById('pvProgressTrack');
     const pvProgressFill = document.getElementById('pvProgressFill');
+    const pvPrevBtn = document.getElementById('pvPrevBtn');
     const pvPlayPauseBtn = document.getElementById('pvPlayPauseBtn');
+    const pvNextBtn = document.getElementById('pvNextBtn');
     const pvReplayBtn = document.getElementById('pvReplayBtn');
     const pvStepBtns = Array.from(document.querySelectorAll('[data-pv-step]'));
+    let currentPvStep = 0;
 
     const simNodes = {
       original: document.getElementById('nodeOriginal'),
@@ -2770,6 +2914,7 @@
     }
 
     function setPvStepUi(stepIdx, captionText, progressPct) {
+      currentPvStep = stepIdx;
       pvStepBtns.forEach((b, i) => {
         b.classList.toggle('active', i === stepIdx);
         b.classList.toggle('done', i < stepIdx);
@@ -2927,9 +3072,56 @@
       btn.addEventListener('click', () => {
         pvPaused = false;
         pvPlayPauseBtn.textContent = '⏸ Pause';
-        startSequenceFrom(Number(btn.getAttribute('data-pv-step')) || 0);
+        currentPvStep = Number(btn.getAttribute('data-pv-step')) || 0;
+        startSequenceFrom(currentPvStep);
       });
     });
+
+    if (pvPrevBtn) {
+      pvPrevBtn.addEventListener('click', () => {
+        pvPaused = false;
+        pvPlayPauseBtn.textContent = '⏸ Pause';
+        currentPvStep = Math.max(0, currentPvStep - 1);
+        startSequenceFrom(currentPvStep);
+      });
+    }
+    if (pvNextBtn) {
+      pvNextBtn.addEventListener('click', () => {
+        pvPaused = false;
+        pvPlayPauseBtn.textContent = '⏸ Pause';
+        currentPvStep = (currentPvStep + 1) % 6;
+        startSequenceFrom(currentPvStep);
+      });
+    }
+    if (pvProgressTrack) {
+      const scrubToClientX = (clientX) => {
+        const rect = pvProgressTrack.getBoundingClientRect();
+        const ratio = Math.min(0.999, Math.max(0, (clientX - rect.left) / Math.max(1, rect.width)));
+        const idx = Math.floor(ratio * 6);
+        pvPaused = false;
+        pvPlayPauseBtn.textContent = '⏸ Pause';
+        currentPvStep = idx;
+        startSequenceFrom(idx);
+      };
+      let pvDragging = false;
+      pvProgressTrack.addEventListener('pointerdown', (e) => {
+        pvDragging = true;
+        pvProgressTrack.setPointerCapture(e.pointerId);
+        scrubToClientX(e.clientX);
+      });
+      pvProgressTrack.addEventListener('pointermove', (e) => {
+        if (!pvDragging) return;
+        const rect = pvProgressTrack.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        pvProgressFill.style.width = Math.round(ratio * 100) + '%';
+      });
+      pvProgressTrack.addEventListener('pointerup', (e) => {
+        if (!pvDragging) return;
+        pvDragging = false;
+        scrubToClientX(e.clientX);
+        try { pvProgressTrack.releasePointerCapture(e.pointerId); } catch {}
+      });
+    }
 
     pvPlayPauseBtn.addEventListener('click', () => {
       pvPaused = !pvPaused;
@@ -2938,26 +3130,22 @@
         clearPvTimers();
         pvLiveCaption.textContent = pvLiveCaption.textContent.replace('● Auto-Playing', '⏸ Paused');
       } else {
-        startSequenceFrom(0);
+        startSequenceFrom(currentPvStep);
       }
     });
 
     pvReplayBtn.addEventListener('click', () => {
       pvPaused = false;
       pvPlayPauseBtn.textContent = '⏸ Pause';
+      currentPvStep = 0;
       startSequenceFrom(0);
     });
 
-    // Launch auto pre-video smoothly after layout paints (with optional ?step=&mode=&appDark= preview hooks)
+    // Launch auto pre-video smoothly after layout paints (with optional ?step=&mode= preview hooks)
     renderSidebarGrid('clothes', 'suit');
     const urlParams = new URLSearchParams(window.location.search);
     const initStepParam = urlParams.get('step');
     const initModeParam = urlParams.get('mode');
-    const initDarkParam = urlParams.get('appDark');
-
-    if (initDarkParam === '1') {
-      extAppWindow.setAttribute('data-app-theme', 'dark');
-    }
 
     if (initModeParam === '3d') {
       setTimeout(() => setAppWorkspaceMode('3d'), 250);
@@ -3026,56 +3214,34 @@
       });
     });
 
-    // 3. Scoped Application Screen Light / Dark Theme (Strictly App Window Only — Webpage Stays Light)
-    const appThemeToggle = document.getElementById('appThemeToggle');
-    const bandThemeToggle = document.getElementById('bandThemeToggle');
-    const autoThemeStateText = document.getElementById('autoThemeStateText');
-    let userManuallyPickedTheme = false;
-    let autoThemeTimer = null;
-
-    function applyAppTheme(dark, fromUser = false) {
-      extAppWindow.setAttribute('data-app-theme', dark ? 'dark' : 'light');
-      if (appThemeToggle) appThemeToggle.checked = dark;
-      if (bandThemeToggle) bandThemeToggle.checked = dark;
-      if (autoThemeStateText) autoThemeStateText.textContent = dark ? 'App Screen: Dark Mode' : 'App Screen: Light Mode';
-      if (fromUser) {
-        userManuallyPickedTheme = true;
-        clearInterval(autoThemeTimer);
-        try { localStorage.setItem('snap_app_screen_theme_v1', dark ? 'dark' : 'light'); } catch {}
-      }
-    }
-
-    try {
-      const saved = localStorage.getItem('snap_app_screen_theme_v1');
-      if (initDarkParam === '1') {
-        applyAppTheme(true, true);
-      } else if (saved === 'dark' || saved === 'light') {
-        applyAppTheme(saved === 'dark', false);
-      } else {
-        applyAppTheme(false, false);
-      }
-    } catch { applyAppTheme(false, false); }
-
-    if (appThemeToggle) appThemeToggle.addEventListener('change', () => applyAppTheme(appThemeToggle.checked, true));
-    if (bandThemeToggle) bandThemeToggle.addEventListener('change', () => applyAppTheme(bandThemeToggle.checked, true));
-
-    // Gently demonstrate Light <-> Dark ONLY on the Application Screen when scrolled into view
-    const autoThemeBand = document.getElementById('autoThemeBand');
-    if ('IntersectionObserver' in window && autoThemeBand) {
-      const obs = new IntersectionObserver((entries) => {
-        const visible = entries[0]?.isIntersecting;
-        clearInterval(autoThemeTimer);
-        if (visible && !userManuallyPickedTheme) {
+    // 3. Highlight Card Male / Female Switchers (Studio Lighting & Asian Hairstyles)
+    const HL_MEDIA = {
+      light: {
+        male: './assets/lighting-8styles-v130.jpg',
+        female: './assets/lighting-8styles-female.jpg',
+      },
+      hair: {
+        male: './assets/hairstyles-male-v130.jpg',
+        female: './assets/hairstyles-female-v130.jpg',
+      },
+    };
+    document.querySelectorAll('.gender-toggle-btn[data-hl-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-hl-target');
+        const gender = btn.getAttribute('data-gender') === 'female' ? 'female' : 'male';
+        document.querySelectorAll(`.gender-toggle-btn[data-hl-target="${target}"]`).forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        const imgEl = document.getElementById(target === 'light' ? 'hlLightImg' : 'hlHairImg');
+        if (imgEl && HL_MEDIA[target] && HL_MEDIA[target][gender]) {
+          imgEl.style.opacity = '0.35';
           setTimeout(() => {
-            if (!userManuallyPickedTheme) applyAppTheme(!appThemeToggle.checked, false);
-          }, 700);
-          autoThemeTimer = setInterval(() => {
-            if (!userManuallyPickedTheme) applyAppTheme(!appThemeToggle.checked, false);
-          }, 2800);
+            imgEl.src = HL_MEDIA[target][gender];
+            imgEl.style.opacity = '1';
+          }, 90);
         }
-      }, { threshold: 0.45 });
-      obs.observe(autoThemeBand);
-    }
+      });
+    });
 
     // 5. 3D Cursor-Interactive Pricing Cards (Perspective Tilt + Liquid Specular Glare)
     document.querySelectorAll('[data-tilt]').forEach((card) => {
@@ -3101,30 +3267,30 @@
       en: {
         navHome: 'Home', navFeatures: 'Features', navDemos: 'Before &amp; After', navPricing: 'Pricing', navDocs: 'Docs', navAbout: 'About Us', navContact: 'Contact Us', navTelegram: 'Telegram', navDownload: 'Download',
         heroBadge: 'Direct Google Flow · Nano Banana 3 (Latest Gemini AI)',
-        heroTitle: 'Snap Studio <span class="gradient-text">v1.4.0</span> — Liquid Glass AI ID Photo Studio',
-        heroSubtitle: 'Turn any casual selfie into a 300 DPI official ID or passport portrait using <strong>Nano Banana 3</strong> directly inside Google Flow — now with <strong>54 Khmer &amp; official uniforms</strong> (Scout, UYFC, Red Cross, CPP + blank white student shirts), <strong>Custom Name Label Sub-Node</strong>, <strong>Khmer/EN Extra Request</strong>, and <strong>4K Free / 8K Pro Upscale Downloads</strong>.',
+        heroTitle: 'Snap Studio — Produce <span class="gradient-text">Accurate ID Photos</span> &amp; Save Time',
+        heroSubtitle: 'The Chrome extension that helps print shops &amp; studios turn any casual selfie into an accurate 300 DPI ID or passport photo directly inside Google Flow — with official uniforms, custom name labels, Asian hairstyles, eyewear, and 4K/8K downloads.',
         autoUpdateBadge: 'Always Up-to-Date — Continuous Free Feature Updates &amp; Cloud Patch Sync',
-        ctaDownload: 'Download Full Extension v1.4.0 (.zip)', ctaDocsVideo: 'Docs &amp; Video Guide',
+        ctaDownload: 'Download Full Extension (.zip)', ctaDocsVideo: 'Docs &amp; Video Guide',
         trialNote: '<span class="badge-lite">Free Trial $0</span> 2 tasks/day • <span class="badge-pro">★ Pro</span> 6 Months: $8 (32,000 ៛) • 12 Months: $12 (48,000 ៛)',
         tabMotion: '▶ Live Auto Pre-Video', tab3d: '🧊 Interactive 3D 360°', tabSettings: 'Liquid Settings', tabPortrait: '9:16 Portrait', tabPrint: '300 DPI Print',
         pv1: '1. Import Photo', pv2: '2. Choose Clothes', pv3: '3. Choose Glasses', pv4: '4. Choose Hairstyle', pv5: '5. Generate 1–100%', pv6: '6. Studio Result',
-        autoThemePill: 'APP SCREEN THEME', autoThemeTitle: 'Extension Screen Light &amp; Dark Mode (App Window Only)',
-        autoThemeSub: 'Switches only the Snap Studio application screen above between clean Light Mode and OLED Dark Mode while keeping the website crisp.',
-        s3dHeading: 'Studio v1.4.0 Visual Engine &amp; Highlights',
-        s3dSub: 'Built directly into the Snap Studio extension window — with 54 official uniforms, Custom Name Label Sub-Node, Bilingual Extra Request, 4K/8K Upscale, 8 studio lights, and 3D 360° camera control.',
-        newLightTitle: '8 Real Studio Lighting Styles', newLightDesc: 'Soft Studio Even, High-Key Bright ID, Butterfly Beauty, Rembrandt Classic, Natural Daylight, Warm Golden 4000K, Crisp Cool 6000K, and Editorial Rim Glow.',
-        newHairTitle: '54 Official Uniforms &amp; 35 Asian Hairstyles', newHairDesc: 'Includes Scout (អាវកាយរិទ្ធ), UYFC (អាវ សសយក), Red Cross (អាវកាកបាតក្រហម), CPP (អាវគណបក្សប្រជាជន), 6 pure blank white student shirts, custom Name Label badges, and 35 single-model hairstyles.',
-        newViewsTitle: 'Node Pipeline, Extra Request &amp; 4K/8K Export', newViewsDesc: 'Connect Clothes → Custom Name Label → Backdrop → Flow Node (with Khmer/EN Extra Request) → 4K Free / 8K Pro Upscale, plus 9:16 Portrait &amp; Interactive 3D 360°.',
+        s3dHeading: 'Studio Visual Engine &amp; Highlights',
+        s3dSub: 'Built directly into the Snap Studio Chrome extension — with 8 real studio lighting styles for both Male &amp; Female, 55 official uniforms, 35 single-model Asian hairstyles, and live Node View pipeline.',
+        hlLightTag: '8 STUDIO LIGHTS', hlHairTag: '35 ASIAN HAIRSTYLES', hlNodeTag: 'LIVE NODE VIEW · 4K / 8K', hlNodeSubTag: 'Real Extension UI',
+        lblMale: '👨 Male', lblFemale: '👩 Female',
+        newLightTitle: '8 Real Studio Lighting Styles (Male &amp; Female)', newLightDesc: 'Soft Studio Even, High-Key Bright ID, Butterfly Beauty, Rembrandt Classic, Natural Daylight, Warm Golden 4000K, Crisp Cool 6000K, and Editorial Rim Glow — tailored previews for both men and women.',
+        newHairTitle: '55 Official Uniforms &amp; 35 Asian Hairstyles', newHairDesc: '15 Male + 20 Female Asian hairstyles on consistent models, plus 55 Cambodian &amp; formal uniforms (Traffic Police, Scout, UYFC, Red Cross, CPP, pure blank white student shirts) and custom clothes upload.',
+        newViewsTitle: 'Node View Pipeline, Extra Request &amp; 4K/8K Export', newViewsDesc: 'Connect Original → Clothes → Custom Name Label → Hair/Glasses → Backdrop → Flow Node (with Khmer/EN Extra Request) → 4K Free / 8K Pro Upscale, plus 9:16 Portrait &amp; Interactive 3D 360°.',
         btnTryInApp3d: 'Open 3D 360° in App Window ↑',
-        featHeading: 'Complete Studio Feature Toolkit', featSub: 'Built with high-end Liquid Glass UI, direct Nano Banana 3 automation in Google Flow, custom stick-on uniform name plates, and 4K/8K studio downloads.',
-        ftNodeTitle: 'Interactive Node View &amp; Name Label', ftNodeDesc: 'Visualize Original → Clothes → Custom Name Label Image (custom font size &amp; colors) → Hair/Glasses → Backdrop &amp; Light → Flow → Output with double-click zoom.',
-        ftPortraitTitle: '9:16 Portrait Smartphone View', ftPortraitDesc: 'Switch Window ↔ 9:16 Vertical View anytime with a compact bottom menu dock, full-screen bottom-to-up slide sheet, and bottom zoom HUD.',
-        ftFlowTitle: 'Nano Banana 3 + Bilingual Extra Request', ftFlowDesc: 'Works directly with Google Flow\'s Nano Banana 3, Pro, and 2 — plus an in-node Khmer &amp; English Extra Request box (e.g. hat, cap, smile) with strict zero-face-change lock.',
-        ftAutoUpdTitle: '4K (Free) &amp; 8K Pro Upscale Downloads', ftAutoUpdDesc: 'Fetches native lossless full-size images from Flow and upscales cleanly: up to 2K &amp; 4K UHD for Lite/Free users and 8K Studio Master exclusively for ★ Pro members.',
-        ftHairTitle: '54 Official &amp; Cambodian Uniforms', ftHairDesc: 'New Scout (អាវកាយរិទ្ធ), UYFC (អាវ សសយក), Red Cross (អាវកាកបាតក្រហម), CPP (អាវគណបក្សប្រជាជន), 6 zero-logo blank white student shirts, plus 35 Asian hairstyles.',
-        ftGlassesTitle: '20 Showroom Eyewear Styles', ftGlassesDesc: 'Keep original glasses, remove glare/frames cleanly for passport rules, or try 20 luxury tabletop showroom optical frames.',
-        ftCropTitle: 'Biometric Crop &amp; 300 DPI Print', ftCropDesc: 'Exact 3.5×4.5 cm, 4×6 cm, 3×4 cm presets, Auto-Fit centering, and 10×15 cm / A4 print sheets with 2mm cut gaps at true 300 DPI.',
-        ftLogTitle: 'Hardened Privacy, Auto-Updates &amp; .log', ftLogDesc: 'Zero personal data collected, clearable browser storage, real-time CPS expiry alerts, automatic cloud patches every ~2 weeks, and redacted .log Telegram support.',
+        featHeading: 'Complete Studio Feature Toolkit', featSub: 'Every tool built into Snap Studio — from Interactive Node View and custom name plates to free Google account Nano Banana automation, 4K/8K downloads, and 300 DPI printing.',
+        ftNodeTitle: 'Interactive Node View &amp; Name Label', ftNodeDesc: 'Build visual pipelines from Original → Clothes → Custom Name Label Plate (editable Khmer/EN text, font size &amp; colors) → Hair/Glasses → Backdrop &amp; Light → Flow → Output.',
+        ftPortraitTitle: 'Real-Time 3D 360° Rig &amp; 9:16 Portrait View', ftPortraitDesc: 'Drag the Three.js 360° camera angle &amp; framing mannequin in real time, and switch anytime between Desktop Window and compact 9:16 Vertical Smartphone View with full-screen slide sheet.',
+        ftFlowTitle: 'Direct Nano Banana in Google Flow (Even Free Gmail)', ftFlowDesc: 'Connects straight to Google Flow\'s Nano Banana 3, Pro &amp; 2 models even with a free Google account (zero external API keys), plus an in-node Khmer &amp; English Extra Request box with 100% face lock.',
+        ftAutoUpdTitle: 'Up to 4K (Free Gmail) &amp; 8K Upscale (Pro)', ftAutoUpdDesc: 'Extracts native lossless output from Flow: free Google / Lite users can download crisp images up to 2K &amp; 4K UHD, while ★ Pro subscribers unlock exclusive 8K Studio Master upscaling.',
+        ftHairTitle: '55 Official &amp; Cambodian Uniforms + Custom Upload', ftHairDesc: 'Includes Traffic Police (ឈុតប៉ូលីចរាចរណ៍), Scout, UYFC, Red Cross, CPP, Police/Military/Civil, 6 pure blank white student shirts, Khmer silk &amp; suits — or upload any custom clothes you prefer.',
+        ftGlassesTitle: '35 Asian Hairstyles, 20 Glasses &amp; Makeup', ftGlassesDesc: '15 Male + 20 Female Asian hairstyles, 10 Female studio makeup presets, skin retouching, glare-free glasses removal, and 20 luxury tabletop showroom optical frames.',
+        ftCropTitle: 'Biometric Crop HUD &amp; 300 DPI Print Sheets', ftCropDesc: 'Auto-Fit biometric oval for 3.5×4.5 cm, 4×6 cm, 3×4 cm &amp; custom CM/MM/INCH sizes, plus instant 10×15 cm (6/8 photos) &amp; A4 sheets with 2mm cut gaps and trim guides.',
+        ftLogTitle: 'Project Hub, Auto-Updates &amp; Hardened Privacy', ftLogDesc: 'Local Project Hub with Undo/Redo, zero personal data collected, clearable browser storage, automatic cloud patch sync, and 1-click redacted .log diagnostic export for Telegram support.',
         demoHeading: 'Before &amp; After AI Transformations', demoSub: 'Real examples from angled smartphone selfies straight to front-facing official ID portraits with studio uniforms and backdrops.',
         lblBefore: 'BEFORE', lblAfter: 'AFTER AI',
         d1Title: 'Student • School Uniform + Blue', d1Desc: 'Angled outdoor selfie automatically straightened into a crisp Cambodian student uniform on Blue.',
@@ -3132,7 +3298,7 @@
         d3Title: 'Adult • Business Suit + White Backdrop', d3Desc: 'Casual t-shirt selfie upgraded to a sharp navy business suit, dress shirt, tie, and Pure White Studio backdrop.',
         d4Title: 'Elder Woman • Khmer Silk + Updo + Blue', d4Desc: 'Outdoor selfie straightened into a formal Cambodian silk blouse with tidy pulled-back hair on Passport Blue.',
         d5Title: 'Adult • Haircut + Clear Glasses + Blue', d5Desc: 'Messy hair selfie transformed with crisp side-part haircut, zero-glare rimless glasses, black suit, and Blue backdrop.',
-        d6Title: 'Khmer Style • Glasses Off + Bun + White', d6Desc: 'Eyeglasses cleanly removed, sleek bun showing ears clearly, in cream-gold Khmer silk on Pure White.',
+        d6Title: 'Khmer Silk • Anti-Glare Glasses + Blue', d6Desc: 'Dim low-light room selfie with harsh lens glare upgraded with new clear anti-glare frames, Khmer silk, and Official Blue.',
         d7Title: 'Kid (7yo) • School Uniform + Blue', d7Desc: 'Casual outdoor t-shirt selfie straightened into a crisp white Cambodian primary school uniform on Passport Blue.',
         d8Title: 'Teen (17yo) • Glasses Off + Hair + White', d8Desc: 'Thick glasses cleanly removed and styled into a crisp school ID haircut on Pure Studio White.',
         vidHeading: 'Docs &amp; Playable Video Walkthroughs', vidSub: 'Watch web-optimized HD video guides (&lt; 8 MB each) and read the complete illustrated documentation.',
@@ -3149,15 +3315,15 @@
         plan6mSaveTag: 'SAVE 11% · 6 MONTHS', plan6mTitle: '6 Months Pro',
         plan6mRate: 'Only $1.33/mo · Normal $1.50/mo ($9 for 6 mo)',
         plan6mDesc: 'Unlimited daily ID &amp; passport portrait generations for 6 full months — unlocks Gold ★ Pro badge.',
-        p61: 'Unlimited Nano Banana 3 / Pro / 2 generations for 6 months', p62: 'All 54 Outfits + Custom Name Label, 35 Hair, 20 Glasses &amp; 8 Lights',
+        p61: 'Unlimited Nano Banana 3 / Pro / 2 generations for 6 months', p62: 'All 55 Outfits + Custom Name Label, 35 Hair, 20 Glasses &amp; 8 Lights',
         p63: 'Exclusive 8K Studio Master upscale download + Extra Request', p64: 'All free updates, patches &amp; Telegram support included',
         btnBuy6m: 'Subscribe 6 Months ($8 / 32,000 ៛)',
         discountTag: 'BEST VALUE · 33% OFF', planProTitle: '12 Months Pro (1 Year)', priceUnit: 'Only $1.00/mo · Normal $1.50/mo ($18/year)',
         planProDesc: 'Best value for photo shops &amp; studios — full 12 months unlimited generations with Gold ★ Pro badge.',
-        pp1: 'Unlimited Nano Banana 3 / Pro / 2 generations for 12 months', pp2: 'All 54 Outfits + Custom Name Label, 35 Hair, 20 Glasses &amp; 8 Lights',
+        pp1: 'Unlimited Nano Banana 3 / Pro / 2 generations for 12 months', pp2: 'All 55 Outfits + Custom Name Label, 35 Hair, 20 Glasses &amp; 8 Lights',
         pp3: 'Exclusive 8K Studio Master upscale download + save $6/year (24,000 ៛)', pp4: 'Priority continuous updates, new features &amp; Phum Digital support',
         btnBuyTelegram: 'Subscribe 12 Months ($12 / 48,000 ៛)', linkSubGuide: 'How to Subscribe &amp; Activate in Docs →',
-        aboutTitle: 'About Snap Studio v1.4.0', aboutOwner: 'Built &amp; Owned Exclusively by <strong>Chuob Piseth (Phum Digital)</strong>',
+        aboutTitle: 'About Snap Studio', aboutOwner: 'Built &amp; Owned Exclusively by <strong>ជុប ពិសិដ្ឋ · Chuob Piseth (Phum Digital)</strong>',
         aboutBody: '<strong>Snap Studio</strong> is a proprietary AI ID Photo Workstation Chrome Extension crafted by <strong>Chuob Piseth (Phum Digital)</strong>. Powered directly by <strong>Google Flow &amp; Gemini Nano Banana 3</strong> with continuous free updates, Liquid Glass Kantumruy Pro UI, Interactive Node View, 9:16 Portrait Mode, and 300 DPI print layout precision. Unauthorized copying, reverse engineering, or redistribution is strictly prohibited.',
         btnReadDocsShort: 'Read Full Docs &amp; Videos →',
         contactPill: 'SUPPORT &amp; LICENSING', contactTitle: 'Contact Us — Phum Digital',
@@ -3166,35 +3332,35 @@
         ct2: 'Direct troubleshooting via Settings → Export .log file',
         ct3: 'Telegram Channel &amp; Support: <strong>@phum_digital</strong>',
         btnContactTelegram: 'Contact Phum Digital on Telegram',
-        footerCopy: 'Copyright © 2026 Chuob Piseth (Phum Digital). All rights reserved.'
+        footerCopy: 'Copyright All Reserved 2026.'
       },
       km: {
         navHome: 'ទំព័រដើម', navFeatures: 'មុខងារ', navDemos: 'មុន &amp; ក្រោយ', navPricing: 'តម្លៃ', navDocs: 'ឯកសារ', navAbout: 'អំពីយើង', navContact: 'ទាក់ទងយើង', navTelegram: 'Telegram', navDownload: 'ទាញយក',
         heroBadge: 'ភ្ជាប់ផ្ទាល់ Google Flow · Nano Banana 3 (Gemini AI ថ្មីបំផុត)',
-        heroTitle: 'Snap Studio <span class="gradient-text">v1.4.0</span> — ស្ទូឌីយោរូបថតអត្តសញ្ញាណ AI Liquid Glass',
-        heroSubtitle: 'កែប្រែរូប Selfie ធម្មតាឱ្យក្លាយជារូបថតអត្តសញ្ញាណ 300 DPI ដោយប្រើ <strong>Nano Banana 3</strong> ផ្ទាល់ក្នុង Google Flow — ថ្មីជាមួយ <strong>សម្លៀកបំពាក់ផ្លូវការ 54 ម៉ូត</strong> (អាវកាយរិទ្ធ, អាវ សសយក, អាវកាកបាតក្រហម, អាវគណបក្សប្រជាជន + អាវសិស្សសុទ្ធ), <strong>ប្រអប់ស្លាកឈ្មោះបិតលើអាវ</strong>, <strong>តម្រូវការបន្ថែម ខ្មែរ/អង់គ្លេស</strong> និង <strong>ទាញយកកម្រិត 4K / 8K Pro</strong>។',
+        heroTitle: 'Snap Studio — ផលិត<span class="gradient-text">រូបថតអត្តសញ្ញាណច្បាស់ល្អ</span> ចំណេញពេលវេលា',
+        heroSubtitle: 'Chrome Extension ដែលជួយហាងថតរូប និងរោងពុម្ព បំប្លែងរូប Selfie ធម្មតាឱ្យក្លាយជារូបថតអត្តសញ្ញាណ និងលិខិតឆ្លងដែន 300 DPI ច្បាស់ត្រឹមត្រូវផ្ទាល់លើ Google Flow — មានឯកសណ្ឋានផ្លូវការ ស្លាកឈ្មោះ ម៉ូតសក់ វ៉ែនតា និងទាញយក 4K/8K។',
         autoUpdateBadge: 'ធ្វើបច្ចុប្បន្នភាពជាប្រចាំ — ទទួលបានមុខងារថ្មីៗ និង Patch ដោយស្វ័យប្រវត្តិ',
-        ctaDownload: 'ទាញយក Extension v1.4.0 (.zip)', ctaDocsVideo: 'ឯកសារ + វីដេអូពន្យល់',
+        ctaDownload: 'ទាញយក Extension (.zip)', ctaDocsVideo: 'ឯកសារ + វីដេអូពន្យល់',
         trialNote: '<span class="badge-lite">សាកល្បងឥតគិតថ្លៃ $0</span> ២ ដង/ថ្ងៃ • <span class="badge-pro">★ Pro</span> ៦ ខែ៖ $8 (32,000 ៛) • ១២ ខែ៖ $12 (48,000 ៛)',
         tabMotion: '▶ វីដេអូចលនាផ្ទាល់ Demo', tab3d: '🧊 ស្ទូឌីយោ 3D 360°', tabSettings: 'ការកំណត់ Liquid', tabPortrait: 'ទម្រង់បញ្ឈរ 9:16', tabPrint: 'បោះពុម្ព 300 DPI',
         pv1: '១. បញ្ចូលរូប', pv2: '២. ជ្រើសអាវ', pv3: '៣. ជ្រើសវ៉ែនតា', pv4: '៤. ជ្រើសសក់', pv5: '៥. បង្កើត 1–100%', pv6: '៦. លទ្ធផលស្ទូឌីយោ',
-        autoThemePill: 'ផ្ទាំង Light/Dark ក្នុងកម្មវិធី', autoThemeTitle: 'ប្តូរ Light &amp; Dark Mode លើអេក្រង់កម្មវិធី (មិនប៉ះពាល់ទំព័រវេបសាយ)',
-        autoThemeSub: 'ប្តូរតែលើផ្ទាំងកម្មវិធី Snap Studio ខាងលើរវាង Light Mode ភ្លឺស្អាត និង OLED Dark Mode ដោយរក្សាទំព័រវេបសាយឱ្យស្អាតជានិច្ច។',
-        s3dHeading: 'ប្រព័ន្ធស្ទូឌីយោ v1.4.0 និងលក្ខណៈពិសេស',
-        s3dSub: 'ដាក់បញ្ចូលផ្ទាល់ក្នុងផ្ទាំងកម្មវិធី Snap Studio — សម្លៀកបំពាក់ 54 ម៉ូត, ស្លាកឈ្មោះបិតលើអាវ, តម្រូវការបន្ថែម ខ្មែរ/EN, ទាញយក 4K/8K, ពន្លឺ 8 ម៉ូត និង 3D 360°។',
-        newLightTitle: 'ម៉ូតពន្លឺស្ទូឌីយោពិត ៨ ប្រភេទ', newLightDesc: 'Soft Studio Even, High-Key Bright ID, Butterfly Beauty, Rembrandt Classic, Natural Daylight, Warm Golden 4000K, Crisp Cool 6000K និង Editorial Rim Glow។',
-        newHairTitle: 'សម្លៀកបំពាក់ ៥៤ ម៉ូត &amp; ម៉ូតសក់អាស៊ី ៣៥ ម៉ូត', newHairDesc: 'បន្ថែម អាវកាយរិទ្ធ, អាវ សសយក, អាវកាកបាតក្រហម, អាវគណបក្សប្រជាជន, អាវសិស្សសុទ្ធគ្មានស្លាក ៦ ម៉ូត, ស្លាកឈ្មោះបិតលើអាវ និងម៉ូតសក់ ៣៥ ម៉ូត។',
-        newViewsTitle: 'Node Pipeline, តម្រូវការបន្ថែម &amp; ទាញយក 4K/8K', newViewsDesc: 'ភ្ជាប់ សម្លៀកបំពាក់ → ស្លាកឈ្មោះ → ផ្ទៃ → Flow (មានប្រអប់តម្រូវការបន្ថែម ខ្មែរ/EN) → ទាញយក 4K / 8K Pro ព្រមទាំង 9:16 និង 3D 360°។',
+        s3dHeading: 'ប្រព័ន្ធស្ទូឌីយោ និងចំណុចពិសេស',
+        s3dSub: 'ដាក់បញ្ចូលផ្ទាល់ក្នុង Chrome Extension Snap Studio — មានពន្លឺស្ទូឌីយោ 8 ម៉ូតទាំងប្រុសនិងស្រី, ឯកសណ្ឋាន 55 ម៉ូត, ម៉ូតសក់អាស៊ី 35 ម៉ូត និងផ្ទាំង Node View។',
+        hlLightTag: 'ពន្លឺស្ទូឌីយោ ៨ ម៉ូត', hlHairTag: 'ម៉ូតសក់អាស៊ី ៣៥ ម៉ូត', hlNodeTag: 'ផ្ទាំង NODE VIEW · 4K / 8K', hlNodeSubTag: 'UI ពិតរបស់កម្មវិធី',
+        lblMale: '👨 ប្រុស', lblFemale: '👩 ស្រី',
+        newLightTitle: 'ម៉ូតពន្លឺស្ទូឌីយោពិត ៨ ប្រភេទ (ប្រុស &amp; ស្រី)', newLightDesc: 'Soft Studio Even, High-Key Bright ID, Butterfly Beauty, Rembrandt Classic, Natural Daylight, Warm Golden 4000K, Crisp Cool 6000K និង Editorial Rim Glow — មានគំរូច្បាស់ទាំងបុរស និងនារី។',
+        newHairTitle: 'ឯកសណ្ឋានផ្លូវការ ៥៥ ម៉ូត &amp; ម៉ូតសក់អាស៊ី ៣៥ ម៉ូត', newHairDesc: 'ម៉ូតសក់ប្រុស ១៥ និងស្រី ២០ ម៉ូត, ឯកសណ្ឋានកម្ពុជា ៥៥ ម៉ូត (ប៉ូលីចរាចរណ៍, កាយរិទ្ធ, សសយក, កាកបាតក្រហម, គណបក្សប្រជាជន, អាវសិស្សសុទ្ធ) និងអាចបញ្ចូលរូបអាវផ្ទាល់ខ្លួន។',
+        newViewsTitle: 'ផ្ទាំង Node View, តម្រូវការបន្ថែម &amp; ទាញយក 4K/8K', newViewsDesc: 'ភ្ជាប់ រូបដើម → សម្លៀកបំពាក់ → ស្លាកឈ្មោះ → ផ្ទៃ → Flow (មានប្រអប់តម្រូវការបន្ថែម ខ្មែរ/EN) → ទាញយក 4K / 8K Pro ព្រមទាំង 9:16 និង 3D 360°។',
         btnTryInApp3d: 'បើក 3D 360° ក្នុងផ្ទាំងកម្មវិធី ↑',
-        featHeading: 'មុខងារស្ទូឌីយោពេញលេញទាំងអស់', featSub: 'រចនាដោយ Liquid Glass ទំនើប ភ្ជាប់ផ្ទាល់ Nano Banana 3 លើ Google Flow ស្លាកឈ្មោះបិតលើអាវ និងទាញយកកម្រិត 4K/8K។',
-        ftNodeTitle: 'ផ្ទាំង Node View &amp; ស្លាកឈ្មោះបិតលើអាវ', ftNodeDesc: 'មើលលំហូរ រូបដើម → សម្លៀកបំពាក់ → រូបស្លាកឈ្មោះ (កែទំហំអក្សរ និងពណ៌បាន) → សក់/វ៉ែនតា → ផ្ទៃ → Flow → លទ្ធផល។',
-        ftPortraitTitle: 'ទម្រង់បញ្ឈរ 9:16 (Portrait View)', ftPortraitDesc: 'ប្តូរ Window ↔ 9:16 ជាមួយរបារម៉ឺនុយខាងក្រោម រុញឡើងពេញអេក្រង់យ៉ាងរលូន និងរបារ Zoom នៅខាងក្រោម។',
-        ftFlowTitle: 'Nano Banana 3 + តម្រូវការបន្ថែម (ខ្មែរ/EN)', ftFlowDesc: 'ដំណើរការផ្ទាល់ជាមួយ Nano Banana 3, Pro, 2 និងប្រអប់វាយតម្រូវការបន្ថែមក្នុង Node (ដូចជា បន្ថែមមួក ឬស្នាមញញឹម) ដោយរក្សាមុខដើម 100%។',
-        ftAutoUpdTitle: 'ទាញយកកម្រិត 4K (ឥតគិតថ្លៃ) &amp; 8K (Pro)', ftAutoUpdDesc: 'ទាញយករូបច្បាស់ដើមពី Flow និងបង្កើនគុណភាព៖ ដល់ 2K/4K UHD សម្រាប់ Lite និងកម្រិត 8K Studio Master ផ្តាច់មុខសម្រាប់ ★ Pro។',
-        ftHairTitle: 'សម្លៀកបំពាក់ផ្លូវការ &amp; អង្គការកម្ពុជា ៥៤ ម៉ូត', ftHairDesc: 'ថ្មី៖ អាវកាយរិទ្ធ, អាវ សសយក, អាវកាកបាតក្រហម, អាវគណបក្សប្រជាជន, អាវសិស្សសុទ្ធគ្មានស្លាក ៦ ម៉ូត និងម៉ូតសក់អាស៊ី ៣៥ ម៉ូត។',
-        ftGlassesTitle: 'វ៉ែនតា Showroom ២០ ម៉ូត', ftGlassesDesc: 'រក្សាវ៉ែនតាដើម ដោះវ៉ែនតាចេញស្អាត ឬសាកល្បងវ៉ែនតាកញ្ចក់ថ្លា Showroom ២០ ម៉ូត។',
-        ftCropTitle: 'កាត់រូប Biometric &amp; បោះពុម្ព 300 DPI', ftCropDesc: 'ខ្នាត 3.5×4.5 cm, 4×6 cm, 3×4 cm ជាក់លាក់ និងក្រដាស 10×15 cm / A4 គម្លាតកាត់ 2mm កម្រិត 300 DPI ពិត។',
-        ftLogTitle: 'សុវត្ថិភាពខ្ពស់, Auto-Update &amp; នាំចេញ .log', ftLogDesc: 'មិនប្រមូលទិន្នន័យអ្នកប្រើ, ជូនដំណឹងពេលផុតសុពលភាព Pro, Update ស្វ័យប្រវត្តិរៀងរាល់ ~២ សប្តាហ៍ និងនាំចេញ .log ជំនួយ Telegram។',
+        featHeading: 'មុខងារស្ទូឌីយោពេញលេញទាំងអស់', featSub: 'គ្រប់ឧបករណ៍សំខាន់ៗក្នុង Snap Studio — ចាប់ពីផ្ទាំង Node View ស្លាកឈ្មោះ ដល់ការភ្ជាប់ Google Flow ដោយប្រើគណនី Google ឥតគិតថ្លៃ ទាញយក 4K/8K និងបោះពុម្ព 300 DPI។',
+        ftNodeTitle: 'ផ្ទាំង Node View &amp; ស្លាកឈ្មោះបិតលើអាវ', ftNodeDesc: 'មើលលំហូរ រូបដើម → សម្លៀកបំពាក់ → រូបស្លាកឈ្មោះ (កែអក្សរ ទំហំ និងពណ៌បាន) → សក់/វ៉ែនតា → ផ្ទៃ → Flow → លទ្ធផល។',
+        ftPortraitTitle: 'កាមេរ៉ា 3D 360° &amp; ទម្រង់បញ្ឈរ 9:16', ftPortraitDesc: 'អូសបង្វិលម៉ូដែល Three.js 360° ភ្លាមៗ និងប្តូរ Window ↔ 9:16 ជាមួយរបារម៉ឺនុយរុញឡើងពេញអេក្រង់យ៉ាងរលូន។',
+        ftFlowTitle: 'ភ្ជាប់ផ្ទាល់ Nano Banana លើ Flow (ប្រើ Gmail ឥតគិតថ្លៃបាន)', ftFlowDesc: 'ដំណើរការផ្ទាល់ជាមួយ Nano Banana 3, Pro, 2 ទោះប្រើគណនី Google ធម្មតា (គ្មាន API Key) ព្រមទាំងប្រអប់តម្រូវការបន្ថែម ខ្មែរ/EN ដោយរក្សាមុខដើម 100%។',
+        ftAutoUpdTitle: 'ទាញយកដល់ 4K (Gmail ធម្មតា) &amp; 8K (Pro)', ftAutoUpdDesc: 'ទាញយករូបច្បាស់ដើមពី Flow៖ អ្នកប្រើ Lite/គណនីឥតគិតថ្លៃទាញយកដល់ 2K &amp; 4K UHD រីឯសមាជិក ★ Pro ដោះសោកម្រិត 8K Studio Master។',
+        ftHairTitle: 'ឯកសណ្ឋាន ៥៥ ម៉ូត + បញ្ចូលរូបអាវផ្ទាល់ខ្លួន', ftHairDesc: 'មានឈុតប៉ូលីចរាចរណ៍, អាវកាយរិទ្ធ, សសយក, កាកបាតក្រហម, គណបក្សប្រជាជន, នគរបាល/យោធា, អាវសិស្សសុទ្ធ ៦ ម៉ូត និងអាច Upload រូបអាវតាមចិត្ត។',
+        ftGlassesTitle: 'ម៉ូតសក់ ៣៥, វ៉ែនតា Showroom ២០ &amp; ផាត់មុខ', ftGlassesDesc: 'ម៉ូតសក់ប្រុស ១៥ និងស្រី ២០, ផាត់មុខនារី ១០ ម៉ូត, កែស្បែកមុខ, ដោះវ៉ែនតាគ្មានចំណាំងផ្លាត និងវ៉ែនតាប្រណីត ២០ ម៉ូត។',
+        ftCropTitle: 'កាត់រូប Biometric HUD &amp; បោះពុម្ព 300 DPI', ftCropDesc: 'Auto-Fit ខ្នាត 3.5×4.5 cm, 4×6 cm, 3×4 cm និងខ្នាតផ្ទាល់ខ្លួន ព្រមទាំងក្រដាស 10×15 cm (៦/៨ រូប) និង A4 គម្លាតកាត់ 2mm។',
+        ftLogTitle: 'Project Hub, Auto-Update &amp; សុវត្ថិភាពខ្ពស់', ftLogDesc: 'រក្សាគម្រោងក្នុងម៉ាស៊ីន មាន Undo/Redo, មិនប្រមូលទិន្នន័យអ្នកប្រើ, Update ស្វ័យប្រវត្តិ និងនាំចេញ .log ជំនួយ Telegram។',
         demoHeading: 'ឧទាហរណ៍លទ្ធផល មុន និង ក្រោយ', demoSub: 'ពីរូប Selfie ធម្មតា ទៅជារូបថតអត្តសញ្ញាណផ្លូវការត្រង់ស្មើ ជាមួយឯកសណ្ឋាន និងផ្ទៃខាងក្រោយស្អាត។',
         lblBefore: 'មុន', lblAfter: 'ក្រោយ AI',
         d1Title: 'សិស្ស • ឯកសណ្ឋានសិស្ស + ខៀវ', d1Desc: 'ពីរូប Selfie ក្រៅផ្ទះ ទៅជារូបត្រង់ស្មើស្លៀកឯកសណ្ឋានសិស្សខ្មែរ និងផ្ទៃខៀវ។',
@@ -3202,7 +3368,7 @@
         d3Title: 'មនុស្សពេញវ័យ • ឈុតអាវធំ + ផ្ទៃស', d3Desc: 'ពីរូប Selfie អាវយឺត ទៅជាឈុតអាវធំខៀវចាស់ ក្រវ៉ាត់ក និងផ្ទៃពណ៌សស្អាត។',
         d4Title: 'លោកយាយ • អាវសូត្រខ្មែរ + បួងសក់ + ខៀវ', d4Desc: 'ពីរូប Selfie ទៅជាអាវសូត្រខ្មែរ បួងសក់រៀបរយ និងផ្ទៃពណ៌ខៀវផ្លូវការ។',
         d5Title: 'មនុស្សពេញវ័យ • កាត់សក់ + វ៉ែនតា + ខៀវ', d5Desc: 'កែម៉ូតសក់ផ្លូវការ វ៉ែនតាគ្មានចំណាំងផ្លាត អាវធំខ្មៅ និងផ្ទៃខៀវ។',
-        d6Title: 'នារីឈុតខ្មែរ • ដោះវ៉ែនតា + បួងសក់ + ស', d6Desc: 'ដោះវ៉ែនតាស្អាត បួងសក់បើកត្រចៀក ជាមួយអាវសូត្រខ្មែរ និងផ្ទៃពណ៌ស។',
+        d6Title: 'នារីអាវសូត្រខ្មែរ • ប្តូរវ៉ែនតាគ្មានចំណាំងផ្លាត + ខៀវ', d6Desc: 'ពីរូបក្នុងបន្ទប់ងងឹតមានចំណាំងពន្លឺលើវ៉ែនតា ក្លាយជាវ៉ែនតាថ្មីច្បាស់គ្មានចំណាំងផ្លាត អាវសូត្រខ្មែរ និងផ្ទៃខៀវ។',
         d7Title: 'កុមារ (៧ ឆ្នាំ) • ឯកសណ្ឋានសិស្ស + ខៀវ', d7Desc: 'ពីរូប Selfie អាវយឺត ទៅជាឯកសណ្ឋានសិស្សបឋមសិក្សា សក់រៀបរយ និងផ្ទៃខៀវ។',
         d8Title: 'យុវវ័យ (១៧ ឆ្នាំ) • ដោះវ៉ែនតា + ម៉ូតសក់ + ស', d8Desc: 'ដោះវ៉ែនតាស្អាត កែម៉ូតសក់សិស្សផ្លូវការ និងផ្ទៃពណ៌សស្អាត។',
         vidHeading: 'ឯកសារណែនាំ និងវីដេអូពន្យល់', vidSub: 'ទស្សនាវីដេអូពន្យល់ HD ទំហំតូច (&lt; 8 MB) និងអានឯកសារណែនាំពេញលេញ។',
@@ -3219,15 +3385,15 @@
         plan6mSaveTag: 'សន្សំ 11% · ៦ ខែ', plan6mTitle: 'កញ្ចប់ Pro ៦ ខែ',
         plan6mRate: 'ត្រឹមតែ $1.33/ខែ · តម្លៃធម្មតា $1.50/ខែ ($9 / 36,000 ៛)',
         plan6mDesc: 'បង្កើតរូបថតអត្តសញ្ញាណ AI គ្មានដែនកំណត់រយៈពេល ៦ ខែពេញ — ដោះសោស្លាក ★ Pro ពណ៌មាស។',
-        p61: 'បង្កើតរូប Nano Banana 3 / Pro / 2 គ្មានដែនកំណត់ ៦ ខែ', p62: 'សម្លៀកបំពាក់ 54 ម៉ូត + ស្លាកឈ្មោះ, សក់ 35, វ៉ែនតា 20 &amp; ពន្លឺ 8',
+        p61: 'បង្កើតរូប Nano Banana 3 / Pro / 2 គ្មានដែនកំណត់ ៦ ខែ', p62: 'សម្លៀកបំពាក់ 55 ម៉ូត + ស្លាកឈ្មោះ, សក់ 35, វ៉ែនតា 20 &amp; ពន្លឺ 8',
         p63: 'ដោះសោទាញយកកម្រិត 8K Studio Master + ប្រអប់តម្រូវការបន្ថែម', p64: 'ទទួលបាន Update ថ្មីៗ និងជំនួយ Telegram ឥតគិតថ្លៃ',
         btnBuy6m: 'ជាវកញ្ចប់ ៦ ខែ ($8 / 32,000 ៛)',
         discountTag: 'ល្អបំផុត · បញ្ចុះ 33%', planProTitle: 'កញ្ចប់ Pro ១២ ខែ (១ ឆ្នាំ)', priceUnit: 'ត្រឹមតែ $1.00/ខែ · តម្លៃធម្មតា $1.50/ខែ ($18 / 72,000 ៛)',
         planProDesc: 'សន្សំខ្ពស់បំផុតសម្រាប់ហាងថតរូប និងអ្នកជំនាញ — ប្រើគ្មានដែនកំណត់ ១២ ខែពេញជាមួយ ★ Pro ពណ៌មាស។',
-        pp1: 'បង្កើតរូប Nano Banana 3 / Pro / 2 គ្មានដែនកំណត់ ១២ ខែ', pp2: 'សម្លៀកបំពាក់ 54 ម៉ូត + ស្លាកឈ្មោះ, សក់ 35, វ៉ែនតា 20 &amp; ពន្លឺ 8',
+        pp1: 'បង្កើតរូប Nano Banana 3 / Pro / 2 គ្មានដែនកំណត់ ១២ ខែ', pp2: 'សម្លៀកបំពាក់ 55 ម៉ូត + ស្លាកឈ្មោះ, សក់ 35, វ៉ែនតា 20 &amp; ពន្លឺ 8',
         pp3: 'ដោះសោទាញយក 8K Studio Master + សន្សំ $6/ឆ្នាំ (24,000 ៛)', pp4: 'Update មុខងារថ្មីៗជាប្រចាំ + ជំនួយអាទិភាពពី Phum Digital',
         btnBuyTelegram: 'ជាវកញ្ចប់ ១២ ខែ ($12 / 48,000 ៛)', linkSubGuide: 'មើលរបៀបទិញ និងដាក់កូដក្នុង ឯកសារ →',
-        aboutTitle: 'អំពីកម្មវិធី Snap Studio v1.4.0', aboutOwner: 'បង្កើត និងគ្រប់គ្រងផ្តាច់មុខដោយ <strong>Chuob Piseth (Phum Digital)</strong>',
+        aboutTitle: 'អំពីកម្មវិធី Snap Studio', aboutOwner: 'បង្កើត និងគ្រប់គ្រងផ្តាច់មុខដោយ <strong>ជុប ពិសិដ្ឋ · Chuob Piseth (Phum Digital)</strong>',
         aboutBody: '<strong>Snap Studio</strong> គឺជាកម្មវិធី Chrome Extension សម្រាប់ផលិតរូបថតអត្តសញ្ញាណ AI បង្កើតដោយ <strong>Chuob Piseth (Phum Digital)</strong>។ ភ្ជាប់ផ្ទាល់ជាមួយ <strong>Google Flow &amp; Gemini Nano Banana 3</strong> មានការ Update មុខងារថ្មីៗជាប្រចាំ ផ្ទាំង Liquid Glass អក្សរ Kantumruy Pro ទម្រង់ Node View និង 9:16 Portrait។ ហាមឃាត់ការចម្លង ឬ Reverse Engineer ដោយគ្មានការអនុញ្ញាត។',
         btnReadDocsShort: 'អានឯកសារពេញលេញ + វីដេអូ →',
         contactPill: 'ជំនួយ និងការជាវអាជ្ញាប័ណ្ណ', contactTitle: 'ទាក់ទងមកយើង — Phum Digital',
@@ -3236,7 +3402,7 @@
         ct2: 'ជំនួយដោះស្រាយបញ្ហាផ្ទាល់តាម Settings → Export .log',
         ct3: 'ឆានែល និងជំនួយ Telegram៖ <strong>@phum_digital</strong>',
         btnContactTelegram: 'ទាក់ទង Phum Digital តាម Telegram',
-        footerCopy: 'រក្សាសិទ្ធិ © 2026 Chuob Piseth (Phum Digital)។'
+        footerCopy: 'Copyright All Reserved 2026.'
       }
     };
 
