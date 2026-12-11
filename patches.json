@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.3.0-p1",
+  "patchVersion": "1.4.0-p1",
   "minAppVersion": "1.1.0",
-  "publishedAt": "2026-12-10",
-  "notes": "Snap Studio v1.3.0 — Interactive Node View with in-node Google Flow live motion & double-click previews, 9:16 Vertical Portrait View with bottom menu dock & full-screen bottom-to-up slide sheet, pointer-anchored center zoom, Liquid Glass Kantumruy Pro Settings with official Google Flow & SVGL logos + Nano Banana 3/Pro/2 banana icons, 1-click Connect Flow, 300 DPI 2mm cut-gap defaults, .log diagnostics export, 3D cartoon dynamic backdrops, single-model fair-skinned Asian hairstyles (15M/20F), 8 real studio lighting styles, and Nano Banana 3 attachment stability fixes.",
+  "publishedAt": "2026-12-11",
+  "notes": "Snap Studio v1.4.0 — 4 new Cambodian Organization Uniforms (Scout/អាវកាយរិទ្ធ, UYFC/អាវ សសយក, Red Cross/អាវកាកបាតក្រហម, CPP/អាវគណបក្សប្រជាជន) with authentic Khmer text & crests, 6 pure blank white zero-logo Student Uniforms (Boy/Girl/Adult), interactive Clothes -> Name Label sub-node with custom font size, BG/Text/Border colors & stick-on image upload to Google Flow, Bilingual Extra Request box (Khmer & English) inside Google Flow AI node, high-end 2K/4K (Free max) & 8K Studio Master (Pro) upscale downloads, First-Time Terms & Conditions gate, hardened DRM expiry alerts & background enforcement, and tightened manifest permissions.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
