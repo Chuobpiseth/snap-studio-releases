@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.4.3-p1",
+  "patchVersion": "1.4.4-p1",
   "minAppVersion": "1.1.0",
   "publishedAt": "2026-12-12",
-  "notes": "Snap Studio v1.4.3 — Fixed white blank screen after auto-update/reload with stable non-hashed extension asset filenames, explicit chrome.sidePanel.setOptions re-binding, ErrorBoundary auto-recovery, true global offline Kantumruy Pro font enforcement, and Home Projects startup.",
+  "notes": "Snap Studio v1.4.4 — Permanently fixed Chrome Side Panel zombie pure-white screen by never calling chrome.runtime.reload() abruptly while Side Panel is open, safely tearing down and re-binding chrome.sidePanel.setOptions on restart, atomic copy-first in-place updates, and live Apply & Restart banner.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
