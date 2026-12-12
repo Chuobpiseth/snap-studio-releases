@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.4.4-p1",
+  "patchVersion": "1.4.5-p1",
   "minAppVersion": "1.1.0",
   "publishedAt": "2026-12-12",
-  "notes": "Snap Studio v1.4.4 — Permanently fixed Chrome Side Panel zombie pure-white screen by never calling chrome.runtime.reload() abruptly while Side Panel is open, safely tearing down and re-binding chrome.sidePanel.setOptions on restart, atomic copy-first in-place updates, and live Apply & Restart banner.",
+  "notes": "Snap Studio v1.4.5 — Fixed PowerShell Copy-Item folder-nesting bug (assets/assets/sidepanel.js) in host.ps1 and Update-SnapStudio.bat by copying files by exact relative path and auto-cleaning any nested directories.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
