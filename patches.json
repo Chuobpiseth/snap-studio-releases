@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.4.2-p1",
+  "patchVersion": "1.4.3-p1",
   "minAppVersion": "1.1.0",
   "publishedAt": "2026-12-12",
-  "notes": "Snap Studio v1.4.2 — Bundled 100% offline Kantumruy Pro variable fonts across all screens, always open directly onto Home / Projects Hub on launch, self-contained MV3 background.js, 100% free in-place Auto-Update Bridge, 360-degree 3D camera yaw prompt, Flow Agent auto-disable first, auto-retry on failure, and fixed Docs video timeline seeking.",
+  "notes": "Snap Studio v1.4.3 — Fixed white blank screen after auto-update/reload with stable non-hashed extension asset filenames, explicit chrome.sidePanel.setOptions re-binding, ErrorBoundary auto-recovery, true global offline Kantumruy Pro font enforcement, and Home Projects startup.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
