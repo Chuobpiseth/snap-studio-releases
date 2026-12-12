@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.4.0-p1",
+  "patchVersion": "1.4.1-p1",
   "minAppVersion": "1.1.0",
-  "publishedAt": "2026-12-11",
-  "notes": "Snap Studio v1.4.0 — 4 new Cambodian Organization Uniforms (Scout/អាវកាយរិទ្ធ, UYFC/អាវ សសយក, Red Cross/អាវកាកបាតក្រហម, CPP/អាវគណបក្សប្រជាជន) with authentic Khmer text & crests, 6 pure blank white zero-logo Student Uniforms (Boy/Girl/Adult), interactive Clothes -> Name Label sub-node with custom font size, BG/Text/Border colors & stick-on image upload to Google Flow, Bilingual Extra Request box (Khmer & English) inside Google Flow AI node, high-end 2K/4K (Free max) & 8K Studio Master (Pro) upscale downloads, First-Time Terms & Conditions gate, hardened DRM expiry alerts & background enforcement, and tightened manifest permissions.",
+  "publishedAt": "2026-12-12",
+  "notes": "Snap Studio v1.4.1 — Self-contained MV3 background.js service worker (zero external chunk imports), 100% free in-place Auto-Update Bridge (Enable-AutoUpdate.bat & Update-SnapStudio.bat), 360-degree 3D camera yaw applied to AI prompts, Flow Agent Mode auto-disabled first, automatic generation retry on failure, and fixed Docs video timeline seeking.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
