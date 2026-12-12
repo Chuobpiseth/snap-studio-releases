@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.4.6-p1",
+  "patchVersion": "1.4.7-p1",
   "minAppVersion": "1.1.0",
   "publishedAt": "2026-12-12",
-  "notes": "Snap Studio v1.4.6 — Fixed Windows 8.3 short-path %TEMP% prefix mismatch (for usernames with spaces like Chuob Piseth) in host.ps1 and Update-SnapStudio.bat + post-copy verification of assets/sidepanel.js + 15-minute background auto-update alarm.",
+  "notes": "Snap Studio v1.4.7 — Recursive $_.Name file-by-file Merge-Dir in host.ps1 & Update-SnapStudio.bat (100% immune to PowerShell Copy-Item folder nesting and Windows 8.3 short %TEMP% paths like CHUOBP~1), verified end-to-end live.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
