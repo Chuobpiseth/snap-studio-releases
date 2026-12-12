@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.4.5-p1",
+  "patchVersion": "1.4.6-p1",
   "minAppVersion": "1.1.0",
   "publishedAt": "2026-12-12",
-  "notes": "Snap Studio v1.4.5 — Fixed PowerShell Copy-Item folder-nesting bug (assets/assets/sidepanel.js) in host.ps1 and Update-SnapStudio.bat by copying files by exact relative path and auto-cleaning any nested directories.",
+  "notes": "Snap Studio v1.4.6 — Fixed Windows 8.3 short-path %TEMP% prefix mismatch (for usernames with spaces like Chuob Piseth) in host.ps1 and Update-SnapStudio.bat + post-copy verification of assets/sidepanel.js + 15-minute background auto-update alarm.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
