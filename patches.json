@@ -1,8 +1,8 @@
 {
-  "patchVersion": "1.4.1-p1",
+  "patchVersion": "1.4.2-p1",
   "minAppVersion": "1.1.0",
   "publishedAt": "2026-12-12",
-  "notes": "Snap Studio v1.4.1 — Self-contained MV3 background.js service worker (zero external chunk imports), 100% free in-place Auto-Update Bridge (Enable-AutoUpdate.bat & Update-SnapStudio.bat), 360-degree 3D camera yaw applied to AI prompts, Flow Agent Mode auto-disabled first, automatic generation retry on failure, and fixed Docs video timeline seeking.",
+  "notes": "Snap Studio v1.4.2 — Bundled 100% offline Kantumruy Pro variable fonts across all screens, always open directly onto Home / Projects Hub on launch, self-contained MV3 background.js, 100% free in-place Auto-Update Bridge, 360-degree 3D camera yaw prompt, Flow Agent auto-disable first, auto-retry on failure, and fixed Docs video timeline seeking.",
   "flowSelectorOverrides": {
     "addIngredientsButton": "button[aria-label=\"Add ingredients to the prompt box\"]"
   }
